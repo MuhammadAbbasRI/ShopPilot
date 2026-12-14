@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ shop.name }} - {{ number_en }}</title>
+</head>
+<body class="status-{{ status }}">
+{% if mark %}<div class="mark mark-{{ status }}">{{ mark }}</div>{% endif %}
+
+<header>
+  <div class="shop">
+    <h1>{{ shop.name }}</h1>
+    {% if shop.address or shop.city %}<p>{{ shop.address or "" }}{% if shop.address and shop.city %}, {% endif %}{{ shop.city or "" }}</p>{% endif %}
+    {% if shop.phone %}<p>Phone <span class="ur">فون</span>: {{ shop.phone }}</p>{% endif %}
+  </div>
+  <div class="doc">
+    <p class="doc-title">INVOICE <span class="ur">بل</span></p>
+    <p class="number">{{ number_en }} <span class="ur">{{ number_ur }}</span></p>
+    <p>{{ date }}</p>
+  </div>
+</header>
+
+<section class="status status-{{ status_kind }}">
+  <p>{{ status_en }}{% if confirmed_at %} {{ confirmed_at }}{% endif %}{% if cancelled_at %} ({{ cancelled_at }}){% endif %}</p>
+  <p class="ur">{{ status_ur }}</p>
+  {% if valid_until %}<p class="small">Valid until {{ valid_until }} <span class="ur">آخری وقت</span></p>{% endif %}
+  {% if cancel_reason %}<p class="small">Reason: {{ cancel_reason }}</p>{% endif %}
+  {% if delivered_at %}<p class="small">Delivered {{ delivered_at }} <span class="ur">ڈیلیور ہو گیا</span></p>{% endif %}
+</section>
+
+<section class="customer">
+  <p class="label">Customer <span class="ur">گاہک</span></p>
+  <p class="name">{{ customer.name or "Walk-in customer" }}</p>
+  {% if customer.phone %}<p>{{ customer.phone }}</p>{% endif %}
+</section>
+
+<table class="items">
+  <thead>
+    <tr>
+      <th class="item">Item <span class="ur">سامان</span></th>
+      <th class="num">Qty <span class="ur">تعداد</span></th>
+      <th class="num">Price <span class="ur">قیمت</span></th>
+      <th class="num">Amount <span class="ur">رقم</span></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for line in lines %}
+    <tr{% if line.needs_review %} class="review"{% endif %}>
+      <td class="item">
+        <span class="desc">{{ line.description }}</span>
+        {% if line.warranty %}<span class="sub">Warranty <span class="ur">وارنٹی</span>: {{ line.warranty }}</span>{% endif %}
+        {% if line.discount %}<span class="sub">Discount <span class="ur">رعایت</span>{% if line.discount_pct %} {{ line.discount_pct }}%{% endif %}: - Rs {{ line.discount }}</span>{% endif %}
+        {% if line.needs_review %}<span class="sub warn">Not matched to a product yet <span class="ur">ابھی چیک کرنا ہے</span></span>{% endif %}
+      </td>
+      <td class="num">{{ line.qty }} {{ line.unit }}</td>
+      <td class="num">{{ line.price }}</td>
+      <td class="num">{{ line.amount }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<table class="totals">
+  {% if discount_total %}
+  <tr><td>Before discount <span class="ur">رعایت سے پہلے</span></td><td class="num">Rs {{ subtotal }}</td></tr>
+  <tr><td>Discount <span class="ur">رعایت</span></td><td class="num">- Rs {{ discount_total }}</td></tr>
+  {% endif %}
+  <tr class="grand"><td>Total <span class="ur">کل رقم</span></td><td class="num">Rs {{ total }}</td></tr>
+  {% if show_tax %}
+  <tr class="tax"><td>Includes sales tax <span class="ur">سیلز ٹیکس شامل</span></td><td class="num">Rs {{ tax }}</td></tr>
+  {% endif %}
+  {% if show_paid %}
+  <tr><td>Paid <span class="ur">ادا شدہ</span></td><td class="num">Rs {{ paid }}</td></tr>
+  <tr class="due"><td>Due <span class="ur">باقی</span></td><td class="num">Rs {{ due }}</td></tr>
+  {% endif %}
+</table>
+{% if money_state %}<p class="money money-{{ money_state[2] }}">{{ money_state[0] }} <span class="ur">{{ money_state[1] }}</span></p>{% endif %}
+
+{% if payments %}
+<section class="block">
+  <p class="label">Payments <span class="ur">ادائیگیاں</span></p>
+  <table class="list">
+  {% for p in payments %}
+    <tr{% if not p.counted %} class="pending"{% endif %}>
+      <td>{{ p.date }}</td>
+      <td>{{ p.method_en }} <span class="ur">{{ p.method_ur }}</span></td>
+      <td>{{ p.state_en }} <span class="ur">{{ p.state_ur }}</span></td>
+      <td class="num">Rs {{ p.amount }}</td>
+    </tr>
+  {% endfor %}
+  </table>
+</section>
+{% endif %}
+
+{% if payment_details %}
+<section class="block pay">
+  <p class="label">How to pay <span class="ur">ادائیگی کا طریقہ</span></p>
+  {% for d in payment_details %}
+  <p class="account"><strong>{{ d.label_en }}</strong>{% if d.label_ur %} <span class="ur">{{ d.label_ur }}</span>{% endif %}{% if d.bank_name %}, {{ d.bank_name }}{% endif %}<br>
+    {{ d.account_title }}: <strong>{{ d.account_number }}</strong></p>
+  {% endfor %}
+  <p class="small">After paying, send the screenshot in this WhatsApp chat. <span class="ur">ادائیگی کے بعد اسکرین شاٹ اسی چیٹ میں بھیجیں۔</span></p>
+</section>
+{% endif %}
+
+<footer>
+  <p>Thank you <span class="ur">شکریہ</span> &middot; Sent by ShopPilot for {{ shop.name }}</p>
+  {% if is_demo %}<p class="small">Demo data, not a real bill.</p>{% endif %}
+</footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Invoice look. A5 page: small enough to read on a phone, still prints well. */
+@font-face { font-family: "Noto Sans"; src: url("../fonts/NotoSans-Regular.ttf"); font-weight: normal; }
+@font-face { font-family: "Noto Sans"; src: url("../fonts/NotoSans-Bold.ttf"); font-weight: bold; }
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("../fonts/NotoNastaliqUrdu-Regular.ttf"); font-weight: normal; }
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("../fonts/NotoNastaliqUrdu-Bold.ttf"); font-weight: bold; }
+
+@page {
+  size: A5;
+  margin: 11mm 9mm 13mm 9mm;
+  @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 7pt "Noto Sans"; color: #888; }
+}
+
+/* Urdu letters in a name fall back to the Nastaliq font automatically. */
+body { font-family: "Noto Sans", "Noto Nastaliq Urdu"; font-size: 8.5pt; color: #222; line-height: 1.35; }
+p { margin: 0; }
+.ur { font-family: "Noto Nastaliq Urdu"; direction: rtl; unicode-bidi: isolate; font-size: 0.92em; line-height: 1.5; color: #555; }
+.small { font-size: 7.5pt; color: #555; }
+.num { text-align: right; white-space: nowrap; }
+.label { font-weight: bold; font-size: 8pt; color: #555; margin-bottom: 1mm; }
+
+header { display: flex; justify-content: space-between; border-bottom: 1.5pt solid #1f4e79; padding-bottom: 2.5mm; }
+header h1 { font-size: 15pt; margin: 0; color: #1f4e79; }
+.doc { text-align: right; }
+.doc-title { font-size: 12pt; font-weight: bold; color: #1f4e79; letter-spacing: 0.5pt; }
+.number { font-weight: bold; }
+
+.status { margin: 3mm 0; padding: 1.5mm 2.5mm; border-left: 2.5pt solid #999; background: #f4f4f4; }
+.status-ok { border-color: #2e7d32; background: #eef6ee; }
+.status-waiting { border-color: #c77700; background: #fff6e5; }
+.status-stop { border-color: #b71c1c; background: #fdecec; }
+.status-draft { border-color: #777; }
+
+.customer { margin-bottom: 3mm; }
+.customer .name { font-weight: bold; font-size: 10pt; }
+
+table { width: 100%; border-collapse: collapse; }
+.items th { text-align: left; font-size: 7.5pt; color: #555; border-bottom: 0.8pt solid #999; padding: 1mm 1mm; vertical-align: bottom; }
+.items th.num { text-align: right; }
+.items td { border-bottom: 0.5pt solid #ddd; padding: 1.5mm 1mm; vertical-align: top; }
+.items .item { width: 52%; }
+.items .desc { display: block; font-weight: bold; }
+.items .sub { display: block; font-size: 7.5pt; color: #555; }
+.items .warn { color: #b71c1c; }
+.items tr.review td { background: #fdecec; }
+.items tr { page-break-inside: avoid; }
+
+.totals { width: 62%; margin: 2.5mm 0 0 auto; }
+.totals td { padding: 0.3mm 1mm; }
+.totals .grand td { font-weight: bold; font-size: 10.5pt; border-top: 0.8pt solid #999; padding-top: 1.2mm; }
+.totals .tax td { font-size: 7.5pt; color: #555; }
+.totals .due td { font-weight: bold; }
+.money { text-align: right; font-weight: bold; margin-top: 1mm; }
+.money-ok { color: #2e7d32; }
+.money-waiting { color: #c77700; }
+
+.block { margin-top: 3mm; page-break-inside: avoid; }
+.list td { padding: 0.8mm 1mm; border-bottom: 0.5pt solid #eee; font-size: 7.5pt; }
+.list .pending td { color: #c77700; }
+.pay { border: 0.8pt solid #1f4e79; padding: 2mm 2.5mm; border-radius: 1.5mm; }
+.account { margin-bottom: 1.2mm; }
+
+footer { margin-top: 3.5mm; text-align: center; font-size: 7.5pt; color: #777; }
+
+/* Big stamp across the page for draft, expired and cancelled bills (repeats on every page). */
+.mark { position: fixed; top: 38%; left: -10mm; right: -10mm; text-align: center; font-size: 54pt; font-weight: bold;
+        letter-spacing: 4pt; transform: rotate(-28deg); opacity: 0.13; color: #555; z-index: -1; }
+.mark-expired, .mark-cancelled { color: #b71c1c; opacity: 0.2; }

@@ -1,0 +1,16 @@
+{
+  "period": "today",
+  "from": "2026-12-07",
+  "to": "2026-12-07",
+  "bills_confirmed": 2,
+  "sales_total": 310560.0,
+  "discount_total": 13440.0,
+  "money_received": 288000.0,
+  "unpaid_total_all_customers": 22560.0,
+  "pending_payment_checks": 1,
+  "stock_alerts": {
+    "low": 2,
+    "out": 2,
+    "unknown": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "total": 22560.0,
+  "items": [
+    {
+      "customer": {
+        "id": 2,
+        "name": "Usman Raza (DEMO)",
+        "phone": "+923000000102"
+      },
+      "customer_type": "shop",
+      "balance": 22560.0,
+      "oldest_unpaid_bill_no": 2,
+      "oldest_unpaid_since": "2026-12-07"
+    }
+  ]
+}

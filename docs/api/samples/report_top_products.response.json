@@ -1,0 +1,18 @@
+{
+  "from": "2026-12-01",
+  "to": "2026-12-07",
+  "items": [
+    {
+      "product_id": 2,
+      "display_name": "Alpha AC-18INV Inverter AC 1.5 Ton",
+      "quantity": 2,
+      "sales_total": 288000.0
+    },
+    {
+      "product_id": 6,
+      "display_name": "Beta WM-100 Lite 8 kg",
+      "quantity": 1,
+      "sales_total": 22560.0
+    }
+  ]
+}

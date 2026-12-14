@@ -1,0 +1,10 @@
+category,brand,model,variant,display_name,unit,colour,retail_price,tax_rate_pct,tax_on_retail_price,stock_qty,low_stock_threshold,track_serial,price_source,aliases
+Electric Fan,Alpha,FN-100,,Alpha FN-100 Electric Fan,piece,,15000,25,yes,6,2,no,Demo price list (invented),pankha
+Air Conditioner,Alpha,AC-18INV,,Alpha AC-18INV Inverter AC 1.5 Ton,set,,150000,18,yes,4,2,yes,Demo price list (invented),dedh ton alpha|1.5 ton inverter
+Washing Machine,Beta,WM-100,Deluxe 10 kg,Beta WM-100 Twin Tub 10 kg (Deluxe),piece,,30000,18,yes,2,1,yes,Demo price list (invented),
+Washing Machine,Beta,WM-100,10 kg,Beta WM-100 Twin Tub 10 kg,piece,,28000,18,yes,0,1,yes,Demo price list (invented),
+Washing Machine,Beta,WM-100,Lite 8 kg,Beta WM-100 Lite 8 kg,piece,,24000,18,yes,1,1,yes,Demo price list (invented),
+Washing Machine,Beta,WM-140A,White,Beta WM-140A Automatic 14 kg (White),piece,White,95000,18,yes,3,1,yes,Demo price list (invented),
+Washing Machine,Beta,WM-140A,Black,Beta WM-140A Automatic 14 kg (Black),piece,Black,100000,18,yes,1,1,yes,Demo price list (invented),
+LED TV,Gamma,TV-43Q,,Gamma TV-43Q 43 inch QLED TV,piece,,80000,18,yes,,1,yes,Demo price list (invented),43 inch LED|Gamma LED 43
+Service,,SERVICE-AC-INSTALL,,AC installation (DEMO price),job,,5000,0,no,,,no,Demo price (invented),

@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "invalid_csv",
+    "message": "The CSV headers are not right",
+    "details": {
+      "missing_columns": [
+        "retail_price"
+      ],
+      "unknown_columns": [
+        "Retail price incl. tax (Rs)"
+      ]
+    }
+  }
+}

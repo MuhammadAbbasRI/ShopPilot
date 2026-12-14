@@ -1,0 +1,23 @@
+{
+  "movement": {
+    "id": 12,
+    "movement_type": "opening",
+    "quantity_change": 5,
+    "stock_after": 5,
+    "reason": "First physical count",
+    "created_at": "2026-12-07T19:00:00+05:00"
+  },
+  "product": {
+    "id": 3,
+    "display_name": "Gamma TV-43Q 43 inch QLED TV",
+    "model": "TV-43Q",
+    "variant": "",
+    "retail_price": 80000.0,
+    "stock_qty": 5,
+    "stock_status": "ok",
+    "low_stock_threshold": 1,
+    "unit": "piece",
+    "category": "LED TV",
+    "brand": "Gamma"
+  }
+}

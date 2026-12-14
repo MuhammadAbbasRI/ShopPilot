@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "id": 2,
+      "display_name": "Alpha AC-18INV Inverter AC 1.5 Ton",
+      "model": "AC-18INV",
+      "variant": "",
+      "retail_price": 150000.0,
+      "stock_qty": 2,
+      "stock_status": "low",
+      "low_stock_threshold": 2,
+      "unit": "set",
+      "category": "Air Conditioner",
+      "brand": "Alpha"
+    },
+    {
+      "id": 8,
+      "display_name": "Beta WM-140A Automatic 14 kg (Black)",
+      "model": "WM-140A",
+      "variant": "Black",
+      "retail_price": 100000.0,
+      "stock_qty": 1,
+      "stock_status": "low",
+      "low_stock_threshold": 1,
+      "unit": "piece",
+      "category": "Washing Machine",
+      "brand": "Beta"
+    },
+    {
+      "id": 5,
+      "display_name": "Beta WM-100 Twin Tub 10 kg",
+      "model": "WM-100",
+      "variant": "10 kg",
+      "retail_price": 28000.0,
+      "stock_qty": 0,
+      "stock_status": "out",
+      "low_stock_threshold": 1,
+      "unit": "piece",
+      "category": "Washing Machine",
+      "brand": "Beta"
+    },
+    {
+      "id": 6,
+      "display_name": "Beta WM-100 Lite 8 kg",
+      "model": "WM-100",
+      "variant": "Lite 8 kg",
+      "retail_price": 24000.0,
+      "stock_qty": 0,
+      "stock_status": "out",
+      "low_stock_threshold": 1,
+      "unit": "piece",
+      "category": "Washing Machine",
+      "brand": "Beta"
+    },
+    {
+      "id": 3,
+      "display_name": "Gamma TV-43Q 43 inch QLED TV",
+      "model": "TV-43Q",
+      "variant": "",
+      "retail_price": 80000.0,
+      "stock_qty": null,
+      "stock_status": "unknown",
+      "low_stock_threshold": 1,
+      "unit": "piece",
+      "category": "LED TV",
+      "brand": "Gamma"
+    }
+  ],
+  "counts": {
+    "low": 2,
+    "out": 2,
+    "unknown": 1
+  }
+}

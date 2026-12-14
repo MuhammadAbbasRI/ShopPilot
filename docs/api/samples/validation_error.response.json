@@ -1,0 +1,20 @@
+{
+  "error": {
+    "code": "invalid_data",
+    "message": "Some fields are not valid",
+    "details": {
+      "fields": [
+        {
+          "field": "phone",
+          "code": "invalid_format",
+          "message": "Phone must look like +923001234567"
+        },
+        {
+          "field": "lines[1].quantity",
+          "code": "too_small",
+          "message": "Quantity must be more than 0"
+        }
+      ]
+    }
+  }
+}

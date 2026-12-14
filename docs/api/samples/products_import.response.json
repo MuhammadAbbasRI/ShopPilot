@@ -1,0 +1,23 @@
+{
+  "dry_run": true,
+  "rows_total": 120,
+  "rows_ok": 117,
+  "rows_with_errors": 3,
+  "errors": [
+    {
+      "row": 14,
+      "column": "retail_price",
+      "message": "Price must be more than 0"
+    },
+    {
+      "row": 87,
+      "column": "model",
+      "message": "Model has a space at the end"
+    },
+    {
+      "row": 103,
+      "column": "stock_qty",
+      "message": "Stock already counted for this product; use a stock movement"
+    }
+  ]
+}

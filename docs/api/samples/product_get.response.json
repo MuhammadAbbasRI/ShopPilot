@@ -1,0 +1,39 @@
+{
+  "id": 2,
+  "category": {
+    "id": 1,
+    "name": "Air Conditioner"
+  },
+  "brand": {
+    "id": 1,
+    "name": "Alpha"
+  },
+  "model": "AC-18INV",
+  "variant": "",
+  "display_name": "Alpha AC-18INV Inverter AC 1.5 Ton",
+  "item_type": "goods",
+  "unit": "set",
+  "colour": null,
+  "specs": {
+    "capacity_ton": 1.5,
+    "type": "split",
+    "inverter": true,
+    "heat_and_cool": true
+  },
+  "retail_price": 150000.0,
+  "price_includes_tax": true,
+  "tax_rate_pct": 18.0,
+  "tax_on_retail_price": true,
+  "wholesale_price": null,
+  "price_list_date": null,
+  "stock_qty": 2,
+  "stock_status": "low",
+  "low_stock_threshold": 2,
+  "track_serial": true,
+  "warranty_text": "Compressor 10 years",
+  "aliases": [
+    "dedh ton alpha",
+    "1.5 ton inverter"
+  ],
+  "is_active": true
+}

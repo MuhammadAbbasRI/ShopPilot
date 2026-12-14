@@ -1,0 +1,26 @@
+{
+  "month": "2026-12",
+  "messages_in": 14,
+  "messages_out": 9,
+  "billable_delivered": 4,
+  "billable_without_rate": 0,
+  "by_category": {
+    "utility": {
+      "count": 4,
+      "cost_pkr": 16.8
+    }
+  },
+  "cost_pkr": 16.8,
+  "budget_pkr": null,
+  "cost_per_confirmed_bill_pkr": 8.4,
+  "rates_used": [
+    {
+      "category": "utility",
+      "valid_from": "2026-10-01",
+      "price_usd": 0.015,
+      "usd_to_pkr": 280.0,
+      "price_pkr": 4.2
+    }
+  ],
+  "note": "DEMO numbers"
+}

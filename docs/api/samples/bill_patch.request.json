@@ -1,0 +1,15 @@
+{
+  "lines": [
+    {
+      "product_id": 8,
+      "quantity": 1,
+      "discount_pct": 4
+    },
+    {
+      "product_id": 1,
+      "quantity": 1,
+      "discount_pct": 4
+    }
+  ],
+  "customer_change_request": false
+}

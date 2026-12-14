@@ -1,0 +1,21 @@
+{
+  "category_id": 1,
+  "brand_id": 1,
+  "model": "AC-12INV",
+  "variant": "",
+  "display_name": "Alpha AC-12INV Inverter AC 1 Ton",
+  "unit": "set",
+  "specs": {
+    "capacity_ton": 1,
+    "type": "split",
+    "inverter": true,
+    "heat_and_cool": true
+  },
+  "retail_price": 120000,
+  "tax_rate_pct": 18,
+  "low_stock_threshold": 1,
+  "track_serial": true,
+  "aliases": [
+    "ek ton alpha"
+  ]
+}

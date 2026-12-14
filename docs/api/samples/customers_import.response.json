@@ -1,0 +1,13 @@
+{
+  "dry_run": false,
+  "rows_total": 3,
+  "rows_ok": 2,
+  "rows_with_errors": 1,
+  "errors": [
+    {
+      "row": 3,
+      "column": "phone",
+      "message": "This phone number is already a customer"
+    }
+  ]
+}

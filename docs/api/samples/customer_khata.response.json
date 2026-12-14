@@ -1,0 +1,46 @@
+{
+  "customer": {
+    "id": 1,
+    "name": "Bilal Ahmed (DEMO)",
+    "phone": "+923000000101"
+  },
+  "balance": 0.0,
+  "entries": [
+    {
+      "id": 1,
+      "entry_at": "2026-12-07T11:30:00+05:00",
+      "entry_type": "sale",
+      "description": "Bill 1",
+      "bill_id": 1,
+      "bill_no": 1,
+      "payment_id": null,
+      "debit": 288000.0,
+      "credit": 0.0,
+      "running_balance": 288000.0
+    },
+    {
+      "id": 2,
+      "entry_at": "2026-12-07T12:06:00+05:00",
+      "entry_type": "payment",
+      "description": "Payment by bank_transfer",
+      "bill_id": 1,
+      "bill_no": 1,
+      "payment_id": 1,
+      "debit": 0.0,
+      "credit": 250000.0,
+      "running_balance": 38000.0
+    },
+    {
+      "id": 3,
+      "entry_at": "2026-12-07T17:40:00+05:00",
+      "entry_type": "payment",
+      "description": "Payment by cash",
+      "bill_id": 1,
+      "bill_no": 1,
+      "payment_id": 2,
+      "debit": 0.0,
+      "credit": 38000.0,
+      "running_balance": 0.0
+    }
+  ]
+}

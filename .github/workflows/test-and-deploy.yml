@@ -1,0 +1,122 @@
+# Test, build and deploy the ShopPilot test server.
+# Owner: Abdul Hannan. How to set up Azure for this: server/README.md
+#
+# Every push and pull request: run the tests and build the Docker image.
+# Every push to main: also put the image on GitHub Packages and deploy it to the Azure test server,
+# then wait until /health shows the new commit.
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install Pango (for the invoice PDF)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+
+      - name: Install libraries
+        run: pip install -r requirements-dev.txt
+
+      - name: Server and PDF tests
+        run: python -m pytest
+
+      - name: Bot message checks (Sarab)
+        working-directory: bot
+        run: python test_messages.py
+
+  image:
+    name: Docker image
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.name.outputs.image }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Image name
+        id: name
+        # GitHub Packages needs lower case: ghcr.io/sarab-rehman-1918/shoppilot
+        run: |
+          repo="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "image=${repo}:${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+          echo "latest=${repo}:latest" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GitHub Packages
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build (and push on main)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+          tags: |
+            ${{ steps.name.outputs.image }}
+            ${{ steps.name.outputs.latest }}
+          build-args: GIT_SHA=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy to Azure test server
+    needs: image
+    # Runs only on main, and only after the Azure settings are added (see server/README.md).
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.AZURE_WEBAPP_NAME != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: test-server
+      url: ${{ steps.deploy.outputs.webapp-url }}
+    concurrency:
+      group: test-server
+      cancel-in-progress: true
+    steps:
+      - name: Deploy the new image
+        id: deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          images: ${{ needs.image.outputs.image }}
+
+      - name: Wait until the new version is live
+        env:
+          URL: ${{ steps.deploy.outputs.webapp-url }}
+        run: |
+          echo "Checking $URL/health for version $GITHUB_SHA"
+          for i in $(seq 1 30); do
+            live=$(curl -fsS --max-time 10 "$URL/health" | python3 -c 'import json,sys; print(json.load(sys.stdin)["version"])' 2>/dev/null || true)
+            if [ "$live" = "$GITHUB_SHA" ]; then
+              echo "Live: $URL is running $GITHUB_SHA"
+              exit 0
+            fi
+            echo "Not yet (live version: ${live:-none}), trying again in 10 s"
+            sleep 10
+          done
+          echo "::error::The test server did not show the new version within 5 minutes. Check Log stream in the Azure portal."
+          exit 1

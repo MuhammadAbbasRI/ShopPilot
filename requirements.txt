@@ -1,0 +1,18 @@
+# Python libraries for the ShopPilot server (every part shares this one list).
+# Add the library your part needs on its own line, with its version, then push.
+# The Docker image and GitHub Actions install exactly these.
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+httpx==0.29.0
+python-dotenv==1.2.4
+# backend (Ali): database, migrations, settings, login tokens, passwords, file uploads
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.10
+alembic==1.20.1
+pydantic-settings==2.16.4
+pyjwt==2.15.0
+bcrypt==5.1.0
+python-multipart==0.0.32
+# pdf (Hannan): invoice PDF. WeasyPrint also needs the Pango library, see pdf/README.md
+weasyprint==70.0
+jinja2==3.1.6

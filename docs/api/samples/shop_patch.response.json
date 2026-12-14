@@ -1,0 +1,31 @@
+{
+  "id": 1,
+  "name": "ABC Traders (DEMO)",
+  "city": "Lahore",
+  "address": null,
+  "phone": "+924200000001",
+  "plan": "retail",
+  "monthly_bill_limit": null,
+  "default_discount_regular_pct": 4.0,
+  "default_discount_shop_pct": 6.0,
+  "invoice_expiry_hours": 24,
+  "next_bill_no": 3,
+  "monthly_message_budget_pkr": null,
+  "weekly_summary_enabled": true,
+  "show_tax_on_bill": true,
+  "claims_input_tax": false,
+  "payment_details": [
+    {
+      "method": "bank_transfer",
+      "bank_name": "Demo Bank (DEMO)",
+      "account_title": "ABC Traders (DEMO)",
+      "account_number": "DEMO-0000-0001"
+    },
+    {
+      "method": "jazzcash",
+      "account_title": "ABC Traders (DEMO)",
+      "account_number": "DEMO-JC-0001"
+    }
+  ],
+  "is_demo": true
+}

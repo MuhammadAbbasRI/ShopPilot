@@ -1,0 +1,17 @@
+{
+  "customer_id": 3,
+  "items": [
+    {
+      "product_id": 8,
+      "text": "Beta 140 black automatic",
+      "quantity": 1,
+      "match_confidence": 0.91
+    },
+    {
+      "product_id": null,
+      "text": "pedestal pankha",
+      "quantity": 1,
+      "match_confidence": 0.32
+    }
+  ]
+}

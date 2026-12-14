@@ -1,0 +1,7 @@
+{
+  "default_discount_regular_pct": 4,
+  "default_discount_shop_pct": 6,
+  "invoice_expiry_hours": 24,
+  "show_tax_on_bill": true,
+  "claims_input_tax": false
+}

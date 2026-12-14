@@ -1,0 +1,23 @@
+{
+  "payment": {
+    "id": 3,
+    "bill_id": 2,
+    "customer_id": 2,
+    "amount": 22560.0,
+    "method": "bank_transfer",
+    "reference": null,
+    "proof_media_id": "DEMO-MEDIA-1",
+    "status": "confirmed",
+    "received_at": "2026-12-07T15:10:00+05:00",
+    "checked_at": "2026-12-07T15:20:00+05:00"
+  },
+  "bill": {
+    "id": 2,
+    "bill_no": 2,
+    "total": 22560.0,
+    "paid": 22560.0,
+    "due": 0.0,
+    "payment_status": "paid"
+  },
+  "customer_balance": 0.0
+}

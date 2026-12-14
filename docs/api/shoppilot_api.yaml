@@ -1,0 +1,3002 @@
+openapi: 3.1.0
+info:
+  title: ShopPilot API
+  version: 0.4.0
+  description: 'Every request the dashboard and the WhatsApp bot make. Sample answers use the DEMO shop only.
+
+
+    Rules: JSON in and out; money = number in rupees with up to 2 decimals (tax included); dates = ISO 8601 with +05:00; stock_qty null = never
+    counted; the shop always comes from the login token, never from the request.
+
+
+    Tax (v0.2): bills show the tax line unless the shop (show_tax_on_bill) or the bill (show_tax) hides it. For Third Schedule goods (tax_on_retail_price
+    = true) the tax inside a line is worked out on the printed retail price before discount; the amount the customer pays does not change. Cost
+    prices are never sent by this API version.'
+servers:
+- url: /api/v1
+  description: Test server (Hannan) and production use the same path
+security:
+- bearerAuth: []
+tags:
+- name: Auth
+- name: Shop
+- name: Catalogue
+- name: Stock
+- name: Customers
+- name: Orders and bills
+- name: Money
+- name: Reports
+- name: System
+paths:
+  /auth/login:
+    post:
+      tags:
+      - Auth
+      summary: Log in with phone and password
+      description: 'Used by: Shahwaiz. WBS task: Login page (W2).'
+      operationId: post_auth_login
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    access_token: eyJhbGciOiJIUzI1NiJ9.DEMO.TOKEN
+                    token_type: bearer
+                    expires_in: 604800
+                    user: &id001
+                      id: 1
+                      name: Demo Owner
+                      phone: '+923000000001'
+                      role: owner
+                    shop:
+                      id: 1
+                      name: ABC Traders (DEMO)
+        '401':
+          $ref: '#/components/responses/E401'
+        '422':
+          $ref: '#/components/responses/E422'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  phone: '+923000000001'
+                  password: demo-password
+  /auth/me:
+    get:
+      tags:
+      - Auth
+      summary: Who is logged in (keeps the login after a page refresh)
+      description: 'Used by: Shahwaiz. WBS task: Login page (W2).'
+      operationId: get_auth_me
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    user: *id001
+                    shop: &id002
+                      id: 1
+                      name: ABC Traders (DEMO)
+                      city: Lahore
+                      address: null
+                      phone: '+924200000001'
+                      plan: retail
+                      monthly_bill_limit: null
+                      default_discount_regular_pct: 4.0
+                      default_discount_shop_pct: 6.0
+                      invoice_expiry_hours: 24
+                      next_bill_no: 3
+                      monthly_message_budget_pkr: null
+                      weekly_summary_enabled: true
+                      show_tax_on_bill: true
+                      claims_input_tax: false
+                      payment_details:
+                      - method: bank_transfer
+                        bank_name: Demo Bank (DEMO)
+                        account_title: ABC Traders (DEMO)
+                        account_number: DEMO-0000-0001
+                      - method: jazzcash
+                        account_title: ABC Traders (DEMO)
+                        account_number: DEMO-JC-0001
+                      is_demo: true
+        '401':
+          $ref: '#/components/responses/E401'
+  /shop:
+    get:
+      tags:
+      - Shop
+      summary: Shop settings
+      description: 'Used by: Shahwaiz, Hannan. WBS task: Dashboard base (W1), PDF bill (W2).'
+      operationId: get_shop
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value: *id002
+        '401':
+          $ref: '#/components/responses/E401'
+    patch:
+      tags:
+      - Shop
+      summary: Change shop settings (discounts, expiry hours, tax on bill, input tax, payment details)
+      description: 'Used by: Shahwaiz. WBS task: Settings screen (not a WBS task yet).'
+      operationId: patch_shop
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value: *id002
+        '401':
+          $ref: '#/components/responses/E401'
+        '422':
+          $ref: '#/components/responses/E422'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  default_discount_regular_pct: 4
+                  default_discount_shop_pct: 6
+                  invoice_expiry_hours: 24
+                  show_tax_on_bill: true
+                  claims_input_tax: false
+  /categories:
+    get:
+      tags:
+      - Catalogue
+      summary: All categories with their spec keys and spec types
+      description: 'Used by: Shahwaiz, Abbas. WBS task: Inventory list (W2).'
+      operationId: get_categories
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    items:
+                    - id: 1
+                      name: Air Conditioner
+                      default_unit: set
+                      track_serial_default: true
+                      spec_keys:
+                      - capacity_ton
+                      - type
+                      - inverter
+                      - t3
+                      - heat_and_cool
+                      spec_types:
+                        capacity_ton:
+                          type: number
+                          unit: ton
+                        type:
+                          type: text
+                          examples:
+                          - split
+                          - window
+                          - portable
+                          - floor standing
+                        inverter:
+                          type: boolean
+                        t3:
+                          type: boolean
+                        heat_and_cool:
+                          type: boolean
+                    - id: 2
+                      name: Refrigerator
+                      default_unit: piece
+                      track_serial_default: true
+                      spec_keys:
+                      - capacity_litres
+                      - doors
+                      - inverter
+                      spec_types:
+                        capacity_litres:
+                          type: number
+                          unit: litre
+                        doors:
+                          type: number
+                          unit: doors
+                        inverter:
+                          type: boolean
+                    - id: 3
+                      name: Deep Freezer
+                      default_unit: piece
+                      track_serial_default: true
+                      spec_keys:
+                      - capacity_litres
+                      - inverter
+                      spec_types:
+                        capacity_litres:
+                          type: number
+                          unit: litre
+                        inverter:
+                          type: boolean
+                    - id: 4
+                      name: Washing Machine
+                      default_unit: piece
+                      track_serial_default: true
+                      spec_keys:
+                      - capacity_kg
+                      - type
+                      - inverter
+                      spec_types:
+                        capacity_kg:
+                          type: number
+                          unit: kg
+                        type:
+                          type: text
+                          examples:
+                          - washer
+                          - twin tub
+                          - semi automatic
+                          - fully automatic
+                          - spinner
+                        inverter:
+                          type: boolean
+                    - id: 5
+                      name: LED TV
+                      default_unit: piece
+                      track_serial_default: true
+                      spec_keys:
+                      - screen_inch
+                      - resolution
+                      - smart
+                      spec_types:
+                        screen_inch:
+                          type: number
+                          unit: inch
+                        resolution:
+                          type: text
+                          examples:
+                          - HD
+                          - FHD
+                          - 2K
+                          - 4K
+                        smart:
+                          type: boolean
+                    - id: 6
+                      name: Microwave Oven
+                      default_unit: piece
+                      track_serial_default: true
+                      spec_keys:
+                      - capacity_litres
+                      - type
+                      spec_types:
+                        capacity_litres:
+                          type: number
+                          unit: litre
+                        type:
+                          type: text
+                          examples:
+                          - solo
+                          - grill
+                          - convection
+                    - id: 7
+                      name: Water Dispenser
+                      default_unit: piece
+                      track_serial_default: true
+                      spec_keys:
+                      - type
+                      spec_types:
+                        type:
+                          type: text
+                          examples:
+                          - 2 taps
+                          - 3 taps
+                          - with fridge
+                    - id: 8
+                      name: Water Heater
+                      default_unit: piece
+                      track_serial_default: true
+                      spec_keys:
+                      - capacity_litres
+                      - capacity_gallons
+                      - fuel
+                      spec_types:
+                        capacity_litres:
+                          type: number
+                          unit: litre
+                        capacity_gallons:
+                          type: number
+                          unit: gallon
+                        fuel:
+                          type: text
+                          examples:
+                          - electric
+                          - gas
+                          - electric and gas
+                    - id: 9
+                      name: Room Heater
+                      default_unit: piece
+                      track_serial_default: false
+                      spec_keys:
+                      - type
+                      - power_watts
+                      spec_types:
+                        type:
+                          type: text
+                          examples:
+                          - halogen
+                          - oil
+                          - fan
+                          - gas
+                        power_watts:
+                          type: number
+                          unit: W
+                    - id: 10
+                      name: Air Cooler
+                      default_unit: piece
+                      track_serial_default: true
+                      spec_keys:
+                      - capacity_litres
+                      spec_types:
+                        capacity_litres:
+                          type: number
+                          unit: litre
+                    - id: 11
+                      name: Electric Fan
+                      default_unit: piece
+                      track_serial_default: false
+                      spec_keys:
+                      - type
+                      - size_inch
+                      spec_types:
+                        type:
+                          type: text
+                          examples:
+                          - ceiling
+                          - pedestal
+                          - bracket
+                          - table
+                          - exhaust
+                        size_inch:
+                          type: number
+                          unit: inch
+                    - id: 12
+                      name: Air Purifier
+                      default_unit: piece
+                      track_serial_default: false
+                      spec_keys: []
+                      spec_types: {}
+                    - id: 13
+                      name: Hood
+                      default_unit: piece
+                      track_serial_default: true
+                      spec_keys: []
+                      spec_types: {}
+                    - id: 14
+                      name: Hob
+                      default_unit: piece
+                      track_serial_default: true
+                      spec_keys:
+                      - burners
+                      spec_types:
+                        burners:
+                          type: number
+                          unit: burners
+                    - id: 15
+                      name: Built-in Oven
+                      default_unit: piece
+                      track_serial_default: true
+                      spec_keys: []
+                      spec_types: {}
+                    - id: 16
+                      name: Dishwasher
+                      default_unit: piece
+                      track_serial_default: true
+                      spec_keys: []
+                      spec_types: {}
+                    - id: 17
+                      name: Small Appliance
+                      default_unit: piece
+                      track_serial_default: false
+                      spec_keys:
+                      - type
+                      - power_watts
+                      spec_types:
+                        type:
+                          type: text
+                          examples:
+                          - juicer
+                          - blender
+                          - grinder
+                          - iron
+                          - kettle
+                        power_watts:
+                          type: number
+                          unit: W
+                    - id: 18
+                      name: Accessory
+                      default_unit: piece
+                      track_serial_default: false
+                      spec_keys: []
+                      spec_types: {}
+                    - id: 19
+                      name: Service
+                      default_unit: job
+                      track_serial_default: false
+                      spec_keys: []
+                      spec_types: {}
+        '401':
+          $ref: '#/components/responses/E401'
+  /brands:
+    get:
+      tags:
+      - Catalogue
+      summary: All brands
+      description: 'Used by: Shahwaiz. WBS task: Inventory list (W2).'
+      operationId: get_brands
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    items:
+                    - id: 1
+                      name: Alpha
+                    - id: 2
+                      name: Beta
+                    - id: 3
+                      name: Gamma
+                    - id: 4
+                      name: Delta
+                    - id: 5
+                      name: Sigma
+        '401':
+          $ref: '#/components/responses/E401'
+  /products:
+    get:
+      tags:
+      - Catalogue
+      summary: Product list with search and filters
+      description: 'Used by: Shahwaiz, Abbas. WBS task: Inventory list (W2), Product matcher (W3).'
+      operationId: get_products
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    items:
+                    - id: 1
+                      display_name: Alpha FN-100 Electric Fan
+                      model: FN-100
+                      variant: ''
+                      retail_price: 15000.0
+                      stock_qty: 6
+                      stock_status: ok
+                      low_stock_threshold: 2
+                      unit: piece
+                      category: Electric Fan
+                      brand: Alpha
+                    - id: 2
+                      display_name: Alpha AC-18INV Inverter AC 1.5 Ton
+                      model: AC-18INV
+                      variant: ''
+                      retail_price: 150000.0
+                      stock_qty: 2
+                      stock_status: low
+                      low_stock_threshold: 2
+                      unit: set
+                      category: Air Conditioner
+                      brand: Alpha
+                    - id: 3
+                      display_name: Gamma TV-43Q 43 inch QLED TV
+                      model: TV-43Q
+                      variant: ''
+                      retail_price: 80000.0
+                      stock_qty: null
+                      stock_status: unknown
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: LED TV
+                      brand: Gamma
+                    - id: 4
+                      display_name: Beta WM-100 Twin Tub 10 kg (Deluxe)
+                      model: WM-100
+                      variant: Deluxe 10 kg
+                      retail_price: 30000.0
+                      stock_qty: 2
+                      stock_status: ok
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: Washing Machine
+                      brand: Beta
+                    - id: 5
+                      display_name: Beta WM-100 Twin Tub 10 kg
+                      model: WM-100
+                      variant: 10 kg
+                      retail_price: 28000.0
+                      stock_qty: 0
+                      stock_status: out
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: Washing Machine
+                      brand: Beta
+                    - id: 6
+                      display_name: Beta WM-100 Lite 8 kg
+                      model: WM-100
+                      variant: Lite 8 kg
+                      retail_price: 24000.0
+                      stock_qty: 0
+                      stock_status: out
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: Washing Machine
+                      brand: Beta
+                    - id: 7
+                      display_name: Beta WM-140A Automatic 14 kg (White)
+                      model: WM-140A
+                      variant: White
+                      retail_price: 95000.0
+                      stock_qty: 3
+                      stock_status: ok
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: Washing Machine
+                      brand: Beta
+                    - id: 8
+                      display_name: Beta WM-140A Automatic 14 kg (Black)
+                      model: WM-140A
+                      variant: Black
+                      retail_price: 100000.0
+                      stock_qty: 1
+                      stock_status: low
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: Washing Machine
+                      brand: Beta
+                    - id: 9
+                      display_name: AC installation (DEMO price)
+                      model: SERVICE-AC-INSTALL
+                      variant: ''
+                      retail_price: 5000.0
+                      stock_qty: null
+                      stock_status: not_tracked
+                      low_stock_threshold: null
+                      unit: job
+                      category: Service
+                      brand: null
+                    page: 1
+                    page_size: 20
+                    total: 9
+                low_stock_filter:
+                  value:
+                    items:
+                    - id: 2
+                      display_name: Alpha AC-18INV Inverter AC 1.5 Ton
+                      model: AC-18INV
+                      variant: ''
+                      retail_price: 150000.0
+                      stock_qty: 2
+                      stock_status: low
+                      low_stock_threshold: 2
+                      unit: set
+                      category: Air Conditioner
+                      brand: Alpha
+                    - id: 5
+                      display_name: Beta WM-100 Twin Tub 10 kg
+                      model: WM-100
+                      variant: 10 kg
+                      retail_price: 28000.0
+                      stock_qty: 0
+                      stock_status: out
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: Washing Machine
+                      brand: Beta
+                    - id: 6
+                      display_name: Beta WM-100 Lite 8 kg
+                      model: WM-100
+                      variant: Lite 8 kg
+                      retail_price: 24000.0
+                      stock_qty: 0
+                      stock_status: out
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: Washing Machine
+                      brand: Beta
+                    - id: 8
+                      display_name: Beta WM-140A Automatic 14 kg (Black)
+                      model: WM-140A
+                      variant: Black
+                      retail_price: 100000.0
+                      stock_qty: 1
+                      stock_status: low
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: Washing Machine
+                      brand: Beta
+                    page: 1
+                    page_size: 20
+                    total: 4
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: search
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Words in name, model or alias, e.g. 'alpha 1.5'
+      - name: category_id
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Only this category
+      - name: brand_id
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Only this brand
+      - name: stock_status
+        in: query
+        required: false
+        schema:
+          type: string
+        description: 'One or more of ok, low, out, unknown, not_tracked, separated by commas. low = more than 0 and at or below the alert level;
+          out = 0 or less (out is NOT part of low). Example: stock_status=low,out'
+      - name: is_active
+        in: query
+        required: false
+        schema:
+          type: boolean
+        description: Default true
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Page number, from 1
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Rows per page, default 20, max 100
+    post:
+      tags:
+      - Catalogue
+      summary: Add a product
+      description: 'Used by: Shahwaiz. WBS task: Product forms (W3).'
+      operationId: post_products
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    id: 10
+                    category:
+                      id: 1
+                      name: Air Conditioner
+                    brand:
+                      id: 1
+                      name: Alpha
+                    model: AC-12INV
+                    variant: ''
+                    display_name: Alpha AC-12INV Inverter AC 1 Ton
+                    item_type: goods
+                    unit: set
+                    colour: null
+                    specs:
+                      capacity_ton: 1
+                      type: split
+                      inverter: true
+                      heat_and_cool: true
+                    retail_price: 120000.0
+                    price_includes_tax: true
+                    tax_rate_pct: 18.0
+                    tax_on_retail_price: true
+                    wholesale_price: null
+                    price_list_date: null
+                    stock_qty: null
+                    stock_status: unknown
+                    low_stock_threshold: 1
+                    track_serial: true
+                    warranty_text: Compressor 10 years
+                    aliases:
+                    - ek ton alpha
+                    is_active: true
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  category_id: 1
+                  brand_id: 1
+                  model: AC-12INV
+                  variant: ''
+                  display_name: Alpha AC-12INV Inverter AC 1 Ton
+                  unit: set
+                  specs:
+                    capacity_ton: 1
+                    type: split
+                    inverter: true
+                    heat_and_cool: true
+                  retail_price: 120000
+                  tax_rate_pct: 18
+                  low_stock_threshold: 1
+                  track_serial: true
+                  aliases:
+                  - ek ton alpha
+  /products/{product_id}:
+    get:
+      tags:
+      - Catalogue
+      summary: One product with aliases and warranty
+      description: 'Used by: Shahwaiz. WBS task: Product forms (W3).'
+      operationId: get_products_product_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    id: 2
+                    category: &id003
+                      id: 1
+                      name: Air Conditioner
+                    brand: &id004
+                      id: 1
+                      name: Alpha
+                    model: AC-18INV
+                    variant: ''
+                    display_name: Alpha AC-18INV Inverter AC 1.5 Ton
+                    item_type: goods
+                    unit: set
+                    colour: null
+                    specs: &id005
+                      capacity_ton: 1.5
+                      type: split
+                      inverter: true
+                      heat_and_cool: true
+                    retail_price: 150000.0
+                    price_includes_tax: true
+                    tax_rate_pct: 18.0
+                    tax_on_retail_price: true
+                    wholesale_price: null
+                    price_list_date: null
+                    stock_qty: 2
+                    stock_status: low
+                    low_stock_threshold: 2
+                    track_serial: true
+                    warranty_text: Compressor 10 years
+                    aliases: &id006
+                    - dedh ton alpha
+                    - 1.5 ton inverter
+                    is_active: true
+        '404':
+          $ref: '#/components/responses/E404'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: product_id
+        in: path
+        required: true
+        schema:
+          type: integer
+    patch:
+      tags:
+      - Catalogue
+      summary: Edit a product (price, threshold, aliases)
+      description: 'Stock cannot be changed here; use stock movements.
+
+
+        Used by: Shahwaiz. WBS task: Product forms (W3).'
+      operationId: patch_products_product_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    id: 2
+                    category: *id003
+                    brand: *id004
+                    model: AC-18INV
+                    variant: ''
+                    display_name: Alpha AC-18INV Inverter AC 1.5 Ton
+                    item_type: goods
+                    unit: set
+                    colour: null
+                    specs: *id005
+                    retail_price: 155000.0
+                    price_includes_tax: true
+                    tax_rate_pct: 18.0
+                    tax_on_retail_price: true
+                    wholesale_price: null
+                    price_list_date: null
+                    stock_qty: 2
+                    stock_status: low
+                    low_stock_threshold: 2
+                    track_serial: true
+                    warranty_text: Compressor 10 years
+                    aliases: *id006
+                    is_active: true
+        '404':
+          $ref: '#/components/responses/E404'
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: product_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  retail_price: 155000
+                  price_list_date: '2026-12-01'
+                  low_stock_threshold: 2
+  /products/import:
+    post:
+      tags:
+      - Catalogue
+      summary: Upload a products CSV; dry_run=true only checks it
+      description: 'Body: multipart/form-data with field ''file''. CSV rules: UTF-8, comma separated, first row = headers, exactly these lower-case
+        names, any order. Required: category, model, display_name, retail_price. Optional: brand, variant, unit, colour, tax_rate_pct, tax_on_retail_price,
+        wholesale_price, stock_qty, low_stock_threshold, track_serial, price_list_date (YYYY-MM-DD), price_source, aliases (separated by |). yes/no
+        columns accept yes, no, true, false, 1, 0. stock_qty: blank = not counted; a whole number 0 or more = opening count, accepted only for
+        a new product or one never counted (otherwise that row is an error: use a stock movement). Specs are not in the CSV (use the product form).
+        A wrong or missing header gives 422 invalid_csv before any row is read; row problems come back in errors[] with the row number and the
+        header name.
+
+
+        Used by: Shahwaiz. WBS task: Product forms (W3), Products (W2).'
+      operationId: post_products_import
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    dry_run: true
+                    rows_total: 120
+                    rows_ok: 117
+                    rows_with_errors: 3
+                    errors:
+                    - row: 14
+                      column: retail_price
+                      message: Price must be more than 0
+                    - row: 87
+                      column: model
+                      message: Model has a space at the end
+                    - row: 103
+                      column: stock_qty
+                      message: Stock already counted for this product; use a stock movement
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: dry_run
+        in: query
+        required: false
+        schema:
+          type: boolean
+        description: true = check only, save nothing
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+              required:
+              - file
+  /products/{product_id}/stock-movements:
+    get:
+      tags:
+      - Stock
+      summary: Stock history of one product
+      description: 'Used by: Shahwaiz. WBS task: Inventory list (W2).'
+      operationId: get_products_product_id_stock_movements
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    items:
+                    - id: 2
+                      movement_type: opening
+                      quantity_change: 4
+                      stock_after: 4
+                      reason: Opening stock loaded with the catalogue
+                      bill_no: null
+                      created_at: '2026-12-01T09:00:00+05:00'
+                    - id: 9
+                      movement_type: sale
+                      quantity_change: -2
+                      stock_after: 2
+                      reason: Bill 1
+                      bill_no: 1
+                      created_at: '2026-12-07T11:30:00+05:00'
+                    page: 1
+                    page_size: 20
+                    total: 2
+        '404':
+          $ref: '#/components/responses/E404'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: product_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Page number, from 1
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Rows per page, default 20, max 100
+    post:
+      tags:
+      - Stock
+      summary: Record opening count, purchase, damage or adjustment
+      description: 'movement_type: opening, purchase, damaged, purchase_return, adjustment. Sales come from bills only.
+
+
+        Used by: Shahwaiz. WBS task: Inventory list (W2).'
+      operationId: post_products_product_id_stock_movements
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    movement:
+                      id: 12
+                      movement_type: opening
+                      quantity_change: 5
+                      stock_after: 5
+                      reason: First physical count
+                      created_at: '2026-12-07T19:00:00+05:00'
+                    product:
+                      id: 3
+                      display_name: Gamma TV-43Q 43 inch QLED TV
+                      model: TV-43Q
+                      variant: ''
+                      retail_price: 80000.0
+                      stock_qty: 5
+                      stock_status: ok
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: LED TV
+                      brand: Gamma
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: product_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  movement_type: opening
+                  quantity_change: 5
+                  reason: First physical count
+  /alerts/low-stock:
+    get:
+      tags:
+      - Stock
+      summary: Items that are low, out of stock, or never counted
+      description: 'Used by: Shahwaiz, Sarab. WBS task: Inventory list (W2), Bot messages (W1): low-stock alert.'
+      operationId: get_alerts_low_stock
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    items:
+                    - id: 2
+                      display_name: Alpha AC-18INV Inverter AC 1.5 Ton
+                      model: AC-18INV
+                      variant: ''
+                      retail_price: 150000.0
+                      stock_qty: 2
+                      stock_status: low
+                      low_stock_threshold: 2
+                      unit: set
+                      category: Air Conditioner
+                      brand: Alpha
+                    - id: 8
+                      display_name: Beta WM-140A Automatic 14 kg (Black)
+                      model: WM-140A
+                      variant: Black
+                      retail_price: 100000.0
+                      stock_qty: 1
+                      stock_status: low
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: Washing Machine
+                      brand: Beta
+                    - id: 5
+                      display_name: Beta WM-100 Twin Tub 10 kg
+                      model: WM-100
+                      variant: 10 kg
+                      retail_price: 28000.0
+                      stock_qty: 0
+                      stock_status: out
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: Washing Machine
+                      brand: Beta
+                    - id: 6
+                      display_name: Beta WM-100 Lite 8 kg
+                      model: WM-100
+                      variant: Lite 8 kg
+                      retail_price: 24000.0
+                      stock_qty: 0
+                      stock_status: out
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: Washing Machine
+                      brand: Beta
+                    - id: 3
+                      display_name: Gamma TV-43Q 43 inch QLED TV
+                      model: TV-43Q
+                      variant: ''
+                      retail_price: 80000.0
+                      stock_qty: null
+                      stock_status: unknown
+                      low_stock_threshold: 1
+                      unit: piece
+                      category: LED TV
+                      brand: Gamma
+                    counts:
+                      low: 2
+                      out: 2
+                      unknown: 1
+        '401':
+          $ref: '#/components/responses/E401'
+  /customers:
+    get:
+      tags:
+      - Customers
+      summary: Customer list with balances
+      description: 'Used by: Shahwaiz, Abbas. WBS task: Customers and khata (W3), Customer finder (W3).'
+      operationId: get_customers
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    items:
+                    - id: 1
+                      name: Bilal Ahmed (DEMO)
+                      customer_type: regular
+                      business_name: null
+                      phone: '+923000000101'
+                      area: Model Town
+                      discount_pct: null
+                      credit_limit: null
+                      notes: null
+                      is_active: true
+                      balance: 0.0
+                      consent_status: opted_in
+                    - id: 2
+                      name: Usman Raza (DEMO)
+                      customer_type: shop
+                      business_name: Raza Electronics (DEMO)
+                      phone: '+923000000102'
+                      area: Anarkali
+                      discount_pct: null
+                      credit_limit: null
+                      notes: null
+                      is_active: true
+                      balance: 22560.0
+                      consent_status: opted_in
+                    - id: 3
+                      name: Sana Iqbal (DEMO)
+                      customer_type: regular
+                      business_name: null
+                      phone: '+923000000103'
+                      area: Johar Town
+                      discount_pct: null
+                      credit_limit: null
+                      notes: null
+                      is_active: true
+                      balance: 0.0
+                      consent_status: opted_in
+                    page: 1
+                    page_size: 20
+                    total: 3
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: search
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Name, business name, area or phone
+      - name: customer_type
+        in: query
+        required: false
+        schema:
+          type: string
+        description: regular or shop
+      - name: has_balance
+        in: query
+        required: false
+        schema:
+          type: boolean
+        description: true = only customers who owe money
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Page number, from 1
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Rows per page, default 20, max 100
+    post:
+      tags:
+      - Customers
+      summary: Add a customer (WhatsApp consent optional)
+      description: 'consent is optional. Without it the customer is saved with consent_status not_recorded, and bills or reminders cannot be sent
+        to them on WhatsApp until consent is recorded (POST /customers/{customer_id}/consents). A customer with no phone can still get printed
+        bills.
+
+
+        Used by: Shahwaiz, Sarab. WBS task: Customers (W2).'
+      operationId: post_customers
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    id: 4
+                    name: Kamran Ali (DEMO)
+                    customer_type: regular
+                    business_name: null
+                    phone: '+923000000104'
+                    area: Gulberg
+                    discount_pct: null
+                    credit_limit: null
+                    notes: null
+                    is_active: true
+                    balance: 0.0
+                    default_discount_pct: 4.0
+                    consent:
+                      status: opted_in
+                      method: dashboard
+                      recorded_at: '2026-12-07T19:10:00+05:00'
+                    consent_status: opted_in
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  name: Kamran Ali (DEMO)
+                  customer_type: regular
+                  phone: '+923000000104'
+                  area: Gulberg
+                  consent:
+                    status: opted_in
+                    method: dashboard
+  /customers/import:
+    post:
+      tags:
+      - Customers
+      summary: Add many customers from a CSV or shared contact cards (vCard)
+      description: 'Body: multipart/form-data with field ''file'' (.csv or .vcf contact cards). CSV rules as for products. Required: name. Optional:
+        customer_type (regular or shop, default regular), business_name, phone (+92...), area, discount_pct, notes, whatsapp_consent (yes = agreed,
+        no = refused, blank = not recorded). .vcf: name and phone from each card; consent comes from the consent field of the request.
+
+
+        Used by: Shahwaiz, Sarab. WBS task: Customers (W2).'
+      operationId: post_customers_import
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    dry_run: false
+                    rows_total: 3
+                    rows_ok: 2
+                    rows_with_errors: 1
+                    errors:
+                    - row: 3
+                      column: phone
+                      message: This phone number is already a customer
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: dry_run
+        in: query
+        required: false
+        schema:
+          type: boolean
+        description: true = check only
+      - name: consent
+        in: query
+        required: false
+        schema:
+          type: boolean
+        description: '.vcf only: true = the shopkeeper confirms these customers agreed to get bills on WhatsApp'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+              required:
+              - file
+  /customers/{customer_id}:
+    get:
+      tags:
+      - Customers
+      summary: One customer with balance and consent
+      description: 'Used by: Shahwaiz. WBS task: Customers and khata (W3).'
+      operationId: get_customers_customer_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    id: 2
+                    name: Usman Raza (DEMO)
+                    customer_type: shop
+                    business_name: Raza Electronics (DEMO)
+                    phone: '+923000000102'
+                    area: Anarkali
+                    discount_pct: null
+                    credit_limit: null
+                    notes: null
+                    is_active: true
+                    balance: 22560.0
+                    consent:
+                      status: opted_in
+                      method: contact_card
+                      recorded_at: '2026-12-01T10:00:00+05:00'
+                    consent_status: opted_in
+                    default_discount_pct: 6.0
+        '404':
+          $ref: '#/components/responses/E404'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: customer_id
+        in: path
+        required: true
+        schema:
+          type: integer
+    patch:
+      tags:
+      - Customers
+      summary: Edit a customer
+      description: 'Used by: Shahwaiz. WBS task: Customers and khata (W3).'
+      operationId: patch_customers_customer_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    id: 2
+                    name: Usman Raza (DEMO)
+                    customer_type: shop
+                    business_name: Raza Electronics (DEMO)
+                    phone: '+923000000102'
+                    area: Anarkali
+                    discount_pct: 8.0
+                    credit_limit: null
+                    notes: Pays every Saturday (DEMO)
+                    is_active: true
+                    balance: 22560.0
+                    consent:
+                      status: opted_in
+                      method: contact_card
+                      recorded_at: '2026-12-01T10:00:00+05:00'
+                    consent_status: opted_in
+                    default_discount_pct: 8.0
+        '404':
+          $ref: '#/components/responses/E404'
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: customer_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  discount_pct: 8
+                  notes: Pays every Saturday (DEMO)
+  /customers/{customer_id}/khata:
+    get:
+      tags:
+      - Customers
+      summary: Khata ledger with running balance
+      description: 'Used by: Shahwaiz, Abbas. WBS task: Customers and khata (W3), Chat commands (W4).'
+      operationId: get_customers_customer_id_khata
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    customer:
+                      id: 1
+                      name: Bilal Ahmed (DEMO)
+                      phone: '+923000000101'
+                    balance: 0.0
+                    entries:
+                    - id: 1
+                      entry_at: '2026-12-07T11:30:00+05:00'
+                      entry_type: sale
+                      description: Bill 1
+                      bill_id: 1
+                      bill_no: 1
+                      payment_id: null
+                      debit: 288000.0
+                      credit: 0.0
+                      running_balance: 288000.0
+                    - id: 2
+                      entry_at: '2026-12-07T12:06:00+05:00'
+                      entry_type: payment
+                      description: Payment by bank_transfer
+                      bill_id: 1
+                      bill_no: 1
+                      payment_id: 1
+                      debit: 0.0
+                      credit: 250000.0
+                      running_balance: 38000.0
+                    - id: 3
+                      entry_at: '2026-12-07T17:40:00+05:00'
+                      entry_type: payment
+                      description: Payment by cash
+                      bill_id: 1
+                      bill_no: 1
+                      payment_id: 2
+                      debit: 0.0
+                      credit: 38000.0
+                      running_balance: 0.0
+        '404':
+          $ref: '#/components/responses/E404'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: customer_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: from
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Date, e.g. 2026-12-01
+      - name: to
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Date
+  /customers/{customer_id}/consents:
+    post:
+      tags:
+      - Customers
+      summary: Record that a customer agreed or asked to stop
+      description: 'Used by: Sarab, Shahwaiz. WBS task: Customers (W2).'
+      operationId: post_customers_customer_id_consents
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    customer_id: 1
+                    phone: '+923000000101'
+                    status: opted_out
+                    method: whatsapp_reply
+                    recorded_at: '2026-12-07T19:20:00+05:00'
+        '404':
+          $ref: '#/components/responses/E404'
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: customer_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  status: opted_out
+                  method: whatsapp_reply
+                  note: Replied STOP
+  /customers/{customer_id}/payments:
+    post:
+      tags:
+      - Money
+      summary: Payment towards the khata with no bill
+      description: 'Used by: Shahwaiz. WBS task: Payments and jobs (W4).'
+      operationId: post_customers_customer_id_payments
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    payment:
+                      id: 4
+                      bill_id: null
+                      customer_id: 2
+                      amount: 10000.0
+                      method: cash
+                      reference: null
+                      proof_media_id: null
+                      status: confirmed
+                      received_at: '2026-12-07T19:30:00+05:00'
+                      checked_at: '2026-12-07T19:30:00+05:00'
+                    customer_balance: 12560.0
+        '404':
+          $ref: '#/components/responses/E404'
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: customer_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  amount: 10000
+                  method: cash
+                  reference: null
+  /customers/{customer_id}/reminder-link:
+    get:
+      tags:
+      - Money
+      summary: One-tap WhatsApp payment reminder link
+      description: 'Used by: Shahwaiz. WBS task: Customers and khata (W3), Payments and jobs (W4).'
+      operationId: get_customers_customer_id_reminder_link
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    customer_id: 2
+                    balance: 22560.0
+                    phone: '+923000000102'
+                    text: Assalam o Alaikum Usman Raza (DEMO), ABC Traders (DEMO) ka aap ki taraf Rs 22,560 baqi hai. Shukriya.
+                    wa_me_link: https://wa.me/923000000102?text=Assalam%20o%20Alaikum%20Usman%20Raza%20%28DEMO%29%2C%20ABC%20Traders%20%28DEMO%29%20ka%20aap%20ki%20taraf%20Rs%2022%2C560%20baqi%20hai.%20Shukriya.
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: customer_id
+        in: path
+        required: true
+        schema:
+          type: integer
+  /orders:
+    post:
+      tags:
+      - Orders and bills
+      summary: Save an incoming order (text, voice transcript, counter sale)
+      description: '409 if wa_message_id was already received (duplicate webhook).
+
+
+        Used by: Sarab, Abbas. WBS task: WhatsApp connection (W2), Voice orders (W4).'
+      operationId: post_orders
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    id: 3
+                    source: whatsapp_voice
+                    customer_name_typed: Sana
+                    customer_id: null
+                    order_text: Sana baji ke liye 1 Beta 140 black automatic aur ek pedestal pankha
+                    parse_status: pending
+                    status: open
+                    created_at: '2026-12-07T18:04:00+05:00'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  source: whatsapp_voice
+                  wa_message_id: wamid.DEMO15
+                  customer_name_typed: Sana
+                  order_text: Sana baji ke liye 1 Beta 140 black automatic aur ek pedestal pankha
+  /orders/{order_id}/draft-bill:
+    post:
+      tags:
+      - Orders and bills
+      summary: Turn the parsed order into a draft bill; unknown items flagged
+      description: 'The items shape must match Abbas''s Parser rules file. Discount = customer''s own, else the shop default for the customer
+        type.
+
+
+        Used by: Abbas, Sarab. WBS task: Draft bill (W3).'
+      operationId: post_orders_order_id_draft_bill
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    id: 3
+                    bill_no: null
+                    status: draft
+                    payment_status: null
+                    is_delivered: false
+                    shop:
+                      id: 1
+                      name: ABC Traders (DEMO)
+                      city: Lahore
+                      address: null
+                      phone: '+924200000001'
+                    customer: &id007
+                      id: 3
+                      name: Sana Iqbal (DEMO)
+                      phone: '+923000000103'
+                    order_id: 3
+                    change_count: 0
+                    lines:
+                    - line_no: 1
+                      product_id: 8
+                      brand: Beta
+                      model: WM-140A
+                      serial_numbers: []
+                      description: Beta WM-140A Automatic 14 kg (Black)
+                      unit: piece
+                      quantity: 1
+                      unit_price: 100000.0
+                      retail_price: 100000.0
+                      tax_on_retail_price: true
+                      discount_pct: 4.0
+                      discount_amount: 4000.0
+                      line_total: 96000.0
+                      tax_rate_pct: 18.0
+                      tax_amount: 15254.24
+                      warranty_text: 1 year; motor 5 years; PCB kit 2 years
+                      match_confidence: 0.91
+                      needs_review: false
+                    - line_no: 2
+                      product_id: null
+                      brand: null
+                      model: null
+                      serial_numbers: []
+                      description: pedestal pankha
+                      unit: piece
+                      quantity: 1
+                      unit_price: 0.0
+                      retail_price: null
+                      tax_on_retail_price: true
+                      discount_pct: null
+                      discount_amount: 0.0
+                      line_total: 0.0
+                      tax_rate_pct: 18.0
+                      tax_amount: 0.0
+                      warranty_text: null
+                      match_confidence: 0.32
+                      needs_review: true
+                    subtotal: 100000.0
+                    discount_total: 4000.0
+                    total: 96000.0
+                    tax_included: 15254.24
+                    show_tax: true
+                    payment_details: null
+                    paid: 0.0
+                    due: 96000.0
+                    payments: []
+                    created_at: '2026-12-07T18:05:00+05:00'
+                    sent_at: null
+                    expires_at: null
+                    confirmed_at: null
+                    delivered_at: null
+                    cancelled_at: null
+                    cancel_reason: null
+                    pdf_url: /api/v1/bills/3/pdf
+        '404':
+          $ref: '#/components/responses/E404'
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  customer_id: 3
+                  items:
+                  - product_id: 8
+                    text: Beta 140 black automatic
+                    quantity: 1
+                    match_confidence: 0.91
+                  - product_id: null
+                    text: pedestal pankha
+                    quantity: 1
+                    match_confidence: 0.32
+  /bills:
+    get:
+      tags:
+      - Orders and bills
+      summary: Bill list for the orders board
+      description: 'Used by: Shahwaiz. WBS task: Orders board (W2).'
+      operationId: get_bills
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    items:
+                    - id: 3
+                      bill_no: null
+                      status: draft
+                      payment_status: null
+                      is_delivered: false
+                      total: 96000.0
+                      paid: 0.0
+                      due: 96000.0
+                      created_at: '2026-12-07T18:05:00+05:00'
+                      confirmed_at: null
+                      customer: *id007
+                      items_count: 2
+                      needs_review: true
+                    - id: 2
+                      bill_no: 2
+                      status: confirmed
+                      payment_status: unpaid
+                      is_delivered: true
+                      total: 22560.0
+                      paid: 0.0
+                      due: 22560.0
+                      created_at: '2026-12-07T14:02:00+05:00'
+                      confirmed_at: '2026-12-07T14:15:00+05:00'
+                      customer:
+                        id: 2
+                        name: Usman Raza (DEMO)
+                        phone: '+923000000102'
+                      items_count: 1
+                      needs_review: false
+                    - id: 1
+                      bill_no: 1
+                      status: confirmed
+                      payment_status: paid
+                      is_delivered: true
+                      total: 288000.0
+                      paid: 288000.0
+                      due: 0.0
+                      created_at: '2026-12-07T11:20:00+05:00'
+                      confirmed_at: '2026-12-07T11:30:00+05:00'
+                      customer: &id008
+                        id: 1
+                        name: Bilal Ahmed (DEMO)
+                        phone: '+923000000101'
+                      items_count: 1
+                      needs_review: false
+                    page: 1
+                    page_size: 20
+                    total: 3
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+        description: draft, sent, confirmed, cancelled, expired
+      - name: payment_status
+        in: query
+        required: false
+        schema:
+          type: string
+        description: unpaid, partial, paid
+      - name: delivered
+        in: query
+        required: false
+        schema:
+          type: boolean
+        description: Delivered or not
+      - name: customer_id
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: One customer
+      - name: from
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Date
+      - name: to
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Date
+      - name: search
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Bill number or customer name
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Page number, from 1
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Rows per page, default 20, max 100
+  /bills/{bill_id}:
+    get:
+      tags:
+      - Orders and bills
+      summary: One bill with lines, payments and shop header (all the PDF needs)
+      description: 'Used by: Hannan, Shahwaiz, Sarab. WBS task: PDF bill (W2), Orders board (W2).'
+      operationId: get_bills_bill_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value: &id010
+                    id: 1
+                    bill_no: 1
+                    status: confirmed
+                    payment_status: paid
+                    is_delivered: true
+                    shop:
+                      id: 1
+                      name: ABC Traders (DEMO)
+                      city: Lahore
+                      address: null
+                      phone: '+924200000001'
+                    customer: *id008
+                    order_id: 1
+                    change_count: 0
+                    lines:
+                    - line_no: 1
+                      product_id: 2
+                      brand: Alpha
+                      model: AC-18INV
+                      serial_numbers: []
+                      description: Alpha AC-18INV Inverter AC 1.5 Ton
+                      unit: set
+                      quantity: 2
+                      unit_price: 150000.0
+                      retail_price: 150000.0
+                      tax_on_retail_price: true
+                      discount_pct: 4.0
+                      discount_amount: 12000.0
+                      line_total: 288000.0
+                      tax_rate_pct: 18.0
+                      tax_amount: 45762.71
+                      warranty_text: Compressor 10 years
+                      match_confidence: 0.96
+                      needs_review: false
+                    subtotal: 300000.0
+                    discount_total: 12000.0
+                    total: 288000.0
+                    tax_included: 45762.71
+                    show_tax: true
+                    payment_details:
+                    - method: bank_transfer
+                      bank_name: Demo Bank (DEMO)
+                      account_title: ABC Traders (DEMO)
+                      account_number: DEMO-0000-0001
+                    - method: jazzcash
+                      account_title: ABC Traders (DEMO)
+                      account_number: DEMO-JC-0001
+                    paid: 288000.0
+                    due: 0.0
+                    payments:
+                    - id: 1
+                      bill_id: 1
+                      customer_id: 1
+                      amount: 250000.0
+                      method: bank_transfer
+                      reference: DEMO-REF-1
+                      proof_media_id: null
+                      status: confirmed
+                      received_at: '2026-12-07T12:05:00+05:00'
+                      checked_at: '2026-12-07T12:06:00+05:00'
+                    - &id011
+                      id: 2
+                      bill_id: 1
+                      customer_id: 1
+                      amount: 38000.0
+                      method: cash
+                      reference: null
+                      proof_media_id: null
+                      status: confirmed
+                      received_at: '2026-12-07T17:40:00+05:00'
+                      checked_at: '2026-12-07T17:40:00+05:00'
+                    created_at: '2026-12-07T11:20:00+05:00'
+                    sent_at: '2026-12-07T11:21:00+05:00'
+                    expires_at: '2026-12-08T11:21:00+05:00'
+                    confirmed_at: '2026-12-07T11:30:00+05:00'
+                    delivered_at: '2026-12-07T13:00:00+05:00'
+                    cancelled_at: null
+                    cancel_reason: null
+                    pdf_url: /api/v1/bills/1/pdf
+        '404':
+          $ref: '#/components/responses/E404'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: bill_id
+        in: path
+        required: true
+        schema:
+          type: integer
+    patch:
+      tags:
+      - Orders and bills
+      summary: Replace the lines of a draft or sent bill
+      description: 'customer_change_request=true adds 1 to change_count; a third change is refused (409). May also send show_tax (true/false)
+        to show or hide the tax line on this bill only; the answer''s show_tax is the final choice.
+
+
+        Used by: Sarab, Shahwaiz. WBS task: Confirm and change (W4).'
+      operationId: patch_bills_bill_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    id: 3
+                    bill_no: null
+                    status: draft
+                    payment_status: null
+                    is_delivered: false
+                    shop:
+                      id: 1
+                      name: ABC Traders (DEMO)
+                      city: Lahore
+                      address: null
+                      phone: '+924200000001'
+                    customer:
+                      id: 3
+                      name: Sana Iqbal (DEMO)
+                      phone: '+923000000103'
+                    order_id: 3
+                    change_count: 0
+                    lines: &id009
+                    - line_no: 1
+                      product_id: 8
+                      brand: Beta
+                      model: WM-140A
+                      serial_numbers: []
+                      description: Beta WM-140A Automatic 14 kg (Black)
+                      unit: piece
+                      quantity: 1
+                      unit_price: 100000.0
+                      retail_price: 100000.0
+                      tax_on_retail_price: true
+                      discount_pct: 4.0
+                      discount_amount: 4000.0
+                      line_total: 96000.0
+                      tax_rate_pct: 18.0
+                      tax_amount: 15254.24
+                      warranty_text: 1 year; motor 5 years; PCB kit 2 years
+                      match_confidence: 0.91
+                      needs_review: false
+                    - line_no: 2
+                      product_id: 1
+                      brand: Alpha
+                      model: FN-100
+                      serial_numbers: []
+                      description: Alpha FN-100 Electric Fan
+                      unit: piece
+                      quantity: 1
+                      unit_price: 15000.0
+                      retail_price: 15000.0
+                      tax_on_retail_price: true
+                      discount_pct: 4.0
+                      discount_amount: 600.0
+                      line_total: 14400.0
+                      tax_rate_pct: 25.0
+                      tax_amount: 3000.0
+                      warranty_text: null
+                      match_confidence: 1.0
+                      needs_review: false
+                    subtotal: 115000.0
+                    discount_total: 4600.0
+                    total: 110400.0
+                    tax_included: 18254.24
+                    show_tax: true
+                    payment_details: null
+                    paid: 0.0
+                    due: 110400.0
+                    payments: []
+                    created_at: '2026-12-07T18:05:00+05:00'
+                    sent_at: null
+                    expires_at: null
+                    confirmed_at: null
+                    delivered_at: null
+                    cancelled_at: null
+                    cancel_reason: null
+                    pdf_url: /api/v1/bills/3/pdf
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: bill_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  lines:
+                  - product_id: 8
+                    quantity: 1
+                    discount_pct: 4
+                  - product_id: 1
+                    quantity: 1
+                    discount_pct: 4
+                  customer_change_request: false
+  /bills/{bill_id}/send:
+    post:
+      tags:
+      - Orders and bills
+      summary: Send the invoice, or send it again after a change; starts a fresh 24-hour expiry
+      description: 'Allowed for draft or sent bills. Every send (also after a Change) restarts the expiry clock (shop setting, 24 hours). 409
+        codes: customer_missing, customer_no_phone (print the bill instead), consent_missing (customer has not agreed or replied STOP), lines_need_review
+        (unknown item or price 0), bill_not_sendable (confirmed, cancelled or expired). A job marks unconfirmed bills expired after the time.
+
+
+        Used by: Sarab. WBS task: Order to customer (W3).'
+      operationId: post_bills_bill_id_send
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    id: 3
+                    bill_no: null
+                    status: sent
+                    payment_status: null
+                    is_delivered: false
+                    shop:
+                      id: 1
+                      name: ABC Traders (DEMO)
+                      city: Lahore
+                      address: null
+                      phone: '+924200000001'
+                    customer:
+                      id: 3
+                      name: Sana Iqbal (DEMO)
+                      phone: '+923000000103'
+                    order_id: 3
+                    change_count: 0
+                    lines: *id009
+                    subtotal: 115000.0
+                    discount_total: 4600.0
+                    total: 110400.0
+                    tax_included: 18254.24
+                    show_tax: true
+                    payment_details:
+                    - method: bank_transfer
+                      bank_name: Demo Bank (DEMO)
+                      account_title: ABC Traders (DEMO)
+                      account_number: DEMO-0000-0001
+                    - method: jazzcash
+                      account_title: ABC Traders (DEMO)
+                      account_number: DEMO-JC-0001
+                    paid: 0.0
+                    due: 110400.0
+                    payments: []
+                    created_at: '2026-12-07T18:05:00+05:00'
+                    sent_at: '2026-12-07T18:12:00+05:00'
+                    expires_at: '2026-12-08T18:12:00+05:00'
+                    confirmed_at: null
+                    delivered_at: null
+                    cancelled_at: null
+                    cancel_reason: null
+                    pdf_url: /api/v1/bills/3/pdf
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: bill_id
+        in: path
+        required: true
+        schema:
+          type: integer
+  /bills/{bill_id}/confirm:
+    post:
+      tags:
+      - Orders and bills
+      summary: 'Customer tapped Confirm: number the bill, stock out, khata Dr (safe to call twice)'
+      description: 'Calling it again returns the same bill_no with already_confirmed=true (sample bill_confirm_again.response).
+
+
+        Used by: Sarab. WBS task: Stock and khata (W3), Confirm and change (W4).'
+      operationId: post_bills_bill_id_confirm
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    bill_id: 3
+                    bill_no: 3
+                    status: confirmed
+                    already_confirmed: false
+                second_tap:
+                  value:
+                    bill_id: 3
+                    bill_no: 3
+                    status: confirmed
+                    already_confirmed: true
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: bill_id
+        in: path
+        required: true
+        schema:
+          type: integer
+  /bills/{bill_id}/cancel:
+    post:
+      tags:
+      - Orders and bills
+      summary: 'Cancel a bill: stock and khata put back exactly'
+      description: 'Used by: Shahwaiz, Sarab. WBS task: Bill cancel (W5).'
+      operationId: post_bills_bill_id_cancel
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    id: 2
+                    bill_no: 2
+                    status: cancelled
+                    payment_status: null
+                    is_delivered: true
+                    shop:
+                      id: 1
+                      name: ABC Traders (DEMO)
+                      city: Lahore
+                      address: null
+                      phone: '+924200000001'
+                    customer:
+                      id: 2
+                      name: Usman Raza (DEMO)
+                      phone: '+923000000102'
+                    order_id: 2
+                    change_count: 0
+                    lines:
+                    - line_no: 1
+                      product_id: 6
+                      brand: Beta
+                      model: WM-100
+                      serial_numbers: []
+                      description: Beta WM-100 Lite 8 kg
+                      unit: piece
+                      quantity: 1
+                      unit_price: 24000.0
+                      retail_price: 24000.0
+                      tax_on_retail_price: true
+                      discount_pct: 6.0
+                      discount_amount: 1440.0
+                      line_total: 22560.0
+                      tax_rate_pct: 18.0
+                      tax_amount: 3661.02
+                      warranty_text: 1 year; wash motor 5 years
+                      match_confidence: 0.88
+                      needs_review: false
+                    subtotal: 24000.0
+                    discount_total: 1440.0
+                    total: 22560.0
+                    tax_included: 3661.02
+                    show_tax: true
+                    payment_details:
+                    - method: bank_transfer
+                      bank_name: Demo Bank (DEMO)
+                      account_title: ABC Traders (DEMO)
+                      account_number: DEMO-0000-0001
+                    - method: jazzcash
+                      account_title: ABC Traders (DEMO)
+                      account_number: DEMO-JC-0001
+                    paid: 0.0
+                    due: 22560.0
+                    payments:
+                    - id: 3
+                      bill_id: 2
+                      customer_id: 2
+                      amount: 22560.0
+                      method: bank_transfer
+                      reference: null
+                      proof_media_id: DEMO-MEDIA-1
+                      status: pending_check
+                      received_at: '2026-12-07T15:10:00+05:00'
+                      checked_at: null
+                    created_at: '2026-12-07T14:02:00+05:00'
+                    sent_at: '2026-12-07T14:03:00+05:00'
+                    expires_at: '2026-12-08T14:03:00+05:00'
+                    confirmed_at: '2026-12-07T14:15:00+05:00'
+                    delivered_at: '2026-12-07T16:30:00+05:00'
+                    cancelled_at: '2026-12-07T20:00:00+05:00'
+                    cancel_reason: Customer changed mind (DEMO)
+                    pdf_url: /api/v1/bills/2/pdf
+        '404':
+          $ref: '#/components/responses/E404'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: bill_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  reason: Customer changed mind (DEMO)
+  /bills/{bill_id}/deliver:
+    post:
+      tags:
+      - Orders and bills
+      summary: Mark a confirmed bill delivered
+      description: 'Used by: Shahwaiz, Abbas. WBS task: Orders board (W2), Chat commands (W4).'
+      operationId: post_bills_bill_id_deliver
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value: *id010
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: bill_id
+        in: path
+        required: true
+        schema:
+          type: integer
+  /bills/{bill_id}/pdf:
+    get:
+      tags:
+      - Orders and bills
+      summary: The invoice PDF (made from GET /bills/{bill_id})
+      description: 'Returns application/pdf. No JSON sample. Available for every bill status. Before Confirm the PDF has no bill number: it shows
+        ''Ref <bill id>'' and ''Not confirmed yet'' (draft: DRAFT watermark, for preview only). Expired and cancelled bills are stamped. The tax
+        line is printed only when the bill''s show_tax is true.
+
+
+        Used by: Sarab, Shahwaiz. WBS task: PDF bill (W2).'
+      operationId: get_bills_bill_id_pdf
+      responses:
+        '200':
+          description: OK
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '404':
+          $ref: '#/components/responses/E404'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: bill_id
+        in: path
+        required: true
+        schema:
+          type: integer
+  /bills/{bill_id}/payments:
+    post:
+      tags:
+      - Money
+      summary: Record a payment for a bill (cash now, or a screenshot to check)
+      description: 'Cash version: the shopkeeper records money received (status confirmed). Screenshot version (bill_payment_screenshot.request
+        / .response): send method and proof_media_id only; the amount is the full amount still due and the status is pending_check (khata unchanged
+        until Paid). If the bill is still ''sent'', the screenshot counts as Confirm: the bill is confirmed first (number, stock out, khata Dr)
+        and confirmed_by_screenshot is true. The same proof_media_id twice returns the same payment.
+
+
+        Used by: Sarab, Shahwaiz. WBS task: Payment check (W4), Payments and jobs (W4).'
+      operationId: post_bills_bill_id_payments
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    payment: *id011
+                    bill:
+                      id: 1
+                      bill_no: 1
+                      total: 288000.0
+                      paid: 288000.0
+                      due: 0.0
+                      payment_status: paid
+                    customer_balance: 0.0
+                screenshot:
+                  value:
+                    payment:
+                      id: 3
+                      bill_id: 2
+                      customer_id: 2
+                      amount: 22560.0
+                      method: bank_transfer
+                      reference: null
+                      proof_media_id: DEMO-MEDIA-1
+                      status: pending_check
+                      received_at: '2026-12-07T15:10:00+05:00'
+                      checked_at: null
+                    confirmed_by_screenshot: false
+                    bill:
+                      id: 2
+                      bill_no: 2
+                      total: 22560.0
+                      paid: 0.0
+                      due: 22560.0
+                      payment_status: unpaid
+                    customer_balance: 22560.0
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: bill_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  amount: 38000
+                  method: cash
+              screenshot:
+                value:
+                  method: bank_transfer
+                  proof_media_id: DEMO-MEDIA-1
+  /payments/{payment_id}/check:
+    post:
+      tags:
+      - Money
+      summary: Shopkeeper taps Paid or Not paid on a screenshot
+      description: 'Used by: Sarab. WBS task: Payment check (W4).'
+      operationId: post_payments_payment_id_check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    payment:
+                      id: 3
+                      bill_id: 2
+                      customer_id: 2
+                      amount: 22560.0
+                      method: bank_transfer
+                      reference: null
+                      proof_media_id: DEMO-MEDIA-1
+                      status: confirmed
+                      received_at: '2026-12-07T15:10:00+05:00'
+                      checked_at: '2026-12-07T15:20:00+05:00'
+                    bill:
+                      id: 2
+                      bill_no: 2
+                      total: 22560.0
+                      paid: 22560.0
+                      due: 0.0
+                      payment_status: paid
+                    customer_balance: 0.0
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: payment_id
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sample:
+                value:
+                  result: paid
+  /reports/summary:
+    get:
+      tags:
+      - Reports
+      summary: Headline numbers for today, this week or this month
+      description: 'Used by: Shahwaiz, Sarab. WBS task: Sales reports (W4), Payments and jobs (W4): weekly summary.'
+      operationId: get_reports_summary
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    period: today
+                    from: '2026-12-07'
+                    to: '2026-12-07'
+                    bills_confirmed: 2
+                    sales_total: 310560.0
+                    discount_total: 13440.0
+                    money_received: 288000.0
+                    unpaid_total_all_customers: 22560.0
+                    pending_payment_checks: 1
+                    stock_alerts:
+                      low: 2
+                      out: 2
+                      unknown: 1
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+        description: today, week, month
+  /reports/sales-by-day:
+    get:
+      tags:
+      - Reports
+      summary: Sales per day for a chart
+      description: 'Used by: Shahwaiz. WBS task: Sales reports (W4).'
+      operationId: get_reports_sales_by_day
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    from: '2026-12-01'
+                    to: '2026-12-07'
+                    days:
+                    - date: '2026-12-01'
+                      bills: 0
+                      sales_total: 0.0
+                    - date: '2026-12-02'
+                      bills: 0
+                      sales_total: 0.0
+                    - date: '2026-12-03'
+                      bills: 0
+                      sales_total: 0.0
+                    - date: '2026-12-04'
+                      bills: 0
+                      sales_total: 0.0
+                    - date: '2026-12-05'
+                      bills: 0
+                      sales_total: 0.0
+                    - date: '2026-12-06'
+                      bills: 0
+                      sales_total: 0.0
+                    - date: '2026-12-07'
+                      bills: 2
+                      sales_total: 310560.0
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: from
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Date
+      - name: to
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Date
+  /reports/top-products:
+    get:
+      tags:
+      - Reports
+      summary: Best-selling products
+      description: 'Used by: Shahwaiz. WBS task: Sales reports (W4).'
+      operationId: get_reports_top_products
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    from: '2026-12-01'
+                    to: '2026-12-07'
+                    items:
+                    - product_id: 2
+                      display_name: Alpha AC-18INV Inverter AC 1.5 Ton
+                      quantity: 2
+                      sales_total: 288000.0
+                    - product_id: 6
+                      display_name: Beta WM-100 Lite 8 kg
+                      quantity: 1
+                      sales_total: 22560.0
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: from
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Date
+      - name: to
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Date
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Default 10
+  /reports/unpaid:
+    get:
+      tags:
+      - Reports
+      summary: Customers who owe money, biggest first
+      description: 'Used by: Shahwaiz. WBS task: Sales reports (W4).'
+      operationId: get_reports_unpaid
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    total: 22560.0
+                    items:
+                    - customer:
+                        id: 2
+                        name: Usman Raza (DEMO)
+                        phone: '+923000000102'
+                      customer_type: shop
+                      balance: 22560.0
+                      oldest_unpaid_bill_no: 2
+                      oldest_unpaid_since: '2026-12-07'
+        '401':
+          $ref: '#/components/responses/E401'
+  /messages/usage:
+    get:
+      tags:
+      - System
+      summary: WhatsApp messages and cost this month
+      description: 'From the message_usage_monthly view. A message costs money only when Meta''s webhook says pricing type ''regular'' AND it
+        was delivered. cost = Meta''s USD price x our USD-to-PKR rate, both taken from the whatsapp_rates table for that day (no prices in code).
+        billable_without_rate > 0 means a rate row is missing for a category.
+
+
+        Used by: Hannan. WBS task: Message counter (W3).'
+      operationId: get_messages_usage
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    month: 2026-12
+                    messages_in: 14
+                    messages_out: 9
+                    billable_delivered: 4
+                    billable_without_rate: 0
+                    by_category:
+                      utility:
+                        count: 4
+                        cost_pkr: 16.8
+                    cost_pkr: 16.8
+                    budget_pkr: null
+                    cost_per_confirmed_bill_pkr: 8.4
+                    rates_used:
+                    - category: utility
+                      valid_from: '2026-10-01'
+                      price_usd: 0.015
+                      usd_to_pkr: 280.0
+                      price_pkr: 4.2
+                    note: DEMO numbers
+        '401':
+          $ref: '#/components/responses/E401'
+      parameters:
+      - name: month
+        in: query
+        required: false
+        schema:
+          type: string
+        description: YYYY-MM
+  /health:
+    get:
+      tags:
+      - System
+      summary: Is the server and database up
+      description: 'Used by: Hannan. WBS task: Repo and test server (W1).'
+      operationId: get_health
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                sample:
+                  value:
+                    status: ok
+                    database: ok
+                    version: 0.4.0
+      security: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          required:
+          - code
+          - message
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: object
+              description: '422 invalid_data: {fields: [{field, code, message}]} where field is a path such as phone or lines[1].quantity. 422
+                invalid_csv: {missing_columns, unknown_columns}. 409: facts about the item, e.g. {bill_id, status}.'
+  responses:
+    E400:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            sample:
+              value:
+                error:
+                  code: bad_request
+                  message: Bad request
+    E401:
+      description: Not logged in or token expired
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            sample:
+              value:
+                error:
+                  code: not_logged_in
+                  message: Not logged in or token expired
+    E403:
+      description: Not allowed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            sample:
+              value:
+                error:
+                  code: forbidden
+                  message: Not allowed
+    E404:
+      description: Not found in your shop
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            sample:
+              value:
+                error:
+                  code: not_found
+                  message: Not found in your shop
+    E409:
+      description: Conflict with the current state (e.g. bill already cancelled, duplicate)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            sample:
+              value:
+                error:
+                  code: bill_not_confirmable
+                  message: Bill 2 is cancelled; it cannot be confirmed
+                  details:
+                    bill_id: 2
+                    status: cancelled
+    E422:
+      description: Invalid data (field-level errors)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            sample:
+              value:
+                error:
+                  code: invalid_data
+                  message: Some fields are not valid
+                  details:
+                    fields:
+                    - field: phone
+                      code: invalid_format
+                      message: Phone must look like +923001234567
+                    - field: lines[1].quantity
+                      code: too_small
+                      message: Quantity must be more than 0
+            csv_headers:
+              value:
+                error:
+                  code: invalid_csv
+                  message: The CSV headers are not right
+                  details:
+                    missing_columns:
+                    - retail_price
+                    unknown_columns:
+                    - Retail price incl. tax (Rs)

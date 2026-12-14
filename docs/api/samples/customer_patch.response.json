@@ -1,0 +1,20 @@
+{
+  "id": 2,
+  "name": "Usman Raza (DEMO)",
+  "customer_type": "shop",
+  "business_name": "Raza Electronics (DEMO)",
+  "phone": "+923000000102",
+  "area": "Anarkali",
+  "discount_pct": 8.0,
+  "credit_limit": null,
+  "notes": "Pays every Saturday (DEMO)",
+  "is_active": true,
+  "balance": 22560.0,
+  "consent": {
+    "status": "opted_in",
+    "method": "contact_card",
+    "recorded_at": "2026-12-01T10:00:00+05:00"
+  },
+  "consent_status": "opted_in",
+  "default_discount_pct": 8.0
+}

@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "about": "Parser rules examples. Each 'expected' is the exact answer the parser must give for 'message'. Demo names only. Check with: py check_parser_examples.py",
+  "examples": [
+    {
+      "id": "P01",
+      "language": "roman_urdu",
+      "tests": "dozen unit, credit payment, bhai removed",
+      "message": "Kamran bhai 2 darjan Samsung 25W charger, udhaar",
+      "expected": {
+        "intent": "order",
+        "customer_name": "Kamran",
+        "payment": "credit",
+        "items": [
+          {"text": "2 darjan Samsung 25W charger", "item": "charger", "brand": "Samsung", "model": null, "details": ["25W"], "quantity": 2, "unit": "dozen"}
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "P02",
+      "language": "roman_urdu",
+      "tests": "kind not said (keep main word), number word 'ek', pankha -> fan (same order as the draft-bill API sample)",
+      "message": "Sana baji ke liye 1 Beta 140 black automatic aur ek pedestal pankha",
+      "expected": {
+        "intent": "order",
+        "customer_name": "Sana",
+        "payment": null,
+        "items": [
+          {"text": "1 Beta 140 black automatic", "item": "automatic", "brand": "Beta", "model": "140", "details": ["black"], "quantity": 1, "unit": null},
+          {"text": "ek pedestal pankha", "item": "fan", "brand": null, "model": null, "details": ["pedestal"], "quantity": 1, "unit": null}
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "P03",
+      "language": "urdu",
+      "tests": "Urdu script, name written in English letters, Urdu number word, watt -> W",
+      "message": "عمران کے لیے تین فلپس ایل ای ڈی بلب 12 واٹ اور ایک ایکسٹینشن بورڈ",
+      "expected": {
+        "intent": "order",
+        "customer_name": "Imran",
+        "payment": null,
+        "items": [
+          {"text": "تین فلپس ایل ای ڈی بلب 12 واٹ", "item": "led bulb", "brand": "Philips", "model": null, "details": ["12W"], "quantity": 3, "unit": null},
+          {"text": "ایک ایکسٹینشن بورڈ", "item": "extension board", "brand": null, "model": null, "details": [], "quantity": 1, "unit": null}
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "P04",
+      "language": "english",
+      "tests": "English, 'type c' -> Type-C, '1 meter' -> 1m, cash payment",
+      "message": "For Usman: 5 Anker type c cables 1 meter, 2 Audionic handsfree, cash",
+      "expected": {
+        "intent": "order",
+        "customer_name": "Usman",
+        "payment": "cash",
+        "items": [
+          {"text": "5 Anker type c cables 1 meter", "item": "data cable", "brand": "Anker", "model": null, "details": ["Type-C", "1m"], "quantity": 5, "unit": null},
+          {"text": "2 Audionic handsfree", "item": "handsfree", "brand": "Audionic", "model": null, "details": [], "quantity": 2, "unit": null}
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "P05",
+      "language": "roman_urdu",
+      "tests": "spelling 'typc', no quantity -> 1, adapter -> charger, place kept in name, note",
+      "message": "bilal hall road ke liye typc cable aur 20 watt adapter, kal subah bhej dena",
+      "expected": {
+        "intent": "order",
+        "customer_name": "Bilal Hall Road",
+        "payment": null,
+        "items": [
+          {"text": "typc cable", "item": "data cable", "brand": null, "model": null, "details": ["Type-C"], "quantity": 1, "unit": null},
+          {"text": "20 watt adapter", "item": "charger", "brand": null, "model": null, "details": ["20W"], "quantity": 1, "unit": null}
+        ],
+        "note": "kal subah bhej dena"
+      }
+    },
+    {
+      "id": "P06",
+      "language": "roman_urdu",
+      "tests": "metre unit, mixed payment -> payment null and note",
+      "message": "Hamza ko 10 meter 3/29 wire aur 2 Osaka 100Ah battery, aadha cash baqi udhaar",
+      "expected": {
+        "intent": "order",
+        "customer_name": "Hamza",
+        "payment": null,
+        "items": [
+          {"text": "10 meter 3/29 wire", "item": "wire", "brand": null, "model": null, "details": ["3/29"], "quantity": 10, "unit": "metre"},
+          {"text": "2 Osaka 100Ah battery", "item": "battery", "brand": "Osaka", "model": null, "details": ["100Ah"], "quantity": 2, "unit": null}
+        ],
+        "note": "aadha cash, baqi udhaar"
+      }
+    },
+    {
+      "id": "P07",
+      "language": "roman_urdu",
+      "tests": "forwarded order with no customer name, box and pair units",
+      "message": "1 dabba Philips 18W tube light aur 2 jora earbuds",
+      "expected": {
+        "intent": "order",
+        "customer_name": null,
+        "payment": null,
+        "items": [
+          {"text": "1 dabba Philips 18W tube light", "item": "tube light", "brand": "Philips", "model": null, "details": ["18W"], "quantity": 1, "unit": "box"},
+          {"text": "2 jora earbuds", "item": "earbuds", "brand": null, "model": null, "details": [], "quantity": 2, "unit": "pair"}
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "P08",
+      "language": "roman_urdu",
+      "tests": "stock query: one item, no customer (chat command)",
+      "message": "Type-C cable ka stock kitna hai",
+      "expected": {
+        "intent": "stock_query",
+        "customer_name": null,
+        "payment": null,
+        "items": [
+          {"text": "Type-C cable", "item": "data cable", "brand": null, "model": null, "details": ["Type-C"], "quantity": 1, "unit": null}
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "P09",
+      "language": "roman_urdu",
+      "tests": "khata query: customer only, no items (chat command)",
+      "message": "Kamran ka khata batao",
+      "expected": {
+        "intent": "khata_query",
+        "customer_name": "Kamran",
+        "payment": null,
+        "items": [],
+        "note": null
+      }
+    },
+    {
+      "id": "P10",
+      "language": "roman_urdu",
+      "tests": "mark delivered: customer only, no items (chat command)",
+      "message": "Sana ka order deliver ho gaya",
+      "expected": {
+        "intent": "mark_delivered",
+        "customer_name": "Sana",
+        "payment": null,
+        "items": [],
+        "note": null
+      }
+    },
+    {
+      "id": "P11",
+      "language": "roman_urdu",
+      "tests": "not an order or command -> unknown, everything empty",
+      "message": "Assalam o alaikum bhai, kal shop khuli hogi?",
+      "expected": {
+        "intent": "unknown",
+        "customer_name": null,
+        "payment": null,
+        "items": [],
+        "note": null
+      }
+    }
+  ]
+}

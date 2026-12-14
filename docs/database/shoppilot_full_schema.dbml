@@ -1,0 +1,416 @@
+// ShopPilot database: all 22 tables (Part 1 + Part 2)
+// Paste this whole file into https://dbdiagram.io/d to draw the diagram.
+// Author: Muhammad Ali Khan, 4 Dec 2026. PostgreSQL 16.
+// Lines that link shop-owned tables use (shop_id, id) pairs in the real SQL;
+// the diagram shows the main link only, to stay readable.
+
+Project ShopPilot {
+  database_type: 'PostgreSQL'
+  Note: 'WhatsApp billing and inventory assistant for Pakistani shops. Every shop-owned table has shop_id.'
+}
+
+// ------------------------------------------------------------------ Shop and login
+Table shops [headercolor: #3498DB] {
+  id bigint [pk, increment]
+  name text [not null]
+  city text
+  address text
+  phone text [note: 'v1.3: the shop\'s own number, printed on invoices']
+  whatsapp_pin_hash text [note: 'shop PIN for the shared bot number, hashed']
+  plan text [not null, default: 'free', note: 'v1.2: free, retail, wholesale']
+  monthly_bill_limit integer [default: 100, note: 'NULL = unlimited']
+  default_discount_regular_pct "numeric(5,2)" [not null, default: 0]
+  default_discount_shop_pct "numeric(5,2)" [not null, default: 0]
+  invoice_expiry_hours integer [not null, default: 24]
+  next_bill_no integer [not null, default: 1]
+  monthly_message_budget_pkr "numeric(10,2)"
+  weekly_summary_enabled boolean [not null, default: true]
+  show_tax_on_bill boolean [not null, default: true, note: 'v0.2: print the tax line; a bill can override']
+  claims_input_tax boolean [not null, default: false, note: 'v0.2: shop files sales tax returns and adjusts tax paid on purchases']
+  payment_details jsonb [not null, default: '[]', note: 'v1.2: list of bank / JazzCash / Easypaisa accounts for customers to pay into']
+  is_demo boolean [not null, default: false]
+  is_active boolean [not null, default: true]
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+}
+
+Table users [headercolor: #3498DB] {
+  id bigint [pk, increment]
+  shop_id bigint [not null, ref: > shops.id]
+  name text [not null]
+  phone text [not null, unique, note: '+92XXXXXXXXXX']
+  password_hash text [not null]
+  role text [not null, default: 'owner', note: 'owner, munshi']
+  is_active boolean [not null, default: true]
+  last_login_at timestamptz
+  created_at timestamptz [not null, default: `now()`]
+}
+
+// ------------------------------------------------------------------ Catalogue
+Table categories [headercolor: #27AE60] {
+  id bigint [pk, increment]
+  name text [not null, unique]
+  default_unit text [not null, default: 'piece']
+  track_serial_default boolean [not null, default: false]
+  spec_keys "text[]" [not null, default: '{}']
+  spec_types jsonb [not null, default: '{}', note: 'v1.2: type of each spec: number (with unit), boolean, text (with examples)']
+}
+
+Table brands [headercolor: #27AE60] {
+  id bigint [pk, increment]
+  name text [not null, note: 'unique ignoring capitals']
+}
+
+Table warranty_policies [headercolor: #27AE60] {
+  id bigint [pk, increment]
+  brand_id bigint [not null, ref: > brands.id]
+  category_id bigint [not null, ref: > categories.id]
+  name text [not null]
+  general_months integer [note: 'NULL = unknown']
+  part_warranties jsonb [not null, default: '[]']
+  source text [not null]
+  is_confirmed boolean [not null, default: false]
+  indexes {
+    (brand_id, category_id, name) [unique]
+  }
+}
+
+Table products [headercolor: #27AE60] {
+  id bigint [pk, increment]
+  shop_id bigint [not null, ref: > shops.id]
+  category_id bigint [not null, ref: > categories.id]
+  brand_id bigint [ref: > brands.id, note: 'NULL for services']
+  model text [not null]
+  variant text [not null, default: '']
+  display_name text [not null]
+  item_type text [not null, default: 'goods', note: 'goods, service']
+  unit text [not null, default: 'piece']
+  colour text
+  specs jsonb [not null, default: '{}']
+  retail_price "numeric(12,2)" [not null, note: 'MRP incl. tax, > 0']
+  price_includes_tax boolean [not null, default: true]
+  tax_rate_pct "numeric(5,2)" [not null, default: 18]
+  wholesale_price "numeric(12,2)"
+  tax_on_retail_price boolean [not null, default: true, note: 'v0.2: Third Schedule: tax worked out on the printed retail price before discount']
+  cost_price "numeric(12,2)" [note: 'PRIVATE: after company discount, without sales tax']
+  cost_sales_tax "numeric(12,2)" [note: 'PRIVATE, v0.2: sales tax paid on one unit']
+  price_list_date date
+  price_source text
+  stock_qty integer [note: 'NULL = not counted; changed only by stock_movements']
+  low_stock_threshold integer
+  track_serial boolean [not null, default: false]
+  warranty_policy_id bigint [ref: > warranty_policies.id]
+  is_active boolean [not null, default: true]
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+  indexes {
+    (shop_id, brand_id, model, variant) [unique, note: 'real index uses lower(model), lower(variant)']
+    (shop_id, category_id)
+  }
+}
+
+Table product_aliases [headercolor: #27AE60] {
+  id bigint [pk, increment]
+  shop_id bigint [not null]
+  product_id bigint [not null, ref: > products.id]
+  alias text [not null]
+}
+
+Table product_price_history [headercolor: #95A5A6, note: 'Later'] {
+  id bigint [pk, increment]
+  shop_id bigint [not null]
+  product_id bigint [not null, ref: > products.id]
+  retail_price "numeric(12,2)" [not null]
+  price_list_date date
+  changed_at timestamptz [not null, default: `now()`]
+  changed_by_user_id bigint [ref: > users.id]
+}
+
+// ------------------------------------------------------------------ Customers
+Table customers [headercolor: #E67E22] {
+  id bigint [pk, increment]
+  shop_id bigint [not null, ref: > shops.id]
+  name text [not null]
+  customer_type text [not null, default: 'regular', note: 'regular, shop']
+  business_name text
+  phone text [note: 'unique per shop; NULL for walk-in']
+  area text
+  discount_pct "numeric(5,2)" [note: 'NULL = shop default for the type']
+  credit_limit "numeric(12,2)"
+  notes text
+  is_active boolean [not null, default: true]
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+  indexes {
+    (shop_id, phone) [unique]
+  }
+}
+
+Table whatsapp_consents [headercolor: #E67E22] {
+  id bigint [pk, increment]
+  shop_id bigint [not null]
+  customer_id bigint [not null, ref: > customers.id]
+  phone text [not null]
+  status text [not null, note: 'opted_in, opted_out']
+  method text [not null, note: 'contact_card, dashboard, whatsapp_reply, in_person']
+  recorded_by_user_id bigint [ref: > users.id]
+  recorded_at timestamptz [not null, default: `now()`]
+  note text
+}
+
+// ------------------------------------------------------------------ Orders and bills
+Table orders [headercolor: #8E44AD] {
+  id bigint [pk, increment]
+  shop_id bigint [not null, ref: > shops.id]
+  source text [not null, note: 'whatsapp_text, whatsapp_voice, counter, dashboard']
+  message_id bigint [ref: > message_log.id]
+  created_by_user_id bigint [ref: > users.id]
+  customer_name_typed text
+  customer_id bigint [ref: > customers.id]
+  order_text text [not null, note: 'text or voice transcript; audio is deleted']
+  parsed jsonb [note: 'AI parser answer']
+  parse_status text [not null, default: 'pending']
+  status text [not null, default: 'open', note: 'open, billed, cancelled']
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table bills [headercolor: #8E44AD] {
+  id bigint [pk, increment]
+  shop_id bigint [not null, ref: > shops.id]
+  bill_no integer [note: 'given at confirm; unique per shop']
+  order_id bigint [ref: > orders.id]
+  customer_id bigint [ref: > customers.id, note: 'NULL = walk-in cash sale']
+  status text [not null, default: 'draft', note: 'draft, sent, confirmed, cancelled, expired']
+  change_count integer [not null, default: 0, note: '0 to 2']
+  subtotal "numeric(12,2)" [not null, default: 0]
+  discount_total "numeric(12,2)" [not null, default: 0]
+  total "numeric(12,2)" [not null, default: 0]
+  tax_included "numeric(12,2)" [not null, default: 0]
+  show_tax boolean [note: 'v0.2: NULL = follow shop setting']
+  payment_details jsonb [note: 'v1.3: copy of the shop accounts when sent or confirmed']
+  sent_at timestamptz
+  expires_at timestamptz
+  confirmed_at timestamptz
+  delivered_at timestamptz
+  cancelled_at timestamptz
+  cancel_reason text
+  pdf_url text
+  created_by_user_id bigint [ref: > users.id]
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+  indexes {
+    (shop_id, bill_no) [unique]
+  }
+}
+
+Table bill_items [headercolor: #8E44AD] {
+  id bigint [pk, increment]
+  shop_id bigint [not null]
+  bill_id bigint [not null, ref: > bills.id]
+  line_no integer [not null]
+  product_id bigint [ref: > products.id, note: 'NULL = unknown item, must be flagged']
+  description text [not null]
+  unit text [not null, default: 'piece']
+  quantity integer [not null]
+  unit_price "numeric(12,2)" [not null, note: 'actual selling price for one unit']
+  retail_price "numeric(12,2)" [note: 'v0.2: printed retail price (MRP) at the time']
+  tax_on_retail_price boolean [not null, default: true, note: 'v0.2: copied from the product']
+  brand text [note: 'v1.3: copied from the product']
+  model text [note: 'v1.3: copied from the product']
+  discount_pct "numeric(5,2)"
+  discount_amount "numeric(12,2)" [not null, default: 0]
+  line_total "numeric(12,2)" [note: 'generated: quantity x unit_price - discount_amount']
+  tax_rate_pct "numeric(5,2)" [not null, default: 18]
+  tax_amount "numeric(12,2)" [note: 'generated: tax inside; on the retail price before discount when tax_on_retail_price']
+  warranty_text text
+  match_confidence "numeric(4,3)"
+  needs_review boolean [not null, default: false]
+  indexes {
+    (bill_id, line_no) [unique]
+  }
+}
+
+Table bill_item_serials [headercolor: #95A5A6, note: 'Later'] {
+  id bigint [pk, increment]
+  shop_id bigint [not null]
+  bill_item_id bigint [not null, ref: > bill_items.id]
+  serial_no text [not null]
+}
+
+// ------------------------------------------------------------------ Money
+Table payments [headercolor: #C0392B] {
+  id bigint [pk, increment]
+  shop_id bigint [not null, ref: > shops.id]
+  customer_id bigint [ref: > customers.id]
+  bill_id bigint [ref: > bills.id]
+  amount "numeric(12,2)" [not null, note: '> 0']
+  method text [not null, note: 'cash, bank_transfer, jazzcash, easypaisa, cheque, card, other']
+  reference text
+  proof_media_id text [note: 'payment screenshot']
+  status text [not null, default: 'confirmed', note: 'pending_check, confirmed, rejected, reversed']
+  received_at timestamptz [not null, default: `now()`]
+  checked_by_user_id bigint [ref: > users.id]
+  checked_at timestamptz
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table khata_entries [headercolor: #C0392B] {
+  id bigint [pk, increment]
+  shop_id bigint [not null]
+  customer_id bigint [not null, ref: > customers.id]
+  entry_type text [not null, note: 'opening_balance, sale, payment, sale_cancel, payment_reversal, adjustment']
+  debit "numeric(12,2)" [not null, default: 0, note: 'Dr: customer owes more']
+  credit "numeric(12,2)" [not null, default: 0, note: 'Cr: customer owes less']
+  bill_id bigint [ref: > bills.id]
+  payment_id bigint [ref: > payments.id]
+  description text
+  entry_at timestamptz [not null, default: `now()`]
+  created_by_user_id bigint [ref: > users.id]
+}
+
+// ------------------------------------------------------------------ Stock and buying
+Table stock_movements [headercolor: #16A085] {
+  id bigint [pk, increment]
+  shop_id bigint [not null]
+  product_id bigint [not null, ref: > products.id]
+  movement_type text [not null, note: 'opening, purchase, sale, sale_return, sale_cancel, purchase_return, damaged, adjustment']
+  quantity_change integer [not null, note: '+ in, - out']
+  bill_item_id bigint [ref: > bill_items.id]
+  purchase_item_id bigint [ref: > purchase_items.id]
+  reason text
+  created_by_user_id bigint [ref: > users.id]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table suppliers [headercolor: #95A5A6, note: 'Later, PRIVATE'] {
+  id bigint [pk, increment]
+  shop_id bigint [not null, ref: > shops.id]
+  name text [not null]
+  phone text
+  notes text
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table purchases [headercolor: #95A5A6, note: 'Later, PRIVATE'] {
+  id bigint [pk, increment]
+  shop_id bigint [not null]
+  supplier_id bigint [not null, ref: > suppliers.id]
+  supplier_invoice_no text [not null]
+  fbr_invoice_no text [note: 'v0.2']
+  invoice_date date [not null]
+  total "numeric(12,2)" [not null]
+  income_tax_withheld "numeric(12,2)" [not null, default: 0, note: 'v0.2: advance tax, not part of cost']
+  created_by_user_id bigint [ref: > users.id]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table purchase_items [headercolor: #95A5A6, note: 'Later, PRIVATE'] {
+  id bigint [pk, increment]
+  shop_id bigint [not null]
+  purchase_id bigint [not null, ref: > purchases.id]
+  product_id bigint [not null, ref: > products.id]
+  quantity integer [not null]
+  retail_price "numeric(12,2)" [note: 'v0.2: MRP per unit on the invoice']
+  trade_discount "numeric(12,2)" [not null, default: 0, note: 'v0.2']
+  unit_cost "numeric(12,2)" [not null, note: 'after trade discount, without sales tax']
+  sales_tax "numeric(12,2)" [not null, default: 0, note: 'v0.2: kept separate']
+  line_total "numeric(12,2)" [note: 'generated']
+  line_total_with_tax "numeric(12,2)" [note: 'generated, v0.2']
+}
+
+// ------------------------------------------------------------------ System
+Table whatsapp_rates [headercolor: #7F8C8D, note: 'v1.3: Meta prices as data; one row per category per change'] {
+  id bigint [pk, increment]
+  valid_from date [not null]
+  category text [not null, note: 'marketing, utility, authentication, service']
+  price_usd "numeric(10,4)" [not null]
+  usd_to_pkr "numeric(10,2)" [not null]
+  note text
+  created_at timestamptz [not null, default: `now()`]
+  indexes {
+    (valid_from, category) [unique]
+  }
+}
+
+Table message_log [headercolor: #7F8C8D] {
+  id bigint [pk, increment]
+  shop_id bigint [ref: > shops.id, note: 'NULL until the sender is matched']
+  direction text [not null, note: 'in, out']
+  wa_message_id text [not null, unique, note: 'stops duplicate webhooks']
+  counterpart_phone text [not null]
+  message_type text [not null]
+  template_name text
+  bill_id bigint [ref: > bills.id]
+  pricing_type text [note: 'v1.3: from Meta webhook: regular (charged), free_customer_service, free_entry_point']
+  pricing_category text [note: 'v1.3: utility, service, marketing, authentication']
+  is_billable boolean [note: 'generated: pricing_type = regular']
+  price_usd "numeric(10,4)" [note: 'v1.3: copied from whatsapp_rates']
+  usd_to_pkr "numeric(10,2)" [note: 'v1.3: copied from whatsapp_rates']
+  cost_pkr "numeric(8,2)" [note: 'generated: price_usd x usd_to_pkr when charged and delivered']
+  status text [not null]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table bot_sessions [headercolor: #7F8C8D, note: 'v1.2: what the bot is waiting for in each WhatsApp chat'] {
+  id bigint [pk, increment]
+  phone text [not null, unique, note: 'one conversation per WhatsApp number']
+  shop_id bigint [ref: > shops.id, note: 'NULL until we know which shop']
+  role text [not null, default: 'unknown', note: 'shopkeeper, customer, unknown']
+  state text [not null, default: 'idle', note: 'e.g. waiting_pin, waiting_customer_name, waiting_change_text']
+  context jsonb [not null, default: '{}', note: 'ids and short choices only, never message text']
+  bill_id bigint [ref: > bills.id, note: 'the bill being talked about; needs shop_id']
+  expires_at timestamptz [note: 'after this the question is forgotten']
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+}
+
+Table audit_logs [headercolor: #95A5A6, note: 'Later'] {
+  id bigint [pk, increment]
+  shop_id bigint [ref: > shops.id]
+  user_id bigint [ref: > users.id]
+  action text [not null]
+  table_name text [not null]
+  row_id bigint
+  old_values jsonb
+  new_values jsonb
+  created_at timestamptz [not null, default: `now()`]
+}
+
+TableGroup shop_and_login {
+  shops
+  users
+}
+TableGroup catalogue {
+  categories
+  brands
+  warranty_policies
+  products
+  product_aliases
+  product_price_history
+}
+TableGroup customers_group {
+  customers
+  whatsapp_consents
+}
+TableGroup orders_and_bills {
+  orders
+  bills
+  bill_items
+  bill_item_serials
+}
+TableGroup money {
+  payments
+  khata_entries
+}
+TableGroup stock_and_buying {
+  stock_movements
+  suppliers
+  purchases
+  purchase_items
+}
+TableGroup system {
+  whatsapp_rates
+  message_log
+  bot_sessions
+  audit_logs
+}

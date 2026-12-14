@@ -1,0 +1,3 @@
+# Only for tests on laptops and in GitHub Actions; not put in the Docker image.
+-r requirements.txt
+pytest==9.2.0

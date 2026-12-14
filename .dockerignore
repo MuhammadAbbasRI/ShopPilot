@@ -1,0 +1,14 @@
+# Kept out of the server image.
+.git
+.github
+.venv
+venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.env
+**/.env
+frontend
+docs
+**/*.md
+pdf/out

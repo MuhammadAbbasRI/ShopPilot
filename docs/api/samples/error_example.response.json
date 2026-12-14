@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "bill_not_confirmable",
+    "message": "Bill 2 is cancelled; it cannot be confirmed",
+    "details": {
+      "bill_id": 2,
+      "status": "cancelled"
+    }
+  }
+}

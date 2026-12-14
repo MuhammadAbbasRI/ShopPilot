@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": 3,
+      "bill_no": null,
+      "status": "draft",
+      "payment_status": null,
+      "is_delivered": false,
+      "total": 96000.0,
+      "paid": 0.0,
+      "due": 96000.0,
+      "created_at": "2026-12-07T18:05:00+05:00",
+      "confirmed_at": null,
+      "customer": {
+        "id": 3,
+        "name": "Sana Iqbal (DEMO)",
+        "phone": "+923000000103"
+      },
+      "items_count": 2,
+      "needs_review": true
+    },
+    {
+      "id": 2,
+      "bill_no": 2,
+      "status": "confirmed",
+      "payment_status": "unpaid",
+      "is_delivered": true,
+      "total": 22560.0,
+      "paid": 0.0,
+      "due": 22560.0,
+      "created_at": "2026-12-07T14:02:00+05:00",
+      "confirmed_at": "2026-12-07T14:15:00+05:00",
+      "customer": {
+        "id": 2,
+        "name": "Usman Raza (DEMO)",
+        "phone": "+923000000102"
+      },
+      "items_count": 1,
+      "needs_review": false
+    },
+    {
+      "id": 1,
+      "bill_no": 1,
+      "status": "confirmed",
+      "payment_status": "paid",
+      "is_delivered": true,
+      "total": 288000.0,
+      "paid": 288000.0,
+      "due": 0.0,
+      "created_at": "2026-12-07T11:20:00+05:00",
+      "confirmed_at": "2026-12-07T11:30:00+05:00",
+      "customer": {
+        "id": 1,
+        "name": "Bilal Ahmed (DEMO)",
+        "phone": "+923000000101"
+      },
+      "items_count": 1,
+      "needs_review": false
+    }
+  ],
+  "page": 1,
+  "page_size": 20,
+  "total": 3
+}

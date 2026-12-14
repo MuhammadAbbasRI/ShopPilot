@@ -1,0 +1,11 @@
+name,default_unit,track_serial_default,spec_keys
+Charger,piece,false,watts|port
+Data Cable,piece,false,connector|length_m
+Audio,piece,false,type|connector
+Power Bank,piece,false,capacity_mah|watts
+Lighting,piece,false,watts|type
+Switch & Socket,piece,false,type|amps
+Extension Board,piece,false,sockets|usb
+Electric Wire,metre,false,size|core
+Battery,piece,false,capacity_ah|type
+UPS & Inverter,piece,true,capacity_va|type

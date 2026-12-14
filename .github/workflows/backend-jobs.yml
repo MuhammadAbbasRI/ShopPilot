@@ -1,0 +1,55 @@
+# Timed backend jobs (WBS Week 4 "Payments and jobs", Ali). Hannan's test-and-deploy.yml is not changed.
+#
+# Every 15 minutes : expire invoices that were not confirmed in time (24 hours by default)
+# Sunday 8 pm PKT  : weekly WhatsApp summary to each shop owner (Sarab's "weekly_summary" template)
+#
+# It calls the test server:  POST <SERVER_URL>/api/v1/jobs/<job>   with header X-Jobs-Secret.
+# Needs two repository secrets (Settings -> Secrets and variables -> Actions), set by Hannan:
+#   SERVER_URL   e.g. https://<test server>.azurewebsites.net   (no / at the end)
+#   JOBS_SECRET  the same long random text as the server's JOBS_SECRET App Setting
+# Until both exist, every run just prints "skipped" and succeeds.
+name: Backend jobs
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+    - cron: "0 15 * * 0"          # 15:00 UTC on Sunday = 8 pm Pakistan time
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which job to run now
+        type: choice
+        options: [expire-bills, weekly-summary]
+        default: expire-bills
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-jobs
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: Run job
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the server
+        env:
+          SERVER_URL: ${{ secrets.SERVER_URL }}
+          JOBS_SECRET: ${{ secrets.JOBS_SECRET }}
+          SCHEDULE: ${{ github.event.schedule }}
+          CHOSEN: ${{ github.event.inputs.job }}
+        run: |
+          if [ -z "$SERVER_URL" ] || [ -z "$JOBS_SECRET" ]; then
+            echo "SERVER_URL or JOBS_SECRET is not set yet: skipped."
+            exit 0
+          fi
+          if [ -n "$CHOSEN" ]; then JOB="$CHOSEN"
+          elif [ "$SCHEDULE" = "0 15 * * 0" ]; then JOB="weekly-summary"
+          else JOB="expire-bills"; fi
+          echo "Running $JOB"
+          curl --fail-with-body --silent --show-error --max-time 60 -X POST \
+            -H "X-Jobs-Secret: $JOBS_SECRET" "$SERVER_URL/api/v1/jobs/$JOB"
+          echo

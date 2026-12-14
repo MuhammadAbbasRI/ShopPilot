@@ -1,0 +1,69 @@
+{
+  "id": 2,
+  "bill_no": 2,
+  "status": "cancelled",
+  "payment_status": null,
+  "is_delivered": true,
+  "shop": {
+    "id": 1,
+    "name": "ABC Traders (DEMO)",
+    "city": "Lahore",
+    "address": null
+  },
+  "customer": {
+    "id": 2,
+    "name": "Usman Raza (DEMO)",
+    "phone": "+923000000102"
+  },
+  "order_id": 2,
+  "change_count": 0,
+  "lines": [
+    {
+      "line_no": 1,
+      "product_id": 6,
+      "description": "Beta WM-100 Lite 8 kg",
+      "unit": "piece",
+      "quantity": 1,
+      "unit_price": 24000.0,
+      "retail_price": 24000.0,
+      "tax_on_retail_price": true,
+      "discount_pct": 6.0,
+      "discount_amount": 1440.0,
+      "line_total": 22560.0,
+      "tax_rate_pct": 18.0,
+      "tax_amount": 3661.02,
+      "warranty_text": "1 year; wash motor 5 years",
+      "match_confidence": 0.88,
+      "needs_review": false
+    }
+  ],
+  "subtotal": 24000.0,
+  "discount_total": 1440.0,
+  "total": 22560.0,
+  "tax_included": 3661.02,
+  "show_tax": true,
+  "paid": 0.0,
+  "due": 22560.0,
+  "payments": [
+    {
+      "id": 3,
+      "bill_id": 2,
+      "customer_id": 2,
+      "amount": 22560.0,
+      "method": "bank_transfer",
+      "reference": null,
+      "proof_media_id": "DEMO-MEDIA-1",
+      "status": "pending_check",
+      "received_at": "2026-12-07T15:10:00+05:00",
+      "checked_at": null
+    }
+  ],
+  "created_at": "2026-12-07T14:02:00+05:00",
+  "sent_at": "2026-12-07T14:03:00+05:00",
+  "expires_at": "2026-12-08T14:03:00+05:00",
+  "confirmed_at": "2026-12-07T14:15:00+05:00",
+  "delivered_at": "2026-12-07T16:30:00+05:00",
+  "cancelled_at": "2026-12-07T20:00:00+05:00",
+  "cancel_reason": "Customer changed mind (DEMO)",
+  "pdf_url": "/api/v1/bills/2/pdf"
+}

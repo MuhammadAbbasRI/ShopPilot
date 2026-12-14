@@ -1,0 +1,41 @@
+{
+  "from": "2026-12-01",
+  "to": "2026-12-07",
+  "days": [
+    {
+      "date": "2026-12-01",
+      "bills": 0,
+      "sales_total": 0.0
+    },
+    {
+      "date": "2026-12-02",
+      "bills": 0,
+      "sales_total": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "bills": 0,
+      "sales_total": 0.0
+    },
+    {
+      "date": "2026-12-04",
+      "bills": 0,
+      "sales_total": 0.0
+    },
+    {
+      "date": "2026-12-05",
+      "bills": 0,
+      "sales_total": 0.0
+    },
+    {
+      "date": "2026-12-06",
+      "bills": 0,
+      "sales_total": 0.0
+    },
+    {
+      "date": "2026-12-07",
+      "bills": 2,
+      "sales_total": 310560.0
+    }
+  ]
+}

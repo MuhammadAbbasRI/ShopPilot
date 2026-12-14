@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets: never push these
+.env
+
+# React
+node_modules/
+dist/
+
+# Editors and system files
+.vscode/
+.idea/
+.DS_Store
+
+# PDF previews (py -m pdf.preview)
+pdf/out/

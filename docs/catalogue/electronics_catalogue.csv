@@ -1,0 +1,201 @@
+category,brand,model,variant,display_name,unit,colour,retail_price,tax_rate_pct,wholesale_price,stock_qty,low_stock_threshold,track_serial,aliases
+Charger,Samsung,EP-TA800,,Samsung EP-TA800 25W Type-C Charger,piece,,3500,18,3100,4,5,false,Samsung 25W charger|Samsung 25 watt charger|25 watt adapter|Samsung typc charger|چارجر
+Charger,Samsung,EP-TA845,,Samsung EP-TA845 45W Type-C Charger,piece,,6500,18,5700,2,5,false,Samsung 45W charger|Samsung 45 watt charger|45 watt adapter|Samsung typc charger|چارجر
+Charger,Samsung,EP-TA200,Type-C,Samsung EP-TA200 15W Type-C Charger,piece,,2200,18,1950,,5,false,Samsung 15W charger|Samsung 15 watt charger|15 watt adapter|Samsung typc charger|چارجر
+Charger,Samsung,EP-TA200,Micro USB,Samsung EP-TA200 15W Micro USB Charger,piece,,1800,18,1600,8,10,false,Samsung 15W charger|Samsung 15 watt charger|15 watt adapter|Samsung micro charger|چارجر
+Charger,Apple,MHJA3,,Apple MHJA3 20W Type-C Charger,piece,,6000,18,5300,15,5,false,Apple 20W charger|Apple 20 watt charger|20 watt adapter|Apple typc charger
+Charger,Anker,Nano 20W,,Anker Nano 20W Type-C Charger,piece,,3800,18,3350,3,5,false,Anker 20W charger|Anker 20 watt charger|20 watt adapter|Anker typc charger
+Charger,Anker,Nano 30W,,Anker Nano 30W Type-C Charger,piece,,5200,18,4600,3,5,false,Anker 30W charger|Anker 30 watt charger|30 watt adapter|Anker typc charger
+Charger,Anker,Prime 65W,,Anker Prime 65W Type-C Charger,piece,,11000,18,9700,15,5,false,Anker 65W charger|Anker 65 watt charger|65 watt adapter|Anker typc charger
+Charger,Baseus,20W PD,,Baseus 20W PD Type-C Charger,piece,,2200,18,1950,50,5,false,Baseus 20W charger|Baseus 20 watt charger|20 watt adapter|Baseus typc charger
+Charger,Baseus,30W PD,,Baseus 30W PD Type-C Charger,piece,,3200,18,2800,5,5,false,Baseus 30W charger|Baseus 30 watt charger|30 watt adapter|Baseus typc charger
+Charger,Baseus,65W GaN,,Baseus 65W GaN Type-C Charger,piece,,7500,18,6600,20,5,false,Baseus 65W charger|Baseus 65 watt charger|65 watt adapter|Baseus typc charger
+Charger,Xiaomi,33W,,Xiaomi 33W USB-A Charger,piece,,2800,18,2450,20,5,false,Xiaomi 33W charger|Xiaomi 33 watt charger|33 watt adapter|Xiaomi usb charger
+Charger,Xiaomi,67W,,Xiaomi 67W USB-A Charger,piece,,5500,18,4850,2,5,false,Xiaomi 67W charger|Xiaomi 67 watt charger|67 watt adapter|Xiaomi usb charger
+Charger,Ronin,R-20W,,Ronin R-20W Type-C Charger,piece,,1500,18,1300,2,10,false,Ronin 20W charger|Ronin 20 watt charger|20 watt adapter|Ronin typc charger
+Charger,Ronin,R-33W,,Ronin R-33W Type-C Charger,piece,,2200,18,1950,4,5,false,Ronin 33W charger|Ronin 33 watt charger|33 watt adapter|Ronin typc charger
+Charger,Ronin,R-10W,,Ronin R-10W Micro USB Charger,piece,,650,18,570,4,10,false,Ronin 10W charger|Ronin 10 watt charger|10 watt adapter|Ronin micro charger
+Charger,Faster,FC-18W,,Faster FC-18W USB-A Charger,piece,,1100,18,970,20,10,false,Faster 18W charger|Faster 18 watt charger|18 watt adapter|Faster usb charger
+Charger,Faster,FC-20W,,Faster FC-20W Type-C Charger,piece,,1300,18,1150,50,10,false,Faster 20W charger|Faster 20 watt charger|20 watt adapter|Faster typc charger
+Charger,Faster,FC-45W,,Faster FC-45W Type-C Charger,piece,,2600,18,2300,3,5,false,Faster 45W charger|Faster 45 watt charger|45 watt adapter|Faster typc charger
+Charger,Generic,10W,,Generic 10W Micro USB Charger,piece,,450,18,400,25,10,false,Generic 10W charger|Generic 10 watt charger|10 watt adapter|Generic micro charger|چارجر
+Charger,Baseus,Car 30W,,Baseus 30W Car Charger,piece,,2500,18,2200,3,5,false,car charger|gari wala charger|Baseus car charger
+Charger,Faster,Car 18W,,Faster 18W Car Charger,piece,,900,18,790,3,10,false,car charger|Faster car charger|gari charger
+Charger,Samsung,EP-TA800,With Cable,Samsung EP-TA800 25W Type-C Charger with Cable,piece,,4200,18,3700,2,5,false,samsung charger cable ke sath|samsung 25W full charger|original samsung charger
+Charger,Ronin,Car 20W,,Ronin 20W Car Charger,piece,,1200,18,1050,15,10,false,ronin car charger|car charger
+Charger,Apple,MW2G3,,Apple MW2G3 35W Dual Type-C Charger,piece,,11500,18,10100,2,5,false,apple 35W charger|iphone dual charger|apple 35 watt
+Data Cable,Samsung,EP-DA705,C to C 1m,Samsung EP-DA705 C to C Cable 1m,piece,,1500,18,1300,20,10,false,c to c cable|Samsung typc cable|c type cable|type c data cable|Samsung 1m cable
+Data Cable,Samsung,EP-DG930,USB to C 1m,Samsung EP-DG930 USB to C Cable 1m,piece,,900,18,790,25,10,false,Samsung typc cable|c type cable|type c data cable|Samsung 1m cable
+Data Cable,Apple,USB-C to Lightning,C to Lightning 1m,Apple USB-C to Lightning Cable 1m,piece,,4500,18,3950,40,5,false,iphone cable|lightning cable|Apple iphone cable|Apple 1m cable
+Data Cable,Apple,USB-C Woven,C to C 1m,Apple USB-C Woven C to C Cable 1m,piece,,4000,18,3500,20,5,false,c to c cable|Apple typc cable|c type cable|type c data cable|Apple 1m cable
+Data Cable,Anker,PowerLine III,C to C 1m,Anker PowerLine III C to C Cable 1m,piece,,2200,18,1950,8,5,false,c to c cable|Anker typc cable|c type cable|type c data cable|Anker 1m cable
+Data Cable,Anker,PowerLine III,C to Lightning 1m,Anker PowerLine III C to Lightning Cable 1m,piece,,3000,18,2650,40,5,false,iphone cable|lightning cable|Anker iphone cable|Anker 1m cable
+Data Cable,Anker,PowerLine II,USB to C 1m,Anker PowerLine II USB to C Cable 1m,piece,,1600,18,1400,40,10,false,Anker typc cable|c type cable|type c data cable|Anker 1m cable
+Data Cable,Baseus,Cafule,USB to C 1m,Baseus Cafule USB to C Cable 1m,piece,,700,18,620,20,10,false,Baseus typc cable|c type cable|type c data cable|Baseus 1m cable
+Data Cable,Baseus,Cafule,USB to C 2m,Baseus Cafule USB to C Cable 2m,piece,,950,18,840,12,10,false,Baseus typc cable|c type cable|type c data cable|Baseus 2m cable
+Data Cable,Baseus,Superior,C to C 1m,Baseus Superior C to C Cable 1m,piece,,900,18,790,30,10,false,c to c cable|Baseus typc cable|c type cable|type c data cable|Baseus 1m cable
+Data Cable,Baseus,Superior,C to C 2m,Baseus Superior C to C Cable 2m,piece,,1200,18,1050,20,10,false,c to c cable|Baseus typc cable|c type cable|type c data cable|Baseus 2m cable
+Data Cable,Baseus,Cafule,USB to Lightning 1m,Baseus Cafule USB to Lightning Cable 1m,piece,,900,18,790,3,10,false,iphone cable|lightning cable|Baseus iphone cable|Baseus 1m cable
+Data Cable,Baseus,Cafule,USB to Micro 1m,Baseus Cafule USB to Micro Cable 1m,piece,,550,18,480,4,10,false,micro cable|android cable|v8 cable|Baseus micro cable|Baseus 1m cable
+Data Cable,Ronin,R-C1,USB to C 1m,Ronin R-C1 USB to C Cable 1m,piece,,450,18,400,4,10,false,Ronin typc cable|c type cable|type c data cable|Ronin 1m cable
+Data Cable,Ronin,R-M1,USB to Micro 1m,Ronin R-M1 USB to Micro Cable 1m,piece,,350,18,310,10,10,false,micro cable|android cable|v8 cable|Ronin micro cable|Ronin 1m cable
+Data Cable,Ronin,R-L1,USB to Lightning 1m,Ronin R-L1 USB to Lightning Cable 1m,piece,,550,18,480,,10,false,iphone cable|lightning cable|Ronin iphone cable|Ronin 1m cable
+Data Cable,Faster,FDC-C,USB to C 1m,Faster FDC-C USB to C Cable 1m,piece,,400,18,350,40,10,false,Faster typc cable|c type cable|type c data cable|Faster 1m cable
+Data Cable,Faster,FDC-M,USB to Micro 1m,Faster FDC-M USB to Micro Cable 1m,piece,,300,18,260,40,10,false,micro cable|android cable|v8 cable|Faster micro cable|Faster 1m cable
+Data Cable,Faster,FDC-L,USB to Lightning 1m,Faster FDC-L USB to Lightning Cable 1m,piece,,500,18,440,8,10,false,iphone cable|lightning cable|Faster iphone cable|Faster 1m cable
+Data Cable,Faster,FDC-CC,C to C 1m,Faster FDC-CC C to C Cable 1m,piece,,600,18,530,8,10,false,c to c cable|Faster typc cable|c type cable|type c data cable|Faster 1m cable
+Data Cable,Generic,C1,USB to C 1m,Generic C1 USB to C Cable 1m,piece,,200,18,180,20,10,false,Generic typc cable|c type cable|type c data cable|Generic 1m cable
+Data Cable,Generic,M1,USB to Micro 1m,Generic M1 USB to Micro Cable 1m,piece,,150,18,130,3,10,false,micro cable|android cable|v8 cable|Generic micro cable|Generic 1m cable
+Data Cable,Generic,3-in-1,3 in 1 1.2m,Generic 3 in 1 Cable 1.2m,piece,,450,18,400,6,10,false,3 in 1 cable|teen wali cable|multi cable|Generic 1.2m cable
+Data Cable,Ronin,R-CC1,C to C 1m,Ronin R-CC1 C to C Cable 1m,piece,,650,18,570,40,10,false,c to c cable|Ronin typc cable|Ronin 1m cable
+Data Cable,Generic,L1,USB to Lightning 1m,Generic L1 USB to Lightning Cable 1m,piece,,250,18,220,15,10,false,iphone cable|lightning cable|Generic 1m cable
+Data Cable,Baseus,Cafule,USB to Lightning 2m,Baseus Cafule USB to Lightning Cable 2m,piece,,1150,18,1000,,10,false,iphone cable|lightning cable|Baseus 2m cable
+Audio,Samsung,EO-IC100,,Samsung EO-IC100 AKG Type-C Handsfree,piece,,2500,18,2200,25,5,false,samsung handsfree|akg handsfree|typc handsfree
+Audio,Samsung,EO-IA500,,Samsung EO-IA500 3.5mm Handsfree,piece,,1200,18,1050,,10,false,samsung handsfree|samsung hands free
+Audio,Apple,EarPods Lightning,,Apple EarPods (Lightning),piece,,4500,18,3950,6,5,false,iphone handsfree|earpods|apple handsfree
+Audio,Apple,EarPods USB-C,,Apple EarPods (USB-C),piece,,4500,18,3950,25,5,false,earpods typc|iphone 15 handsfree
+Audio,Audionic,Wired AH,,Audionic Wired Handsfree,piece,,600,18,530,6,10,false,audionic handsfree|audionic hands free
+Audio,Audionic,Airbuds,Black,Audionic Airbuds Wireless Earbuds (Black),piece,Black,3500,18,3100,25,5,false,audionic earbuds|audionic airbuds|audionic buds
+Audio,Audionic,Speaker BT,,Audionic Bluetooth Speaker,piece,,4500,18,3950,12,5,false,audionic speaker|bluetooth speaker
+Audio,Ronin,R-H1,,Ronin R-H1 Wired Handsfree,piece,,400,18,350,20,10,false,ronin handsfree
+Audio,Ronin,R-E1,,Ronin R-E1 Wireless Earbuds,piece,,2800,18,2450,0,5,false,ronin earbuds|ronin buds
+Audio,Ronin,R-N1,,Ronin R-N1 Bluetooth Neckband,piece,,2200,18,1950,,5,false,ronin neckband|gale wala handsfree
+Audio,Faster,FH-1,,Faster FH-1 Wired Handsfree,piece,,350,18,310,4,10,false,faster handsfree
+Audio,Faster,FE-1,,Faster FE-1 Wireless Earbuds,piece,,2500,18,2200,10,5,false,faster earbuds
+Audio,Faster,FN-1,,Faster FN-1 Bluetooth Neckband,piece,,1800,18,1600,50,10,false,faster neckband
+Audio,Lenovo,LP40,,Lenovo LP40 Wireless Earbuds,piece,,2200,18,1950,4,5,false,lenovo earbuds|lp40|lenovo buds
+Audio,Xiaomi,Redmi Buds 6 Active,,Xiaomi Redmi Buds 6 Active Wireless Earbuds,piece,,4500,18,3950,15,5,false,redmi buds|xiaomi earbuds|mi buds
+Audio,Anker,Soundcore R50i,,Anker Soundcore R50i Wireless Earbuds,piece,,5500,18,4850,4,5,false,soundcore|anker earbuds|r50i
+Audio,Generic,H1,,Generic H1 Wired Handsfree,piece,,150,18,130,50,10,false,sasta handsfree|simple handsfree|ہینڈز فری
+Audio,Audionic,Airbuds,White,Audionic Airbuds Wireless Earbuds (White),piece,White,3600,18,3150,30,5,false,audionic white earbuds|safed audionic buds
+Audio,JBL,Go 3,,JBL Go 3 Bluetooth Speaker,piece,,9000,18,7900,3,5,false,jbl speaker|jbl go|chota speaker
+Audio,Ronin,R-S1,,Ronin Bluetooth Speaker,piece,,3500,18,3100,20,5,false,ronin speaker
+Audio,Faster,FS-1,,Faster Bluetooth Speaker,piece,,3000,18,2650,20,5,false,faster speaker
+Power Bank,Xiaomi,PB-10K,,Xiaomi PB-10K 10000 mAh Power Bank,piece,,4500,18,3950,8,5,false,Xiaomi power bank 10k|10000 mah power bank|10 hazar wala power bank|پاور بینک
+Power Bank,Xiaomi,PB-20K,,Xiaomi PB-20K 20000 mAh Power Bank,piece,,6500,18,5700,10,5,false,Xiaomi power bank 20k|20000 mah power bank|20 hazar wala power bank
+Power Bank,Anker,PowerCore 10K,,Anker PowerCore 10K 10000 mAh Power Bank,piece,,6000,18,5300,4,5,false,Anker power bank 10k|10000 mah power bank|10 hazar wala power bank|پاور بینک
+Power Bank,Baseus,Bipow 10K,,Baseus Bipow 10K 10000 mAh Power Bank,piece,,4500,18,3950,,5,false,Baseus power bank 10k|10000 mah power bank|10 hazar wala power bank|پاور بینک
+Power Bank,Baseus,Bipow 20K,,Baseus Bipow 20K 20000 mAh Power Bank,piece,,6500,18,5700,0,5,false,Baseus power bank 20k|20000 mah power bank|20 hazar wala power bank
+Power Bank,Ronin,R-10K,,Ronin R-10K 10000 mAh Power Bank,piece,,3500,18,3100,2,5,false,Ronin power bank 10k|10000 mah power bank|10 hazar wala power bank|پاور بینک
+Power Bank,Ronin,R-20K,,Ronin R-20K 20000 mAh Power Bank,piece,,5000,18,4400,20,5,false,Ronin power bank 20k|20000 mah power bank|20 hazar wala power bank
+Power Bank,Faster,FP-10K,,Faster FP-10K 10000 mAh Power Bank,piece,,3000,18,2650,6,5,false,Faster power bank 10k|10000 mah power bank|10 hazar wala power bank|پاور بینک
+Power Bank,Faster,FP-20K,,Faster FP-20K 20000 mAh Power Bank,piece,,4500,18,3950,,5,false,Faster power bank 20k|20000 mah power bank|20 hazar wala power bank
+Power Bank,Faster,FP-30K,,Faster FP-30K 30000 mAh Power Bank,piece,,6500,18,5700,8,5,false,Faster power bank 30k|30000 mah power bank|30 hazar wala power bank
+Power Bank,Anker,PowerCore 20K,,Anker PowerCore 20K 20000 mAh Power Bank,piece,,9000,18,7900,12,5,false,anker power bank 20k|20000 mah power bank
+Lighting,Philips,LED 7W,,Philips LED Bulb 7W,piece,,350,18,310,8,10,false,Philips 7 watt bulb|7W bulb|7 watt led|Philips bulb 7
+Lighting,Philips,LED 9W,,Philips LED Bulb 9W,piece,,400,18,350,30,10,false,Philips 9 watt bulb|9W bulb|9 watt led|Philips bulb 9
+Lighting,Philips,LED 12W,,Philips LED Bulb 12W,piece,,550,18,480,20,10,false,Philips 12 watt bulb|12W bulb|12 watt led|ایل ای ڈی بلب|Philips bulb 12
+Lighting,Philips,LED 18W,,Philips LED Bulb 18W,piece,,800,18,700,30,10,false,Philips 18 watt bulb|18W bulb|18 watt led|Philips bulb 18
+Lighting,Osram,LED 12W,,Osram LED Bulb 12W,piece,,500,18,440,,10,false,Osram 12 watt bulb|12W bulb|12 watt led|ایل ای ڈی بلب|Osram bulb 12
+Lighting,Osram,LED 18W,,Osram LED Bulb 18W,piece,,750,18,660,40,10,false,Osram 18 watt bulb|18W bulb|18 watt led|Osram bulb 18
+Lighting,Opple,LED 12W,,Opple LED Bulb 12W,piece,,450,18,400,25,10,false,Opple 12 watt bulb|12W bulb|12 watt led|ایل ای ڈی بلب|Opple bulb 12
+Lighting,Generic,LED 12W,,Generic LED Bulb 12W,piece,,250,18,220,10,10,false,Generic 12 watt bulb|12W bulb|12 watt led|ایل ای ڈی بلب|Generic bulb 12
+Lighting,Generic,LED 20W,,Generic LED Bulb 20W,piece,,400,18,350,10,10,false,Generic 20 watt bulb|20W bulb|20 watt led|Generic bulb 20
+Lighting,Philips,LED 12W,Box of 10,Philips LED Bulb 12W (Box of 10),box,,5200,18,4600,0,3,false,philips bulb dabba|12 watt bulb box|philips 12W box
+Lighting,Philips,Tube 18W,,Philips LED Tube Light 18W 4ft,piece,,900,18,790,2,10,false,Philips tube light|18 watt tube|18W rod|tube light 4 foot
+Lighting,Philips,Tube 20W,,Philips LED Tube Light 20W 4ft,piece,,1100,18,970,5,10,false,Philips tube light|20 watt tube|20W rod|tube light 4 foot
+Lighting,Osram,Tube 18W,,Osram LED Tube Light 18W 4ft,piece,,850,18,750,3,10,false,Osram tube light|18 watt tube|18W rod|tube light 4 foot
+Lighting,Generic,Tube 18W,,Generic LED Tube Light 18W 4ft,piece,,500,18,440,2,10,false,Generic tube light|18 watt tube|18W rod|tube light 4 foot
+Lighting,Philips,Tube 18W,Box of 10,Philips LED Tube Light 18W 4ft (Box of 10),box,,8500,18,7500,0,2,false,philips tube dabba|18 watt tube box
+Lighting,Generic,Panel 12W,,Generic LED Panel Light 12W Round,piece,,700,18,620,15,10,false,panel light|chhat wali light|round panel 12 watt
+Lighting,Generic,Emergency 60,,Generic Rechargeable Emergency Light 60 LED,piece,,2500,18,2200,0,5,false,emergency light|charging wali light
+Lighting,Philips,LED 15W,,Philips LED Bulb 15W,piece,,650,18,570,4,10,false,Philips 15 watt bulb|15W bulb|15 watt led
+Lighting,Osram,LED 9W,,Osram LED Bulb 9W,piece,,380,18,330,40,10,false,Osram 9 watt bulb|9W bulb|9 watt led
+Lighting,Opple,LED 18W,,Opple LED Bulb 18W,piece,,700,18,620,4,10,false,Opple 18 watt bulb|18W bulb|18 watt led
+Lighting,Generic,LED 9W,,Generic LED Bulb 9W,piece,,200,18,180,0,10,false,Generic 9 watt bulb|9W bulb|9 watt led
+Lighting,Generic,LED 30W,,Generic LED Bulb 30W,piece,,650,18,570,3,10,false,Generic 30 watt bulb|30W bulb|30 watt led
+Lighting,Generic,Strip 5m,,Generic LED Strip Light 5m,piece,,1200,18,1050,8,10,false,led strip|patti wali light|strip light
+Lighting,Generic,Solar 100W,,Generic Solar Flood Light 100W,piece,,4500,18,3950,15,5,false,solar light|flood light|solar wali light
+Switch & Socket,Clopal,1-Gang,,Clopal 1 Gang Switch,piece,,120,18,110,2,10,false,clopal switch|single switch|ek button switch
+Switch & Socket,Clopal,2-Gang,,Clopal 2 Gang Switch,piece,,180,18,160,,10,false,double switch|do button switch
+Switch & Socket,Clopal,Socket 3-Pin,,Clopal 3 Pin Socket,piece,,250,18,220,10,10,false,teen pin socket|3 pin socket|clopal socket
+Switch & Socket,Clopal,Socket 2-Pin,,Clopal 2 Pin Socket,piece,,150,18,130,0,10,false,do pin socket|2 pin socket
+Switch & Socket,Clopal,Fan Dimmer,,Clopal Fan Dimmer,piece,,450,18,400,8,10,false,dimmer|pankha dimmer|fan regulator
+Switch & Socket,Clopal,USB Socket,,Clopal Socket with USB,piece,,900,18,790,12,10,false,usb socket|usb wala socket
+Switch & Socket,Clopal,Plug Top,,Clopal 3 Pin Plug Top,piece,,150,18,130,0,10,false,plug|plug top|teen pin plug
+Switch & Socket,Schneider,1-Gang,,Schneider 1 Gang Switch,piece,,250,18,220,12,10,false,schneider switch
+Switch & Socket,Schneider,Socket 3-Pin,,Schneider 3 Pin Socket,piece,,450,18,400,6,10,false,schneider socket
+Switch & Socket,Schneider,MCB 16A,,Schneider MCB 16A Breaker,piece,,900,18,790,,10,false,16 amp breaker|mcb 16|breaker 16A
+Switch & Socket,Schneider,MCB 32A,,Schneider MCB 32A Breaker,piece,,1100,18,970,0,10,false,32 amp breaker|mcb 32|breaker 32A
+Switch & Socket,Generic,1-Gang,,Generic 1 Gang Switch,piece,,60,18,50,6,10,false,sasta switch|simple switch
+Switch & Socket,Generic,Socket 3-Pin,,Generic 3 Pin Socket,piece,,100,18,90,30,10,false,sasta socket
+Switch & Socket,Generic,Holder,,Generic Bulb Holder,piece,,80,18,70,2,10,false,holder|bulb holder
+Switch & Socket,Clopal,3-Gang,,Clopal 3 Gang Switch,piece,,240,18,210,30,10,false,teen button switch|3 gang switch
+Switch & Socket,Clopal,Bell Switch,,Clopal Bell Switch,piece,,150,18,130,15,10,false,bell switch|ghanti ka button
+Switch & Socket,Schneider,2-Gang,,Schneider 2 Gang Switch,piece,,380,18,330,12,10,false,schneider double switch
+Switch & Socket,Generic,Plug Top,,Generic 3 Pin Plug Top,piece,,80,18,70,5,10,false,sasta plug|plug top
+Extension Board,Clopal,4-Way,,Clopal 4 Way Extension Board,piece,,1200,18,1050,15,10,false,clopal extension|4 way extension|char socket wali
+Extension Board,Baseus,PowerCombo,,Baseus Extension Board with USB,piece,,4500,18,3950,30,5,false,baseus extension|usb extension
+Extension Board,Ronin,R-4U,,Ronin 4 Way Extension with USB,piece,,2200,18,1950,2,5,false,ronin extension
+Extension Board,Generic,3-Way,,Generic 3 Way Extension Board,piece,,450,18,400,6,10,false,teen way extension|sasti extension|extension board
+Extension Board,Generic,6-Way,,Generic 6 Way Extension Board,piece,,900,18,790,50,10,false,6 way extension|che socket wali extension|extension board
+Extension Board,Clopal,6-Way,,Clopal 6 Way Extension Board,piece,,1800,18,1600,3,10,false,clopal 6 way|6 way extension
+Electric Wire,Pakistan Cables,3/29,,Pakistan Cables 3/29 Single Core Wire,metre,,70,18,60,,50,false,3/29 wire|Pakistan 3/29|3/29 taar|وائر
+Electric Wire,Pakistan Cables,7/29,,Pakistan Cables 7/29 Single Core Wire,metre,,105,18,90,270,50,false,7/29 wire|Pakistan 7/29|7/29 taar
+Electric Wire,Pakistan Cables,7/36,,Pakistan Cables 7/36 Single Core Wire,metre,,160,18,140,180,50,false,7/36 wire|Pakistan 7/36|7/36 taar
+Electric Wire,Pakistan Cables,7/44,,Pakistan Cables 7/44 Single Core Wire,metre,,240,18,210,270,50,false,7/44 wire|Pakistan 7/44|7/44 taar
+Electric Wire,Fast Cables,3/29,,Fast Cables 3/29 Single Core Wire,metre,,65,18,60,180,50,false,3/29 wire|Fast 3/29|3/29 taar|وائر
+Electric Wire,Fast Cables,7/29,,Fast Cables 7/29 Single Core Wire,metre,,100,18,90,450,50,false,7/29 wire|Fast 7/29|7/29 taar
+Electric Wire,Fast Cables,7/36,,Fast Cables 7/36 Single Core Wire,metre,,155,18,140,180,50,false,7/36 wire|Fast 7/36|7/36 taar
+Electric Wire,Newage Cables,3/29,,Newage Cables 3/29 Single Core Wire,metre,,60,18,50,90,50,false,3/29 wire|Newage 3/29|3/29 taar|وائر
+Electric Wire,Newage Cables,7/29,,Newage Cables 7/29 Single Core Wire,metre,,95,18,80,270,50,false,7/29 wire|Newage 7/29|7/29 taar
+Electric Wire,Pakistan Cables,3/29,Coil 90m,Pakistan Cables 3/29 Single Core Wire (Coil 90m),piece,,6000,18,5300,5,2,false,3/29 coil|3/29 poora coil|Pakistan coil
+Electric Wire,Fast Cables,7/29,Coil 90m,Fast Cables 7/29 Single Core Wire (Coil 90m),piece,,8800,18,7750,8,2,false,7/29 coil|7/29 poora coil|Fast coil
+Battery,Osaka,100Ah,,Osaka 100Ah UPS Battery,piece,,33000,18,29050,6,2,true,Osaka 100 battery|100Ah battery|100 amp battery|Osaka ups battery
+Battery,Osaka,135Ah,,Osaka 135Ah UPS Battery,piece,,42000,18,36950,3,2,true,Osaka 135 battery|135Ah battery|135 amp battery|Osaka ups battery
+Battery,Osaka,200Ah,,Osaka 200Ah UPS Battery,piece,,58000,18,51050,,2,true,Osaka 200 battery|200Ah battery|200 amp battery|Osaka ups battery
+Battery,AGS,100Ah,,AGS 100Ah UPS Battery,piece,,31000,18,27300,0,2,true,AGS 100 battery|100Ah battery|100 amp battery|AGS ups battery
+Battery,AGS,150Ah,,AGS 150Ah UPS Battery,piece,,45000,18,39600,3,2,true,AGS 150 battery|150Ah battery|150 amp battery|AGS ups battery
+Battery,Exide,120Ah,,Exide 120Ah UPS Battery,piece,,38000,18,33450,5,2,true,Exide 120 battery|120Ah battery|120 amp battery|Exide ups battery
+Battery,Exide,165Ah,,Exide 165Ah UPS Battery,piece,,52000,18,45750,5,2,true,Exide 165 battery|165Ah battery|165 amp battery|Exide ups battery
+Battery,Phoenix,135Ah,,Phoenix 135Ah UPS Battery,piece,,41000,18,36100,4,2,true,Phoenix 135 battery|135Ah battery|135 amp battery|Phoenix ups battery
+Battery,Phoenix,200Ah,,Phoenix 200Ah UPS Battery,piece,,57000,18,50150,3,2,true,Phoenix 200 battery|200Ah battery|200 amp battery|Phoenix ups battery
+Battery,Duracell,AA-2,,Duracell AA Battery (Pack of 2),piece,,400,18,350,3,10,false,duracell cell|AA cell|pencil cell
+Battery,Duracell,AAA-2,,Duracell AAA Battery (Pack of 2),piece,,400,18,350,3,10,false,AAA cell|remote wala cell
+Battery,Eveready,AA-4,,Eveready AA Battery (Pack of 4),piece,,300,18,260,40,10,false,eveready cell|AA cell 4 wala
+Battery,Panasonic,CR2032,,Panasonic CR2032 Coin Battery,piece,,150,18,130,5,10,false,button cell|coin cell|CR2032
+Battery,AGS,200Ah,,AGS 200Ah UPS Battery,piece,,56000,18,49300,3,2,true,AGS 200 battery|200Ah battery
+Battery,Osaka,165Ah,,Osaka 165Ah UPS Battery,piece,,50000,18,44000,0,2,true,osaka 165 battery|165Ah battery
+UPS & Inverter,Homage,1000VA,,Homage 1000VA UPS,piece,,42000,18,36950,2,1,true,homage ups|1000 va ups|1 kva ups
+UPS & Inverter,Homage,1500VA,,Homage 1500VA UPS,piece,,58000,18,51050,6,1,true,homage 1500|1.5 kva ups
+UPS & Inverter,Inverex,1.2kW,,Inverex 1.2kW Inverter,piece,,70000,18,61600,6,1,true,inverex inverter|1.2 kw inverter
+UPS & Inverter,Inverex,3.2kW,,Inverex 3.2kW Solar Inverter,piece,,125000,18,110000,4,1,true,inverex solar|3 kw inverter|solar inverter
+Electric Fan,Pak Fan,Ceiling 56,,Pak Fan Ceiling Fan 56 inch,piece,,18000,18,15850,3,5,false,pak fan pankha|chhat ka pankha|56 inch fan
+Electric Fan,GFC,Ceiling 56,,GFC Ceiling Fan 56 inch,piece,,17000,18,14950,4,5,false,gfc pankha|gfc ceiling fan|پنکھا
+Electric Fan,Royal,Ceiling 56,,Royal Ceiling Fan 56 inch,piece,,16500,18,14500,2,5,false,royal pankha|royal ceiling fan
+Electric Fan,GFC,Pedestal 24,,GFC Pedestal Fan 24 inch,piece,,14000,18,12300,0,5,false,gfc pedestal|stand wala pankha|pedestal pankha
+Electric Fan,Pak Fan,Pedestal 24,,Pak Fan Pedestal Fan 24 inch,piece,,13000,18,11450,40,5,false,pak fan pedestal|pedestal pankha
+Electric Fan,Royal,Bracket 18,,Royal Bracket Fan 18 inch,piece,,9000,18,7900,20,5,false,bracket fan|deewar wala pankha
+Electric Fan,GFC,Exhaust 10,,GFC Exhaust Fan 10 inch,piece,,4500,18,3950,12,5,false,exhaust fan|exhaust pankha|kitchen fan
+Electric Fan,Pak Fan,AC-DC 56,,Pak Fan AC/DC Inverter Ceiling Fan 56 inch,piece,,24000,18,21100,3,2,false,ac dc fan|inverter pankha|solar pankha
+Electric Fan,Royal,Pedestal 24,,Royal Pedestal Fan 24 inch,piece,,12500,18,11000,10,5,false,royal pedestal|pedestal pankha
+Electric Fan,GFC,Bracket 18,,GFC Bracket Fan 18 inch,piece,,9500,18,8350,,5,false,gfc bracket|bracket fan
+Small Appliance,Philips,HD1172,,Philips HD1172 Dry Iron,piece,,6500,18,5700,0,5,false,philips iron|istri|dry iron
+Small Appliance,Philips,Steam 2000,,Philips Steam Iron 2000W,piece,,9500,18,8350,2,5,false,steam iron|philips steam iron
+Small Appliance,Anex,Dry Iron,,Anex Dry Iron,piece,,4500,18,3950,,5,false,anex iron|anex istri
+Small Appliance,Westpoint,Dry Iron,,Westpoint Dry Iron,piece,,4200,18,3700,25,5,false,westpoint iron|westpoint istri
+Small Appliance,Anex,Kettle 1.8L,,Anex Electric Kettle 1.8L,piece,,4500,18,3950,0,5,false,anex kettle|electric kettle|pani garam karne wali
+Small Appliance,Westpoint,Kettle 1.7L,,Westpoint Electric Kettle 1.7L,piece,,4200,18,3700,4,5,false,westpoint kettle
+Small Appliance,Anex,Sandwich Maker,,Anex Sandwich Maker,piece,,4500,18,3950,50,5,false,sandwich maker|toaster
+Small Appliance,Westpoint,Juicer Blender,,Westpoint Juicer Blender,piece,,8500,18,7500,50,5,false,juicer|blender|juicer machine
+Small Appliance,Anex,Hand Blender,,Anex Hand Blender,piece,,5500,18,4850,6,5,false,hand blender|beater
+Small Appliance,Philips,Hair Dryer,,Philips Hair Dryer,piece,,5500,18,4850,15,5,false,hair dryer|dryer
+Small Appliance,Anex,Chopper,,Anex Electric Chopper,piece,,5000,18,4400,40,5,false,chopper|piyaz kaatne wali machine
+Small Appliance,Westpoint,Straightener,,Westpoint Hair Straightener,piece,,3800,18,3350,0,5,false,straightener|baal seedhe karne wali
+Small Appliance,Philips,Toaster,,Philips Pop-up Toaster,piece,,7500,18,6600,30,5,false,toaster|philips toaster
+Accessory,SanDisk,USB 32GB,,SanDisk 32GB USB Flash Drive,piece,,1300,18,1150,20,10,false,32gb usb|usb 32|flash drive 32
+Accessory,SanDisk,USB 64GB,,SanDisk 64GB USB Flash Drive,piece,,1800,18,1600,15,10,false,64gb usb|usb 64|flash drive 64
+Accessory,SanDisk,microSD 64GB,,SanDisk 64GB microSD Card,piece,,1800,18,1600,4,10,false,64gb card|memory card 64|sd card 64
+Accessory,SanDisk,microSD 128GB,,SanDisk 128GB microSD Card,piece,,2800,18,2450,,5,false,128gb card|memory card 128
+Accessory,Kingston,microSD 32GB,,Kingston 32GB microSD Card,piece,,1100,18,970,12,10,false,32gb card|kingston card
+Accessory,Generic,OTG Type-C,,Generic Type-C OTG Adapter,piece,,250,18,220,50,10,false,otg|typc otg|usb to c adapter
+Accessory,Generic,Card Reader,,Generic USB Card Reader,piece,,300,18,260,10,10,false,card reader|memory card reader
+Accessory,Baseus,Car Mount,,Baseus Magnetic Car Phone Mount,piece,,2500,18,2200,15,5,false,car mount|mobile holder gari|phone holder
+Accessory,Generic,Phone Stand,,Generic Mobile Phone Stand,piece,,400,18,350,0,10,false,mobile stand|phone stand
+Accessory,Logitech,B100,,Logitech B100 Wired Mouse,piece,,1500,18,1300,0,10,false,logitech mouse|mouse|wired mouse
+Accessory,Logitech,M170,,Logitech M170 Wireless Mouse,piece,,2800,18,2450,50,5,false,wireless mouse|logitech wireless
+Accessory,Generic,HDMI 1.5m,,Generic HDMI Cable 1.5m,piece,,450,18,400,6,10,false,hdmi cable|hdmi
+Accessory,Generic,AUX 1m,,Generic AUX Cable 3.5mm 1m,piece,,200,18,180,5,10,false,aux cable|aux|audio cable
+Accessory,Baseus,USB Hub 4,,Baseus 4 Port USB Hub,piece,,2200,18,1950,4,5,false,usb hub|4 port hub
+Accessory,Generic,Selfie Stick,,Generic Bluetooth Selfie Stick,piece,,900,18,790,10,10,false,selfie stick|selfie danda
+Accessory,SanDisk,USB 128GB,,SanDisk 128GB USB Flash Drive,piece,,3200,18,2800,3,5,false,128gb usb|usb 128

@@ -1,0 +1,3606 @@
+{
+ "schema_version": "1.0",
+ "about": "100 test orders with the correct parser answer, customer match and product match. Demo data only. Check with: py check_test_data.py",
+ "orders": [
+  {
+   "id": "T001",
+   "language": "roman_urdu",
+   "message": "Kamran Raza ke liye 2 Samsung 25W charger aur 2 Samsung typc cable, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran Raza",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "2 Samsung 25W charger",
+      "item": "charger",
+      "brand": "Samsung",
+      "model": null,
+      "details": [
+       "25W"
+      ],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "2 Samsung typc cable",
+      "item": "data cable",
+      "brand": "Samsung",
+      "model": null,
+      "details": [
+       "Type-C"
+      ],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kamran Raza",
+   "item_matches": [
+    {
+     "match": "Samsung EP-TA800 25W Type-C Charger"
+    },
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ],
+   "voice": {
+    "member": 1,
+    "noise": false
+   }
+  },
+  {
+   "id": "T002",
+   "language": "roman_urdu",
+   "message": "Butt sahib 1 darjan Faster 20W charger, 2 darjan Faster typc cable",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Butt",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 darjan Faster 20W charger",
+      "item": "charger",
+      "brand": "Faster",
+      "model": null,
+      "details": [
+       "20W"
+      ],
+      "quantity": 1,
+      "unit": "dozen"
+     },
+     {
+      "text": "2 darjan Faster typc cable",
+      "item": "data cable",
+      "brand": "Faster",
+      "model": null,
+      "details": [
+       "Type-C"
+      ],
+      "quantity": 2,
+      "unit": "dozen"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kamran Butt",
+   "item_matches": [
+    {
+     "match": "Faster FC-20W Type-C Charger"
+    },
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ],
+   "voice": {
+    "member": 2,
+    "noise": false
+   }
+  },
+  {
+   "id": "T003",
+   "language": "roman_urdu",
+   "message": "3 Philips 12 watt bulb bhej do Sana baji ko, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Sana",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "3 Philips 12 watt bulb",
+      "item": "led bulb",
+      "brand": "Philips",
+      "model": null,
+      "details": [
+       "12W"
+      ],
+      "quantity": 3,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "ask",
+   "item_matches": [
+    {
+     "match": "Philips LED Bulb 12W"
+    }
+   ],
+   "voice": {
+    "member": 3,
+    "noise": false
+   }
+  },
+  {
+   "id": "T004",
+   "language": "roman_urdu",
+   "message": "bilal hall road 5 Clopal switch aur 2 Clopal 3 pin socket",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Bilal Hall Road",
+    "payment": null,
+    "items": [
+     {
+      "text": "5 Clopal switch",
+      "item": "switch",
+      "brand": "Clopal",
+      "model": null,
+      "details": [],
+      "quantity": 5,
+      "unit": null
+     },
+     {
+      "text": "2 Clopal 3 pin socket",
+      "item": "socket",
+      "brand": "Clopal",
+      "model": null,
+      "details": [
+       "3 pin"
+      ],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Bilal Ahmed",
+   "item_matches": [
+    {
+     "match": "Clopal 1 Gang Switch"
+    },
+    {
+     "match": "Clopal 3 Pin Socket"
+    }
+   ]
+  },
+  {
+   "id": "T005",
+   "language": "roman_urdu",
+   "message": "Hamza ko 10 meter 7/29 Pakistan Cables wire",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hamza",
+    "payment": null,
+    "items": [
+     {
+      "text": "10 meter 7/29 Pakistan Cables wire",
+      "item": "wire",
+      "brand": "Pakistan Cables",
+      "model": null,
+      "details": [
+       "7/29"
+      ],
+      "quantity": 10,
+      "unit": "metre"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Hamza Tariq",
+   "item_matches": [
+    {
+     "match": "Pakistan Cables 7/29 Single Core Wire"
+    }
+   ],
+   "voice": {
+    "member": 1,
+    "noise": false
+   }
+  },
+  {
+   "id": "T006",
+   "language": "roman_urdu",
+   "message": "Faisal Electric Store ke liye 1 coil 3/29 Pakistan Cables wire, 10 Clopal fan dimmer aur 6 Schneider 16 amp breaker, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Faisal Electric Store",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "1 coil 3/29 Pakistan Cables wire",
+      "item": "wire",
+      "brand": "Pakistan Cables",
+      "model": null,
+      "details": [
+       "3/29",
+       "coil"
+      ],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "10 Clopal fan dimmer",
+      "item": "fan dimmer",
+      "brand": "Clopal",
+      "model": null,
+      "details": [],
+      "quantity": 10,
+      "unit": null
+     },
+     {
+      "text": "6 Schneider 16 amp breaker",
+      "item": "breaker",
+      "brand": "Schneider",
+      "model": null,
+      "details": [
+       "16A"
+      ],
+      "quantity": 6,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Faisal Mehmood",
+   "item_matches": [
+    {
+     "match": "Pakistan Cables 3/29 Single Core Wire (Coil 90m)"
+    },
+    {
+     "match": "Clopal Fan Dimmer"
+    },
+    {
+     "match": "Schneider MCB 16A Breaker"
+    }
+   ],
+   "voice": {
+    "member": 4,
+    "noise": false
+   }
+  },
+  {
+   "id": "T007",
+   "language": "roman_urdu",
+   "message": "2 Osaka 135 amp battery aur 1 Homage 1000 va ups",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Osaka 135 amp battery",
+      "item": "battery",
+      "brand": "Osaka",
+      "model": null,
+      "details": [
+       "135Ah"
+      ],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "1 Homage 1000 va ups",
+      "item": "ups",
+      "brand": "Homage",
+      "model": null,
+      "details": [
+       "1000VA"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": "Osaka 135Ah UPS Battery"
+    },
+    {
+     "match": "Homage 1000VA UPS"
+    }
+   ]
+  },
+  {
+   "id": "T008",
+   "language": "roman_urdu",
+   "message": "Usman bhai 3 Anker 20 watt charger, 3 Anker c to c cable, 2 Anker power bank 10k",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Usman",
+    "payment": null,
+    "items": [
+     {
+      "text": "3 Anker 20 watt charger",
+      "item": "charger",
+      "brand": "Anker",
+      "model": null,
+      "details": [
+       "20W"
+      ],
+      "quantity": 3,
+      "unit": null
+     },
+     {
+      "text": "3 Anker c to c cable",
+      "item": "data cable",
+      "brand": "Anker",
+      "model": null,
+      "details": [
+       "C to C"
+      ],
+      "quantity": 3,
+      "unit": null
+     },
+     {
+      "text": "2 Anker power bank 10k",
+      "item": "power bank",
+      "brand": "Anker",
+      "model": null,
+      "details": [
+       "10000mAh"
+      ],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Usman Ghani",
+   "item_matches": [
+    {
+     "match": "Anker Nano 20W Type-C Charger"
+    },
+    {
+     "match": "Anker PowerLine III C to C Cable 1m"
+    },
+    {
+     "match": "Anker PowerCore 10K 10000 mAh Power Bank"
+    }
+   ],
+   "voice": {
+    "member": 1,
+    "noise": false
+   }
+  },
+  {
+   "id": "T009",
+   "language": "roman_urdu",
+   "message": "Imran ke liye ek GFC ceiling pankha 56 inch",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Imran",
+    "payment": null,
+    "items": [
+     {
+      "text": "ek GFC ceiling pankha 56 inch",
+      "item": "fan",
+      "brand": "GFC",
+      "model": null,
+      "details": [
+       "ceiling",
+       "56 inch"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Imran Qureshi",
+   "item_matches": [
+    {
+     "match": "GFC Ceiling Fan 56 inch"
+    }
+   ],
+   "voice": {
+    "member": 2,
+    "noise": false
+   }
+  },
+  {
+   "id": "T010",
+   "language": "roman_urdu",
+   "message": "Zubair 2 Audionic earbuds aur 1 JBL Go 3 speaker cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Zubair",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "2 Audionic earbuds",
+      "item": "earbuds",
+      "brand": "Audionic",
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "1 JBL Go 3 speaker",
+      "item": "speaker",
+      "brand": "JBL",
+      "model": "Go 3",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Zubair Hassan",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    },
+    {
+     "match": "JBL Go 3 Bluetooth Speaker"
+    }
+   ],
+   "voice": {
+    "member": 5,
+    "noise": false
+   }
+  },
+  {
+   "id": "T011",
+   "language": "roman_urdu",
+   "message": "Adeel 4 dabba Philips 12W bulb",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Adeel",
+    "payment": null,
+    "items": [
+     {
+      "text": "4 dabba Philips 12W bulb",
+      "item": "led bulb",
+      "brand": "Philips",
+      "model": null,
+      "details": [
+       "12W"
+      ],
+      "quantity": 4,
+      "unit": "box"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Adeel Anwar",
+   "item_matches": [
+    {
+     "match": "Philips LED Bulb 12W (Box of 10)"
+    }
+   ]
+  },
+  {
+   "id": "T012",
+   "language": "roman_urdu",
+   "message": "Nadeem Shah 20 Philips tube light 18 watt aur 20 Osram 12 watt bulb, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Nadeem Shah",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "20 Philips tube light 18 watt",
+      "item": "tube light",
+      "brand": "Philips",
+      "model": null,
+      "details": [
+       "18W"
+      ],
+      "quantity": 20,
+      "unit": null
+     },
+     {
+      "text": "20 Osram 12 watt bulb",
+      "item": "led bulb",
+      "brand": "Osram",
+      "model": null,
+      "details": [
+       "12W"
+      ],
+      "quantity": 20,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Nadeem Shah",
+   "item_matches": [
+    {
+     "match": "Philips LED Tube Light 18W 4ft"
+    },
+    {
+     "match": "Osram LED Bulb 12W"
+    }
+   ],
+   "voice": {
+    "member": 2,
+    "noise": true
+   }
+  },
+  {
+   "id": "T013",
+   "language": "roman_urdu",
+   "message": "Waqas ke liye 1 Philips istri",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Waqas",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Philips istri",
+      "item": "iron",
+      "brand": "Philips",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Waqas Javed",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T014",
+   "language": "roman_urdu",
+   "message": "Rizwan 2 SanDisk 64gb usb aur 2 SanDisk 64gb card",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rizwan",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 SanDisk 64gb usb",
+      "item": "usb flash drive",
+      "brand": "SanDisk",
+      "model": null,
+      "details": [
+       "64GB"
+      ],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "2 SanDisk 64gb card",
+      "item": "memory card",
+      "brand": "SanDisk",
+      "model": null,
+      "details": [
+       "64GB"
+      ],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Rizwan Siddiqui",
+   "item_matches": [
+    {
+     "match": "SanDisk 64GB USB Flash Drive"
+    },
+    {
+     "match": "SanDisk 64GB microSD Card"
+    }
+   ]
+  },
+  {
+   "id": "T015",
+   "language": "roman_urdu",
+   "message": "Nawaz Lights ke liye 50 Opple 12 watt bulb aur 10 panel light 12 watt, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Nawaz Lights",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "50 Opple 12 watt bulb",
+      "item": "led bulb",
+      "brand": "Opple",
+      "model": null,
+      "details": [
+       "12W"
+      ],
+      "quantity": 50,
+      "unit": null
+     },
+     {
+      "text": "10 panel light 12 watt",
+      "item": "panel light",
+      "brand": null,
+      "model": null,
+      "details": [
+       "12W"
+      ],
+      "quantity": 10,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Asif Nawaz",
+   "item_matches": [
+    {
+     "match": "Opple LED Bulb 12W"
+    },
+    {
+     "match": "Generic LED Panel Light 12W Round"
+    }
+   ]
+  },
+  {
+   "id": "T016",
+   "language": "roman_urdu",
+   "message": "Tahir bhai 1 Inverex 1.2 kw inverter",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Tahir",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Inverex 1.2 kw inverter",
+      "item": "inverter",
+      "brand": "Inverex",
+      "model": null,
+      "details": [
+       "1.2kW"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Tahir Mahmood",
+   "item_matches": [
+    {
+     "match": "Inverex 1.2kW Inverter"
+    }
+   ]
+  },
+  {
+   "id": "T017",
+   "language": "roman_urdu",
+   "message": "Shahid ke liye 2 Royal pedestal pankha, 1 GFC exhaust fan",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Shahid",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Royal pedestal pankha",
+      "item": "fan",
+      "brand": "Royal",
+      "model": null,
+      "details": [
+       "pedestal"
+      ],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "1 GFC exhaust fan",
+      "item": "exhaust fan",
+      "brand": "GFC",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Shahid Latif",
+   "item_matches": [
+    {
+     "match": "Royal Pedestal Fan 24 inch"
+    },
+    {
+     "match": "GFC Exhaust Fan 10 inch"
+    }
+   ],
+   "voice": {
+    "member": 3,
+    "noise": false
+   }
+  },
+  {
+   "id": "T018",
+   "language": "roman_urdu",
+   "message": "Junaid Communication 3 darjan Ronin handsfree aur 1 darjan Ronin 10k power bank, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Junaid Communication",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "3 darjan Ronin handsfree",
+      "item": "handsfree",
+      "brand": "Ronin",
+      "model": null,
+      "details": [],
+      "quantity": 3,
+      "unit": "dozen"
+     },
+     {
+      "text": "1 darjan Ronin 10k power bank",
+      "item": "power bank",
+      "brand": "Ronin",
+      "model": null,
+      "details": [
+       "10000mAh"
+      ],
+      "quantity": 1,
+      "unit": "dozen"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Junaid Aslam",
+   "item_matches": [
+    {
+     "match": "Ronin R-H1 Wired Handsfree"
+    },
+    {
+     "match": "Ronin R-10K 10000 mAh Power Bank"
+    }
+   ],
+   "voice": {
+    "member": 4,
+    "noise": false
+   }
+  },
+  {
+   "id": "T019",
+   "language": "roman_urdu",
+   "message": "Naveed 1 Phoenix 200 amp battery",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Naveed",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Phoenix 200 amp battery",
+      "item": "battery",
+      "brand": "Phoenix",
+      "model": null,
+      "details": [
+       "200Ah"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Naveed Iqbal",
+   "item_matches": [
+    {
+     "match": "Phoenix 200Ah UPS Battery"
+    }
+   ]
+  },
+  {
+   "id": "T020",
+   "language": "roman_urdu",
+   "message": "Farhan ko 1 Anex kettle aur 1 Westpoint juicer",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Farhan",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Anex kettle",
+      "item": "kettle",
+      "brand": "Anex",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Westpoint juicer",
+      "item": "juicer",
+      "brand": "Westpoint",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Farhan Yousaf",
+   "item_matches": [
+    {
+     "match": "Anex Electric Kettle 1.8L"
+    },
+    {
+     "match": "Westpoint Juicer Blender"
+    }
+   ]
+  },
+  {
+   "id": "T021",
+   "language": "roman_urdu",
+   "message": "Mirza Batteries 4 AGS 100 amp battery, 4 Exide 120 amp battery",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Mirza Batteries",
+    "payment": null,
+    "items": [
+     {
+      "text": "4 AGS 100 amp battery",
+      "item": "battery",
+      "brand": "AGS",
+      "model": null,
+      "details": [
+       "100Ah"
+      ],
+      "quantity": 4,
+      "unit": null
+     },
+     {
+      "text": "4 Exide 120 amp battery",
+      "item": "battery",
+      "brand": "Exide",
+      "model": null,
+      "details": [
+       "120Ah"
+      ],
+      "quantity": 4,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kashif Mirza",
+   "item_matches": [
+    {
+     "match": "AGS 100Ah UPS Battery"
+    },
+    {
+     "match": "Exide 120Ah UPS Battery"
+    }
+   ],
+   "voice": {
+    "member": 5,
+    "noise": false
+   }
+  },
+  {
+   "id": "T022",
+   "language": "roman_urdu",
+   "message": "Saima baji 1 Philips hair dryer",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Saima",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Philips hair dryer",
+      "item": "hair dryer",
+      "brand": "Philips",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Saima Javed",
+   "item_matches": [
+    {
+     "match": "Philips Hair Dryer"
+    }
+   ]
+  },
+  {
+   "id": "T023",
+   "language": "roman_urdu",
+   "message": "Nazia ke liye 1 Anex sandwich maker aur 1 Philips toaster",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Nazia",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Anex sandwich maker",
+      "item": "sandwich maker",
+      "brand": "Anex",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Philips toaster",
+      "item": "toaster",
+      "brand": "Philips",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Nazia Parveen",
+   "item_matches": [
+    {
+     "match": "Anex Sandwich Maker"
+    },
+    {
+     "match": "Philips Pop-up Toaster"
+    }
+   ]
+  },
+  {
+   "id": "T024",
+   "language": "roman_urdu",
+   "message": "Rabia 2 Xiaomi redmi buds, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rabia",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "2 Xiaomi redmi buds",
+      "item": "earbuds",
+      "brand": "Xiaomi",
+      "model": "Redmi Buds",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Rabia Anjum",
+   "item_matches": [
+    {
+     "match": "Xiaomi Redmi Buds 6 Active Wireless Earbuds"
+    }
+   ],
+   "voice": {
+    "member": 3,
+    "noise": true
+   }
+  },
+  {
+   "id": "T025",
+   "language": "roman_urdu",
+   "message": "Tariq Electronics 10 Baseus 20 watt charger aur 10 Baseus typc cable 2 meter, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Tariq Electronics",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "10 Baseus 20 watt charger",
+      "item": "charger",
+      "brand": "Baseus",
+      "model": null,
+      "details": [
+       "20W"
+      ],
+      "quantity": 10,
+      "unit": null
+     },
+     {
+      "text": "10 Baseus typc cable 2 meter",
+      "item": "data cable",
+      "brand": "Baseus",
+      "model": null,
+      "details": [
+       "Type-C",
+       "2m"
+      ],
+      "quantity": 10,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Tariq Mahmood",
+   "item_matches": [
+    {
+     "match": "Baseus 20W PD Type-C Charger"
+    },
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T026",
+   "language": "roman_urdu",
+   "message": "Kamran 1 Logitech wireless mouse",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Logitech wireless mouse",
+      "item": "mouse",
+      "brand": "Logitech",
+      "model": null,
+      "details": [
+       "wireless"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "ask",
+   "item_matches": [
+    {
+     "match": "Logitech M170 Wireless Mouse"
+    }
+   ],
+   "voice": {
+    "member": 4,
+    "noise": true
+   }
+  },
+  {
+   "id": "T027",
+   "language": "roman_urdu",
+   "message": "Bilal 2 Clopal 4 way extension aur 1 Baseus usb extension",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Bilal",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Clopal 4 way extension",
+      "item": "extension board",
+      "brand": "Clopal",
+      "model": null,
+      "details": [
+       "4 way"
+      ],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "1 Baseus usb extension",
+      "item": "extension board",
+      "brand": "Baseus",
+      "model": null,
+      "details": [
+       "USB"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "ask",
+   "item_matches": [
+    {
+     "match": "Clopal 4 Way Extension Board"
+    },
+    {
+     "match": "Baseus Extension Board with USB"
+    }
+   ]
+  },
+  {
+   "id": "T028",
+   "language": "roman_urdu",
+   "message": "Mohsin ke liye 3 Faster 20000 mah power bank",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Mohsin",
+    "payment": null,
+    "items": [
+     {
+      "text": "3 Faster 20000 mah power bank",
+      "item": "power bank",
+      "brand": "Faster",
+      "model": null,
+      "details": [
+       "20000mAh"
+      ],
+      "quantity": 3,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "new",
+   "item_matches": [
+    {
+     "match": "Faster FP-20K 20000 mAh Power Bank"
+    }
+   ]
+  },
+  {
+   "id": "T029",
+   "language": "roman_urdu",
+   "message": "Hina 1 Haier 32 inch LED aur 1 Anex hand blender",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hina",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Haier 32 inch LED",
+      "item": "led tv",
+      "brand": "Haier",
+      "model": null,
+      "details": [
+       "32 inch"
+      ],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Anex hand blender",
+      "item": "hand blender",
+      "brand": "Anex",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Hina Sohail",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "not in catalogue"
+    },
+    {
+     "match": "Anex Hand Blender"
+    }
+   ]
+  },
+  {
+   "id": "T030",
+   "language": "roman_urdu",
+   "message": "Ayesha 1 geyser 15 gallon",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Ayesha",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 geyser 15 gallon",
+      "item": "geyser",
+      "brand": null,
+      "model": null,
+      "details": [
+       "15 gallon"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Ayesha Karim",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "not in catalogue"
+    }
+   ]
+  },
+  {
+   "id": "T031",
+   "language": "roman_urdu",
+   "message": "Kamran Akhtar 2 charger",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran Akhtar",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 charger",
+      "item": "charger",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kamran Akhtar",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T032",
+   "language": "roman_urdu",
+   "message": "Waqas 1 car charger aur 1 Baseus car mount",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Waqas",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 car charger",
+      "item": "car charger",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Baseus car mount",
+      "item": "car mount",
+      "brand": "Baseus",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Waqas Javed",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    },
+    {
+     "match": "Baseus Magnetic Car Phone Mount"
+    }
+   ]
+  },
+  {
+   "id": "T033",
+   "language": "roman_urdu",
+   "message": "Sana Malik 1 Pak Fan AC DC pankha, aadha cash aadha udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Sana Malik",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Pak Fan AC DC pankha",
+      "item": "fan",
+      "brand": "Pak Fan",
+      "model": null,
+      "details": [
+       "AC/DC"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": "aadha cash, aadha udhaar"
+   },
+   "customer_match": "Sana Malik",
+   "item_matches": [
+    {
+     "match": "Pak Fan AC/DC Inverter Ceiling Fan 56 inch"
+    }
+   ],
+   "voice": {
+    "member": 1,
+    "noise": true
+   }
+  },
+  {
+   "id": "T034",
+   "language": "roman_urdu",
+   "message": "Usman Ghani 5 Lenovo LP40 earbuds aur 5 Ronin neckband, kal subah tak bhej dena",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Usman Ghani",
+    "payment": null,
+    "items": [
+     {
+      "text": "5 Lenovo LP40 earbuds",
+      "item": "earbuds",
+      "brand": "Lenovo",
+      "model": "LP40",
+      "details": [],
+      "quantity": 5,
+      "unit": null
+     },
+     {
+      "text": "5 Ronin neckband",
+      "item": "neckband",
+      "brand": "Ronin",
+      "model": null,
+      "details": [],
+      "quantity": 5,
+      "unit": null
+     }
+    ],
+    "note": "kal subah tak bhej dena"
+   },
+   "customer_match": "Usman Ghani",
+   "item_matches": [
+    {
+     "match": "Lenovo LP40 Wireless Earbuds"
+    },
+    {
+     "match": "Ronin R-N1 Bluetooth Neckband"
+    }
+   ],
+   "voice": {
+    "member": 5,
+    "noise": true
+   }
+  },
+  {
+   "id": "T035",
+   "language": "roman_urdu",
+   "message": "Imran ke liye Samsung AKG handsfree",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Imran",
+    "payment": null,
+    "items": [
+     {
+      "text": "Samsung AKG handsfree",
+      "item": "handsfree",
+      "brand": "Samsung",
+      "model": null,
+      "details": [
+       "AKG"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Imran Qureshi",
+   "item_matches": [
+    {
+     "match": "Samsung EO-IC100 AKG Type-C Handsfree"
+    }
+   ]
+  },
+  {
+   "id": "T036",
+   "language": "roman_urdu",
+   "message": "kamran raza 2 samsng 45 watt charger aur 1 samsung typc handsfree",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran Raza",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 samsng 45 watt charger",
+      "item": "charger",
+      "brand": "Samsung",
+      "model": null,
+      "details": [
+       "45W"
+      ],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "1 samsung typc handsfree",
+      "item": "handsfree",
+      "brand": "Samsung",
+      "model": null,
+      "details": [
+       "Type-C"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kamran Raza",
+   "item_matches": [
+    {
+     "match": "Samsung EP-TA845 45W Type-C Charger"
+    },
+    {
+     "match": "Samsung EO-IC100 AKG Type-C Handsfree"
+    }
+   ]
+  },
+  {
+   "id": "T037",
+   "language": "roman_urdu",
+   "message": "1 Inverex solar inverter 3 kw",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Inverex solar inverter 3 kw",
+      "item": "inverter",
+      "brand": "Inverex",
+      "model": null,
+      "details": [
+       "solar",
+       "3kW"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": "Inverex 3.2kW Solar Inverter"
+    }
+   ]
+  },
+  {
+   "id": "T038",
+   "language": "roman_urdu",
+   "message": "Hamza Tariq 4 iphone cable, 2 Apple 20 watt charger, 1 Apple earpods typc",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hamza Tariq",
+    "payment": null,
+    "items": [
+     {
+      "text": "4 iphone cable",
+      "item": "data cable",
+      "brand": null,
+      "model": null,
+      "details": [
+       "Lightning"
+      ],
+      "quantity": 4,
+      "unit": null
+     },
+     {
+      "text": "2 Apple 20 watt charger",
+      "item": "charger",
+      "brand": "Apple",
+      "model": null,
+      "details": [
+       "20W"
+      ],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "1 Apple earpods typc",
+      "item": "handsfree",
+      "brand": "Apple",
+      "model": "EarPods",
+      "details": [
+       "Type-C"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Hamza Tariq",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    },
+    {
+     "match": "Apple MHJA3 20W Type-C Charger"
+    },
+    {
+     "match": "Apple EarPods (USB-C)"
+    }
+   ]
+  },
+  {
+   "id": "T039",
+   "language": "roman_urdu",
+   "message": "Zubair ko do Duracell AA cell aur teen CR2032 cell",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Zubair",
+    "payment": null,
+    "items": [
+     {
+      "text": "do Duracell AA cell",
+      "item": "cell",
+      "brand": "Duracell",
+      "model": null,
+      "details": [
+       "AA"
+      ],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "teen CR2032 cell",
+      "item": "cell",
+      "brand": null,
+      "model": "CR2032",
+      "details": [],
+      "quantity": 3,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Zubair Hassan",
+   "item_matches": [
+    {
+     "match": "Duracell AA Battery (Pack of 2)"
+    },
+    {
+     "match": "Panasonic CR2032 Coin Battery"
+    }
+   ]
+  },
+  {
+   "id": "T040",
+   "language": "roman_urdu",
+   "message": "Adeel Anwar ek 3 in 1 cable aur do OTG",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Adeel Anwar",
+    "payment": null,
+    "items": [
+     {
+      "text": "ek 3 in 1 cable",
+      "item": "data cable",
+      "brand": null,
+      "model": null,
+      "details": [
+       "3 in 1"
+      ],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "do OTG",
+      "item": "otg adapter",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Adeel Anwar",
+   "item_matches": [
+    {
+     "match": "Generic 3 in 1 Cable 1.2m"
+    },
+    {
+     "match": "Generic Type-C OTG Adapter"
+    }
+   ]
+  },
+  {
+   "id": "T041",
+   "language": "roman_urdu",
+   "message": "Nadeem 100 meter 3/29 Fast wire",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Nadeem",
+    "payment": null,
+    "items": [
+     {
+      "text": "100 meter 3/29 Fast wire",
+      "item": "wire",
+      "brand": "Fast",
+      "model": null,
+      "details": [
+       "3/29"
+      ],
+      "quantity": 100,
+      "unit": "metre"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Nadeem Shah",
+   "item_matches": [
+    {
+     "match": "Fast Cables 3/29 Single Core Wire"
+    }
+   ]
+  },
+  {
+   "id": "T042",
+   "language": "roman_urdu",
+   "message": "Shah Electricals 1 coil 7/29 Fast wire aur 20 bulb holder, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Shah Electricals",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "1 coil 7/29 Fast wire",
+      "item": "wire",
+      "brand": "Fast",
+      "model": null,
+      "details": [
+       "7/29",
+       "coil"
+      ],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "20 bulb holder",
+      "item": "bulb holder",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 20,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Nadeem Shah",
+   "item_matches": [
+    {
+     "match": "Fast Cables 7/29 Single Core Wire (Coil 90m)"
+    },
+    {
+     "match": "Generic Bulb Holder"
+    }
+   ]
+  },
+  {
+   "id": "T043",
+   "language": "roman_urdu",
+   "message": "Farhan Yousaf 2 jora Audionic white earbuds",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Farhan Yousaf",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 jora Audionic white earbuds",
+      "item": "earbuds",
+      "brand": "Audionic",
+      "model": null,
+      "details": [
+       "white"
+      ],
+      "quantity": 2,
+      "unit": "pair"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Farhan Yousaf",
+   "item_matches": [
+    {
+     "match": "Audionic Airbuds Wireless Earbuds (White)"
+    }
+   ]
+  },
+  {
+   "id": "T044",
+   "language": "roman_urdu",
+   "message": "Ghani Mobile Center 10 iPhone 15 cover aur 10 Faster typc charger 20 watt",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Ghani Mobile Center",
+    "payment": null,
+    "items": [
+     {
+      "text": "10 iPhone 15 cover",
+      "item": "phone cover",
+      "brand": null,
+      "model": null,
+      "details": [
+       "iPhone 15"
+      ],
+      "quantity": 10,
+      "unit": null
+     },
+     {
+      "text": "10 Faster typc charger 20 watt",
+      "item": "charger",
+      "brand": "Faster",
+      "model": null,
+      "details": [
+       "Type-C",
+       "20W"
+      ],
+      "quantity": 10,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Usman Ghani",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "not in catalogue"
+    },
+    {
+     "match": "Faster FC-20W Type-C Charger"
+    }
+   ]
+  },
+  {
+   "id": "T045",
+   "language": "roman_urdu",
+   "message": "Samsung 25W charger ka stock batao",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "Samsung 25W charger",
+      "item": "charger",
+      "brand": "Samsung",
+      "model": null,
+      "details": [
+       "25W"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ],
+   "voice": {
+    "member": 5,
+    "noise": false
+   }
+  },
+  {
+   "id": "T046",
+   "language": "roman_urdu",
+   "message": "Osaka 135 battery kitni pari hain",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "Osaka 135 battery",
+      "item": "battery",
+      "brand": "Osaka",
+      "model": null,
+      "details": [
+       "135Ah"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": "Osaka 135Ah UPS Battery"
+    }
+   ],
+   "voice": {
+    "member": 2,
+    "noise": false
+   }
+  },
+  {
+   "id": "T047",
+   "language": "roman_urdu",
+   "message": "Kamran Butt ka khata dikhao",
+   "expected": {
+    "intent": "khata_query",
+    "customer_name": "Kamran Butt",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "Kamran Butt",
+   "item_matches": [],
+   "voice": {
+    "member": 3,
+    "noise": false
+   }
+  },
+  {
+   "id": "T048",
+   "language": "roman_urdu",
+   "message": "Faisal ka hisaab batao",
+   "expected": {
+    "intent": "khata_query",
+    "customer_name": "Faisal",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "Faisal Mehmood",
+   "item_matches": []
+  },
+  {
+   "id": "T049",
+   "language": "roman_urdu",
+   "message": "Hamza ka order deliver kar diya",
+   "expected": {
+    "intent": "mark_delivered",
+    "customer_name": "Hamza",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "Hamza Tariq",
+   "item_matches": [],
+   "voice": {
+    "member": 4,
+    "noise": false
+   }
+  },
+  {
+   "id": "T050",
+   "language": "roman_urdu",
+   "message": "bhai aaj market band hai kya?",
+   "expected": {
+    "intent": "unknown",
+    "customer_name": null,
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": []
+  },
+  {
+   "id": "T051",
+   "language": "urdu",
+   "message": "کامران رضا کے لیے دو سام سنگ 25 واٹ چارجر اور ایک سام سنگ ٹائپ سی کیبل، ادھار",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran Raza",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "دو سام سنگ 25 واٹ چارجر",
+      "item": "charger",
+      "brand": "Samsung",
+      "model": null,
+      "details": [
+       "25W"
+      ],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "ایک سام سنگ ٹائپ سی کیبل",
+      "item": "data cable",
+      "brand": "Samsung",
+      "model": null,
+      "details": [
+       "Type-C"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kamran Raza",
+   "item_matches": [
+    {
+     "match": "Samsung EP-TA800 25W Type-C Charger"
+    },
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ],
+   "voice": {
+    "member": 1,
+    "noise": true
+   }
+  },
+  {
+   "id": "T052",
+   "language": "urdu",
+   "message": "ثنا اقبال کو پانچ فلپس 18 واٹ بلب",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Sana Iqbal",
+    "payment": null,
+    "items": [
+     {
+      "text": "پانچ فلپس 18 واٹ بلب",
+      "item": "led bulb",
+      "brand": "Philips",
+      "model": null,
+      "details": [
+       "18W"
+      ],
+      "quantity": 5,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Sana Iqbal",
+   "item_matches": [
+    {
+     "match": "Philips LED Bulb 18W"
+    }
+   ]
+  },
+  {
+   "id": "T053",
+   "language": "urdu",
+   "message": "بلال ٹریڈرز کے لیے دو درجن فاسٹر ہینڈز فری اور ایک درجن رونن ڈیٹا کیبل",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Bilal Traders",
+    "payment": null,
+    "items": [
+     {
+      "text": "دو درجن فاسٹر ہینڈز فری",
+      "item": "handsfree",
+      "brand": "Faster",
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": "dozen"
+     },
+     {
+      "text": "ایک درجن رونن ڈیٹا کیبل",
+      "item": "data cable",
+      "brand": "Ronin",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": "dozen"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Bilal Ahmed",
+   "item_matches": [
+    {
+     "match": "Faster FH-1 Wired Handsfree"
+    },
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T054",
+   "language": "urdu",
+   "message": "حمزہ کو ایک اوساکا 100 ایمپیئر بیٹری",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hamza",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک اوساکا 100 ایمپیئر بیٹری",
+      "item": "battery",
+      "brand": "Osaka",
+      "model": null,
+      "details": [
+       "100Ah"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Hamza Tariq",
+   "item_matches": [
+    {
+     "match": "Osaka 100Ah UPS Battery"
+    }
+   ]
+  },
+  {
+   "id": "T055",
+   "language": "urdu",
+   "message": "تین کلوپال سوئچ اور دو کلوپال ساکٹ بھیج دیں",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "تین کلوپال سوئچ",
+      "item": "switch",
+      "brand": "Clopal",
+      "model": null,
+      "details": [],
+      "quantity": 3,
+      "unit": null
+     },
+     {
+      "text": "دو کلوپال ساکٹ",
+      "item": "socket",
+      "brand": "Clopal",
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": "Clopal 1 Gang Switch"
+    },
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ],
+   "voice": {
+    "member": 2,
+    "noise": true
+   }
+  },
+  {
+   "id": "T056",
+   "language": "urdu",
+   "message": "عثمان غنی کے لیے ایک جی ایف سی پیڈسٹل پنکھا",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Usman Ghani",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک جی ایف سی پیڈسٹل پنکھا",
+      "item": "fan",
+      "brand": "GFC",
+      "model": null,
+      "details": [
+       "pedestal"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Usman Ghani",
+   "item_matches": [
+    {
+     "match": "GFC Pedestal Fan 24 inch"
+    }
+   ]
+  },
+  {
+   "id": "T057",
+   "language": "urdu",
+   "message": "فیصل کو دس میٹر 7/36 پاکستان کیبل تار اور چار شنائیڈر 32 ایمپیئر بریکر، نقد",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Faisal",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "دس میٹر 7/36 پاکستان کیبل تار",
+      "item": "wire",
+      "brand": "Pakistan Cables",
+      "model": null,
+      "details": [
+       "7/36"
+      ],
+      "quantity": 10,
+      "unit": "metre"
+     },
+     {
+      "text": "چار شنائیڈر 32 ایمپیئر بریکر",
+      "item": "breaker",
+      "brand": "Schneider",
+      "model": null,
+      "details": [
+       "32A"
+      ],
+      "quantity": 4,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Faisal Mehmood",
+   "item_matches": [
+    {
+     "match": "Pakistan Cables 7/36 Single Core Wire"
+    },
+    {
+     "match": "Schneider MCB 32A Breaker"
+    }
+   ]
+  },
+  {
+   "id": "T058",
+   "language": "urdu",
+   "message": "زبیر کے لیے ایک ہومیج 1500 وی اے یو پی ایس",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Zubair",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک ہومیج 1500 وی اے یو پی ایس",
+      "item": "ups",
+      "brand": "Homage",
+      "model": null,
+      "details": [
+       "1500VA"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Zubair Hassan",
+   "item_matches": [
+    {
+     "match": "Homage 1500VA UPS"
+    }
+   ],
+   "voice": {
+    "member": 3,
+    "noise": true
+   }
+  },
+  {
+   "id": "T059",
+   "language": "urdu",
+   "message": "ندیم شاہ کو بیس فلپس ٹیوب لائٹ 20 واٹ اور ایک ڈبہ فلپس 18 واٹ ٹیوب لائٹ، ادھار",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Nadeem Shah",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "بیس فلپس ٹیوب لائٹ 20 واٹ",
+      "item": "tube light",
+      "brand": "Philips",
+      "model": null,
+      "details": [
+       "20W"
+      ],
+      "quantity": 20,
+      "unit": null
+     },
+     {
+      "text": "ایک ڈبہ فلپس 18 واٹ ٹیوب لائٹ",
+      "item": "tube light",
+      "brand": "Philips",
+      "model": null,
+      "details": [
+       "18W"
+      ],
+      "quantity": 1,
+      "unit": "box"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Nadeem Shah",
+   "item_matches": [
+    {
+     "match": "Philips LED Tube Light 20W 4ft"
+    },
+    {
+     "match": "Philips LED Tube Light 18W 4ft (Box of 10)"
+    }
+   ]
+  },
+  {
+   "id": "T060",
+   "language": "urdu",
+   "message": "وقاص کو ایک فلپس سٹیم استری",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Waqas",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک فلپس سٹیم استری",
+      "item": "iron",
+      "brand": "Philips",
+      "model": null,
+      "details": [
+       "steam"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Waqas Javed",
+   "item_matches": [
+    {
+     "match": "Philips Steam Iron 2000W"
+    }
+   ],
+   "voice": {
+    "member": 1,
+    "noise": false
+   }
+  },
+  {
+   "id": "T061",
+   "language": "urdu",
+   "message": "رضوان کے لیے دو سین ڈسک 32 جی بی یو ایس بی اور ایک کنگسٹن 32 جی بی کارڈ",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rizwan",
+    "payment": null,
+    "items": [
+     {
+      "text": "دو سین ڈسک 32 جی بی یو ایس بی",
+      "item": "usb flash drive",
+      "brand": "SanDisk",
+      "model": null,
+      "details": [
+       "32GB"
+      ],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "ایک کنگسٹن 32 جی بی کارڈ",
+      "item": "memory card",
+      "brand": "Kingston",
+      "model": null,
+      "details": [
+       "32GB"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Rizwan Siddiqui",
+   "item_matches": [
+    {
+     "match": "SanDisk 32GB USB Flash Drive"
+    },
+    {
+     "match": "Kingston 32GB microSD Card"
+    }
+   ]
+  },
+  {
+   "id": "T062",
+   "language": "urdu",
+   "message": "آصف کو پچاس اوپل 18 واٹ بلب",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Asif",
+    "payment": null,
+    "items": [
+     {
+      "text": "پچاس اوپل 18 واٹ بلب",
+      "item": "led bulb",
+      "brand": "Opple",
+      "model": null,
+      "details": [
+       "18W"
+      ],
+      "quantity": 50,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Asif Nawaz",
+   "item_matches": [
+    {
+     "match": "Opple LED Bulb 18W"
+    }
+   ]
+  },
+  {
+   "id": "T063",
+   "language": "urdu",
+   "message": "طاہر محمود کے لیے ایک انویریکس سولر انورٹر",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Tahir Mahmood",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک انویریکس سولر انورٹر",
+      "item": "inverter",
+      "brand": "Inverex",
+      "model": null,
+      "details": [
+       "solar"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Tahir Mahmood",
+   "item_matches": [
+    {
+     "match": "Inverex 3.2kW Solar Inverter"
+    }
+   ],
+   "voice": {
+    "member": 2,
+    "noise": false
+   }
+  },
+  {
+   "id": "T064",
+   "language": "urdu",
+   "message": "شاہد کو ایک رائل چھت والا پنکھا اور ایک رائل بریکٹ پنکھا",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Shahid",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک رائل چھت والا پنکھا",
+      "item": "fan",
+      "brand": "Royal",
+      "model": null,
+      "details": [
+       "ceiling"
+      ],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "ایک رائل بریکٹ پنکھا",
+      "item": "fan",
+      "brand": "Royal",
+      "model": null,
+      "details": [
+       "bracket"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Shahid Latif",
+   "item_matches": [
+    {
+     "match": "Royal Ceiling Fan 56 inch"
+    },
+    {
+     "match": "Royal Bracket Fan 18 inch"
+    }
+   ]
+  },
+  {
+   "id": "T065",
+   "language": "urdu",
+   "message": "جنید کو تین درجن فاسٹر ٹائپ سی کیبل، ادھار",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Junaid",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "تین درجن فاسٹر ٹائپ سی کیبل",
+      "item": "data cable",
+      "brand": "Faster",
+      "model": null,
+      "details": [
+       "Type-C"
+      ],
+      "quantity": 3,
+      "unit": "dozen"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Junaid Aslam",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T066",
+   "language": "urdu",
+   "message": "نوید کے لیے ایک فینکس 135 ایمپیئر بیٹری",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Naveed",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک فینکس 135 ایمپیئر بیٹری",
+      "item": "battery",
+      "brand": "Phoenix",
+      "model": null,
+      "details": [
+       "135Ah"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Naveed Iqbal",
+   "item_matches": [
+    {
+     "match": "Phoenix 135Ah UPS Battery"
+    }
+   ],
+   "voice": {
+    "member": 4,
+    "noise": true
+   }
+  },
+  {
+   "id": "T067",
+   "language": "urdu",
+   "message": "عائشہ کو ایک اینیکس ہینڈ بلینڈر اور ایک ویسٹ پوائنٹ ہیئر سٹریٹنر",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Ayesha",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک اینیکس ہینڈ بلینڈر",
+      "item": "hand blender",
+      "brand": "Anex",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "ایک ویسٹ پوائنٹ ہیئر سٹریٹنر",
+      "item": "hair straightener",
+      "brand": "Westpoint",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Ayesha Karim",
+   "item_matches": [
+    {
+     "match": "Anex Hand Blender"
+    },
+    {
+     "match": "Westpoint Hair Straightener"
+    }
+   ]
+  },
+  {
+   "id": "T068",
+   "language": "urdu",
+   "message": "ربیعہ کے لیے ایک ڈاولینس مائیکرو ویو",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rabia",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک ڈاولینس مائیکرو ویو",
+      "item": "microwave",
+      "brand": "Dawlance",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Rabia Anjum",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "not in catalogue"
+    }
+   ],
+   "voice": {
+    "member": 5,
+    "noise": true
+   }
+  },
+  {
+   "id": "T069",
+   "language": "urdu",
+   "message": "شہزاد کو دو ایل ای ڈی سٹرپ لائٹ",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Shehzad",
+    "payment": null,
+    "items": [
+     {
+      "text": "دو ایل ای ڈی سٹرپ لائٹ",
+      "item": "led strip",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "new",
+   "item_matches": [
+    {
+     "match": "Generic LED Strip Light 5m"
+    }
+   ]
+  },
+  {
+   "id": "T070",
+   "language": "urdu",
+   "message": "کامران کو ایک جے بی ایل سپیکر",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک جے بی ایل سپیکر",
+      "item": "speaker",
+      "brand": "JBL",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "ask",
+   "item_matches": [
+    {
+     "match": "JBL Go 3 Bluetooth Speaker"
+    }
+   ]
+  },
+  {
+   "id": "T071",
+   "language": "urdu",
+   "message": "اوساکا 200 بیٹری کا سٹاک کتنا ہے",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "اوساکا 200 بیٹری",
+      "item": "battery",
+      "brand": "Osaka",
+      "model": null,
+      "details": [
+       "200Ah"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": "Osaka 200Ah UPS Battery"
+    }
+   ]
+  },
+  {
+   "id": "T072",
+   "language": "urdu",
+   "message": "فلپس 12 واٹ بلب کا سٹاک",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "فلپس 12 واٹ بلب",
+      "item": "led bulb",
+      "brand": "Philips",
+      "model": null,
+      "details": [
+       "12W"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T073",
+   "language": "urdu",
+   "message": "ثنا ملک کا کھاتہ بتائیں",
+   "expected": {
+    "intent": "khata_query",
+    "customer_name": "Sana Malik",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "Sana Malik",
+   "item_matches": []
+  },
+  {
+   "id": "T074",
+   "language": "urdu",
+   "message": "عثمان کا آرڈر ڈیلیور ہو گیا",
+   "expected": {
+    "intent": "mark_delivered",
+    "customer_name": "Usman",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "Usman Ghani",
+   "item_matches": []
+  },
+  {
+   "id": "T075",
+   "language": "urdu",
+   "message": "السلام علیکم، کل دکان کتنے بجے کھلے گی؟",
+   "expected": {
+    "intent": "unknown",
+    "customer_name": null,
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": []
+  },
+  {
+   "id": "T076",
+   "language": "english",
+   "message": "For Kamran Butt: 12 Samsung 15W Type-C chargers, 12 Samsung USB to C cables. On credit.",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran Butt",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "12 Samsung 15W Type-C chargers",
+      "item": "charger",
+      "brand": "Samsung",
+      "model": null,
+      "details": [
+       "15W",
+       "Type-C"
+      ],
+      "quantity": 12,
+      "unit": null
+     },
+     {
+      "text": "12 Samsung USB to C cables",
+      "item": "data cable",
+      "brand": "Samsung",
+      "model": null,
+      "details": [
+       "USB to C"
+      ],
+      "quantity": 12,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kamran Butt",
+   "item_matches": [
+    {
+     "match": "Samsung EP-TA200 15W Type-C Charger"
+    },
+    {
+     "match": "Samsung EP-DG930 USB to C Cable 1m"
+    }
+   ],
+   "voice": {
+    "member": 3,
+    "noise": false
+   }
+  },
+  {
+   "id": "T077",
+   "language": "english",
+   "message": "Please send 2 Philips 9W bulbs and 1 Philips 20W tube light to Sana Iqbal",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Sana Iqbal",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Philips 9W bulbs",
+      "item": "led bulb",
+      "brand": "Philips",
+      "model": null,
+      "details": [
+       "9W"
+      ],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "1 Philips 20W tube light",
+      "item": "tube light",
+      "brand": "Philips",
+      "model": null,
+      "details": [
+       "20W"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Sana Iqbal",
+   "item_matches": [
+    {
+     "match": "Philips LED Bulb 9W"
+    },
+    {
+     "match": "Philips LED Tube Light 20W 4ft"
+    }
+   ]
+  },
+  {
+   "id": "T078",
+   "language": "english",
+   "message": "Bilal Akhtar wants 1 Anker 65W charger",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Bilal Akhtar",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Anker 65W charger",
+      "item": "charger",
+      "brand": "Anker",
+      "model": null,
+      "details": [
+       "65W"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Bilal Akhtar",
+   "item_matches": [
+    {
+     "match": "Anker Prime 65W Type-C Charger"
+    }
+   ]
+  },
+  {
+   "id": "T079",
+   "language": "english",
+   "message": "3 Baseus 10000mAh power banks, 3 Baseus 1m lightning cables for Imran, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Imran",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "3 Baseus 10000mAh power banks",
+      "item": "power bank",
+      "brand": "Baseus",
+      "model": null,
+      "details": [
+       "10000mAh"
+      ],
+      "quantity": 3,
+      "unit": null
+     },
+     {
+      "text": "3 Baseus 1m lightning cables",
+      "item": "data cable",
+      "brand": "Baseus",
+      "model": null,
+      "details": [
+       "Lightning",
+       "1m"
+      ],
+      "quantity": 3,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Imran Qureshi",
+   "item_matches": [
+    {
+     "match": "Baseus Bipow 10K 10000 mAh Power Bank"
+    },
+    {
+     "match": "Baseus Cafule USB to Lightning Cable 1m"
+    }
+   ]
+  },
+  {
+   "id": "T080",
+   "language": "english",
+   "message": "Order for Hamza Tariq: 2 Exide 165Ah batteries",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hamza Tariq",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Exide 165Ah batteries",
+      "item": "battery",
+      "brand": "Exide",
+      "model": null,
+      "details": [
+       "165Ah"
+      ],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Hamza Tariq",
+   "item_matches": [
+    {
+     "match": "Exide 165Ah UPS Battery"
+    }
+   ]
+  },
+  {
+   "id": "T081",
+   "language": "english",
+   "message": "Faisal Electric Store needs 50 Clopal 2 gang switches, 30 Clopal 3 pin sockets and 10 Clopal USB sockets",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Faisal Electric Store",
+    "payment": null,
+    "items": [
+     {
+      "text": "50 Clopal 2 gang switches",
+      "item": "switch",
+      "brand": "Clopal",
+      "model": null,
+      "details": [
+       "2 gang"
+      ],
+      "quantity": 50,
+      "unit": null
+     },
+     {
+      "text": "30 Clopal 3 pin sockets",
+      "item": "socket",
+      "brand": "Clopal",
+      "model": null,
+      "details": [
+       "3 pin"
+      ],
+      "quantity": 30,
+      "unit": null
+     },
+     {
+      "text": "10 Clopal USB sockets",
+      "item": "socket",
+      "brand": "Clopal",
+      "model": null,
+      "details": [
+       "USB"
+      ],
+      "quantity": 10,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Faisal Mehmood",
+   "item_matches": [
+    {
+     "match": "Clopal 2 Gang Switch"
+    },
+    {
+     "match": "Clopal 3 Pin Socket"
+    },
+    {
+     "match": "Clopal Socket with USB"
+    }
+   ],
+   "voice": {
+    "member": 4,
+    "noise": false
+   }
+  },
+  {
+   "id": "T082",
+   "language": "english",
+   "message": "1 dozen micro cables and 2 dozen simple handsfree",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "1 dozen micro cables",
+      "item": "data cable",
+      "brand": null,
+      "model": null,
+      "details": [
+       "Micro USB"
+      ],
+      "quantity": 1,
+      "unit": "dozen"
+     },
+     {
+      "text": "2 dozen simple handsfree",
+      "item": "handsfree",
+      "brand": null,
+      "model": null,
+      "details": [
+       "simple"
+      ],
+      "quantity": 2,
+      "unit": "dozen"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    },
+    {
+     "match": "Generic H1 Wired Handsfree"
+    }
+   ]
+  },
+  {
+   "id": "T083",
+   "language": "english",
+   "message": "For Zubair Hassan: 1 Philips HD1172 iron",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Zubair Hassan",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Philips HD1172 iron",
+      "item": "iron",
+      "brand": "Philips",
+      "model": "HD1172",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Zubair Hassan",
+   "item_matches": [
+    {
+     "match": "Philips HD1172 Dry Iron"
+    }
+   ]
+  },
+  {
+   "id": "T084",
+   "language": "english",
+   "message": "Nadeem wants 200 metres of 7/29 Newage wire, on credit",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Nadeem",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "200 metres of 7/29 Newage wire",
+      "item": "wire",
+      "brand": "Newage",
+      "model": null,
+      "details": [
+       "7/29"
+      ],
+      "quantity": 200,
+      "unit": "metre"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Nadeem Shah",
+   "item_matches": [
+    {
+     "match": "Newage Cables 7/29 Single Core Wire"
+    }
+   ]
+  },
+  {
+   "id": "T085",
+   "language": "english",
+   "message": "Send 2 Logitech B100 mice to Rizwan Siddiqui",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rizwan Siddiqui",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Logitech B100 mice",
+      "item": "mouse",
+      "brand": "Logitech",
+      "model": "B100",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Rizwan Siddiqui",
+   "item_matches": [
+    {
+     "match": "Logitech B100 Wired Mouse"
+    }
+   ]
+  },
+  {
+   "id": "T086",
+   "language": "english",
+   "message": "Asif Nawaz: 100 Generic 9W bulbs and 20 Generic 18W tube lights",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Asif Nawaz",
+    "payment": null,
+    "items": [
+     {
+      "text": "100 Generic 9W bulbs",
+      "item": "led bulb",
+      "brand": "Generic",
+      "model": null,
+      "details": [
+       "9W"
+      ],
+      "quantity": 100,
+      "unit": null
+     },
+     {
+      "text": "20 Generic 18W tube lights",
+      "item": "tube light",
+      "brand": "Generic",
+      "model": null,
+      "details": [
+       "18W"
+      ],
+      "quantity": 20,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Asif Nawaz",
+   "item_matches": [
+    {
+     "match": "Generic LED Bulb 9W"
+    },
+    {
+     "match": "Generic LED Tube Light 18W 4ft"
+    }
+   ],
+   "voice": {
+    "member": 5,
+    "noise": false
+   }
+  },
+  {
+   "id": "T087",
+   "language": "english",
+   "message": "For Usman: 5 Xiaomi 33W chargers, 5 Xiaomi 20000mAh power banks",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Usman",
+    "payment": null,
+    "items": [
+     {
+      "text": "5 Xiaomi 33W chargers",
+      "item": "charger",
+      "brand": "Xiaomi",
+      "model": null,
+      "details": [
+       "33W"
+      ],
+      "quantity": 5,
+      "unit": null
+     },
+     {
+      "text": "5 Xiaomi 20000mAh power banks",
+      "item": "power bank",
+      "brand": "Xiaomi",
+      "model": null,
+      "details": [
+       "20000mAh"
+      ],
+      "quantity": 5,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Usman Ghani",
+   "item_matches": [
+    {
+     "match": "Xiaomi 33W USB-A Charger"
+    },
+    {
+     "match": "Xiaomi PB-20K 20000 mAh Power Bank"
+    }
+   ]
+  },
+  {
+   "id": "T088",
+   "language": "english",
+   "message": "Tahir needs 1 Homage 1500VA UPS",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Tahir",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Homage 1500VA UPS",
+      "item": "ups",
+      "brand": "Homage",
+      "model": null,
+      "details": [
+       "1500VA"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Tahir Mahmood",
+   "item_matches": [
+    {
+     "match": "Homage 1500VA UPS"
+    }
+   ]
+  },
+  {
+   "id": "T089",
+   "language": "english",
+   "message": "1 Pak Fan 24 inch pedestal fan for Shahid Latif",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Shahid Latif",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Pak Fan 24 inch pedestal fan",
+      "item": "fan",
+      "brand": "Pak Fan",
+      "model": null,
+      "details": [
+       "24 inch",
+       "pedestal"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Shahid Latif",
+   "item_matches": [
+    {
+     "match": "Pak Fan Pedestal Fan 24 inch"
+    }
+   ]
+  },
+  {
+   "id": "T090",
+   "language": "english",
+   "message": "Junaid Communication: 10 Ronin 20W chargers, 10 Ronin type C cables, 5 Ronin earbuds. Credit please.",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Junaid Communication",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "10 Ronin 20W chargers",
+      "item": "charger",
+      "brand": "Ronin",
+      "model": null,
+      "details": [
+       "20W"
+      ],
+      "quantity": 10,
+      "unit": null
+     },
+     {
+      "text": "10 Ronin type C cables",
+      "item": "data cable",
+      "brand": "Ronin",
+      "model": null,
+      "details": [
+       "Type-C"
+      ],
+      "quantity": 10,
+      "unit": null
+     },
+     {
+      "text": "5 Ronin earbuds",
+      "item": "earbuds",
+      "brand": "Ronin",
+      "model": null,
+      "details": [],
+      "quantity": 5,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Junaid Aslam",
+   "item_matches": [
+    {
+     "match": "Ronin R-20W Type-C Charger"
+    },
+    {
+     "match": null,
+     "why": "several fit"
+    },
+    {
+     "match": "Ronin R-E1 Wireless Earbuds"
+    }
+   ]
+  },
+  {
+   "id": "T091",
+   "language": "english",
+   "message": "Naveed Iqbal: 1 pair of Lenovo LP40 earbuds",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Naveed Iqbal",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 pair of Lenovo LP40 earbuds",
+      "item": "earbuds",
+      "brand": "Lenovo",
+      "model": "LP40",
+      "details": [],
+      "quantity": 1,
+      "unit": "pair"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Naveed Iqbal",
+   "item_matches": [
+    {
+     "match": "Lenovo LP40 Wireless Earbuds"
+    }
+   ]
+  },
+  {
+   "id": "T092",
+   "language": "english",
+   "message": "For Tariq Mahmood: 1 box of Philips 12W bulbs and 4 Philips 15W bulbs",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Tariq Mahmood",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 box of Philips 12W bulbs",
+      "item": "led bulb",
+      "brand": "Philips",
+      "model": null,
+      "details": [
+       "12W"
+      ],
+      "quantity": 1,
+      "unit": "box"
+     },
+     {
+      "text": "4 Philips 15W bulbs",
+      "item": "led bulb",
+      "brand": "Philips",
+      "model": null,
+      "details": [
+       "15W"
+      ],
+      "quantity": 4,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Tariq Mahmood",
+   "item_matches": [
+    {
+     "match": "Philips LED Bulb 12W (Box of 10)"
+    },
+    {
+     "match": "Philips LED Bulb 15W"
+    }
+   ]
+  },
+  {
+   "id": "T093",
+   "language": "english",
+   "message": "Hina wants 1 soldering iron and 2 AUX cables",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hina",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 soldering iron",
+      "item": "soldering iron",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "2 AUX cables",
+      "item": "aux cable",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Hina Sohail",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "not in catalogue"
+    },
+    {
+     "match": "Generic AUX Cable 3.5mm 1m"
+    }
+   ]
+  },
+  {
+   "id": "T094",
+   "language": "english",
+   "message": "For Mr. Saleem: 1 Baseus 4 port USB hub",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Saleem",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Baseus 4 port USB hub",
+      "item": "usb hub",
+      "brand": "Baseus",
+      "model": null,
+      "details": [
+       "4 port"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "new",
+   "item_matches": [
+    {
+     "match": "Baseus 4 Port USB Hub"
+    }
+   ]
+  },
+  {
+   "id": "T095",
+   "language": "english",
+   "message": "Sana needs 1 Westpoint hair straightener",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Sana",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Westpoint hair straightener",
+      "item": "hair straightener",
+      "brand": "Westpoint",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "ask",
+   "item_matches": [
+    {
+     "match": "Westpoint Hair Straightener"
+    }
+   ]
+  },
+  {
+   "id": "T096",
+   "language": "english",
+   "message": "How many Anker 20W chargers are in stock?",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "Anker 20W chargers",
+      "item": "charger",
+      "brand": "Anker",
+      "model": null,
+      "details": [
+       "20W"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": "Anker Nano 20W Type-C Charger"
+    }
+   ]
+  },
+  {
+   "id": "T097",
+   "language": "english",
+   "message": "Stock of Clopal 6 way extension?",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "Clopal 6 way extension",
+      "item": "extension board",
+      "brand": "Clopal",
+      "model": null,
+      "details": [
+       "6 way"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": "Clopal 6 Way Extension Board"
+    }
+   ]
+  },
+  {
+   "id": "T098",
+   "language": "english",
+   "message": "Show Tariq Mahmood's khata",
+   "expected": {
+    "intent": "khata_query",
+    "customer_name": "Tariq Mahmood",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "Tariq Mahmood",
+   "item_matches": []
+  },
+  {
+   "id": "T099",
+   "language": "english",
+   "message": "Bilal Akhtar's order has been delivered",
+   "expected": {
+    "intent": "mark_delivered",
+    "customer_name": "Bilal Akhtar",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "Bilal Akhtar",
+   "item_matches": []
+  },
+  {
+   "id": "T100",
+   "language": "english",
+   "message": "Thanks, see you tomorrow",
+   "expected": {
+    "intent": "unknown",
+    "customer_name": null,
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": []
+  }
+ ]
+}

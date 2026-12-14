@@ -1,0 +1,10 @@
+{
+  "name": "Kamran Ali (DEMO)",
+  "customer_type": "regular",
+  "phone": "+923000000104",
+  "area": "Gulberg",
+  "consent": {
+    "status": "opted_in",
+    "method": "dashboard"
+  }
+}

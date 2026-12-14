@@ -1,0 +1,23 @@
+{
+  "payment": {
+    "id": 2,
+    "bill_id": 1,
+    "customer_id": 1,
+    "amount": 38000.0,
+    "method": "cash",
+    "reference": null,
+    "proof_media_id": null,
+    "status": "confirmed",
+    "received_at": "2026-12-07T17:40:00+05:00",
+    "checked_at": "2026-12-07T17:40:00+05:00"
+  },
+  "bill": {
+    "id": 1,
+    "bill_no": 1,
+    "total": 288000.0,
+    "paid": 288000.0,
+    "due": 0.0,
+    "payment_status": "paid"
+  },
+  "customer_balance": 0.0
+}

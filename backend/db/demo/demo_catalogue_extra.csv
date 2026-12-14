@@ -1,0 +1,7 @@
+category,brand,model,variant,display_name,unit,retail_price,tax_rate_pct,stock_qty,low_stock_threshold,price_source,aliases
+Refrigerator,Delta,RF-300,,Delta RF-300 Refrigerator 300 L,piece,95000,18,3,1,Demo price list (invented),fridge 300|delta fridge
+Microwave Oven,Sigma,MW-25,,Sigma MW-25 Microwave Oven 25 L,piece,32000,18,4,1,Demo price list (invented),microwave|oven 25
+Water Heater,Beta,WH-35,,Beta WH-35 Electric Water Heater 35 L,piece,38000,18,,1,Demo price list (invented),geyser 35|electric geyser
+LED TV,Gamma,TV-32H,,Gamma TV-32H 32 inch HD TV,piece,42000,18,5,2,Demo price list (invented),32 inch LED
+Small Appliance,Delta,BL-500,,Delta BL-500 Blender,piece,9500,18,10,3,Demo price list (invented),blender|juicer machine
+Air Cooler,Sigma,CL-60,,Sigma CL-60 Air Cooler 60 L,piece,28000,18,0,2,Demo price list (invented),cooler 60

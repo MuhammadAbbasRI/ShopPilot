@@ -1,0 +1,24 @@
+{
+  "payment": {
+    "id": 3,
+    "bill_id": 2,
+    "customer_id": 2,
+    "amount": 22560.0,
+    "method": "bank_transfer",
+    "reference": null,
+    "proof_media_id": "DEMO-MEDIA-1",
+    "status": "pending_check",
+    "received_at": "2026-12-07T15:10:00+05:00",
+    "checked_at": null
+  },
+  "confirmed_by_screenshot": false,
+  "bill": {
+    "id": 2,
+    "bill_no": 2,
+    "total": 22560.0,
+    "paid": 0.0,
+    "due": 22560.0,
+    "payment_status": "unpaid"
+  },
+  "customer_balance": 22560.0
+}
