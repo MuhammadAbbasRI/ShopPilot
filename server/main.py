@@ -62,7 +62,7 @@ def home():
     return {"name": "ShopPilot test server", "health": "/health", "api_docs": "/docs"}
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])   # HEAD too: uptime monitors use it
 def health():
     """Used by GitHub Actions after every deploy, and by anyone checking the server is up."""
     return {"status": "ok", "version": VERSION, "started_at": STARTED_AT, "parts": parts}

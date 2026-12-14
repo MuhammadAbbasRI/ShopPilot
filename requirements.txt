@@ -16,3 +16,5 @@ python-multipart==0.0.32
 # pdf (Hannan): invoice PDF. WeasyPrint also needs the Pango library, see pdf/README.md
 weasyprint==70.0
 jinja2==3.1.6
+# ai: fuzzy matching of products and customers (the Groq calls use httpx, already above)
+rapidfuzz==3.14.7
