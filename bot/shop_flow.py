@@ -46,6 +46,80 @@ class Pending:
 
 PENDING: dict[str, Pending] = {}
 
+# Who may use the bot: numbers in BOT_ALLOWED_NUMBERS and every active shop user saved in the database.
+# BOT_ALLOWED_NUMBERS is comma separated; ":N" after a number allows N messages a day (Pakistan time):
+#     BOT_ALLOWED_NUMBERS=923074818656,923001112233:30      (first: no limit, second: 30 a day)
+# Anyone else gets NOT_ALLOWED_REPLY at most once a day, and no AI runs for them.
+# The daily counts live in memory, so a server restart starts them again from 0.
+NOT_ALLOWED_REPLY = ("Assalam o Alaikum! Ye ShopPilot ka number hai. Abhi ye sirf registered dukaandaron ke liye hai. "
+                     "Agar aap dukaandar hain to apni dukaan se rabta karein.")
+NOT_ALLOWED_GAP_HOURS = 24
+_NOT_ALLOWED_SENT: dict[str, float] = {}
+
+
+def _digits(number: str) -> str:
+    return "".join(ch for ch in (number or "") if ch.isdigit())
+
+
+def allowed_numbers() -> dict[str, int | None]:
+    """{number: daily limit or None} from BOT_ALLOWED_NUMBERS."""
+    out: dict[str, int | None] = {}
+    for part in os.getenv("BOT_ALLOWED_NUMBERS", "").split(","):
+        number, _, limit = part.partition(":")
+        if _digits(number):
+            out[_digits(number)] = int(_digits(limit)) if _digits(limit) else None
+    return out
+
+
+def is_allowed(sender: str) -> bool:
+    """True for a number in BOT_ALLOWED_NUMBERS or an active shop user (users.phone)."""
+    number = _digits(sender)
+    if number in allowed_numbers():
+        return True
+    from sqlalchemy import text
+
+    from backend.app.db import engine
+
+    with engine.begin() as conn:
+        return conn.execute(text("""SELECT 1 FROM users u JOIN shops s ON s.id = u.shop_id
+                                    WHERE u.phone = :p AND u.is_active AND s.is_active"""),
+                            {"p": "+" + number}).first() is not None
+
+
+LIMIT_REPLY = "Aaj ke {limit} messages poore ho gaye. Kal dobara bhejein."
+_COUNTS: dict[tuple[str, str], int] = {}
+
+
+def _today() -> str:
+    from datetime import datetime, timedelta, timezone
+
+    return (datetime.now(timezone.utc) + timedelta(hours=5)).strftime("%Y-%m-%d")    # Pakistan time
+
+
+def use_daily_limit(sender: str) -> tuple[bool, str | None]:
+    """Count one message. (True, None) = go on. (False, reply or None) = over today's limit."""
+    number = _digits(sender)
+    limit = allowed_numbers().get(number)
+    if limit is None:
+        return True, None
+    key = (number, _today())
+    _COUNTS[key] = _COUNTS.get(key, 0) + 1
+    for old in [k for k in _COUNTS if k[1] != key[1]]:          # forget earlier days
+        _COUNTS.pop(old, None)
+    if _COUNTS[key] <= limit:
+        return True, None
+    return False, (LIMIT_REPLY.format(limit=limit) if _COUNTS[key] == limit + 1 else None)
+
+
+def not_allowed_reply(sender: str) -> str | None:
+    """The polite answer for a stranger, or None if they already got it in the last 24 hours."""
+    number = _digits(sender)
+    last = _NOT_ALLOWED_SENT.get(number)
+    if last is not None and time.time() - last < NOT_ALLOWED_GAP_HOURS * 3600:
+        return None
+    _NOT_ALLOWED_SENT[number] = time.time()
+    return NOT_ALLOWED_REPLY
+
 
 # ------------------------------------------------------------------------------------------------
 # Entry point

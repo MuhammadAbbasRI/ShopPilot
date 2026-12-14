@@ -54,11 +54,23 @@ async def handle_message(msg: dict) -> None:
     import asyncio
 
     from bot.messages import msg as reply_text
-    from bot.shop_flow import handle
+    from bot.shop_flow import handle, is_allowed, not_allowed_reply, use_daily_limit
 
     sender = msg.get("from")
     kind = msg.get("type")
     try:
+        if not await asyncio.to_thread(is_allowed, sender):      # strangers: no AI, one short reply a day
+            print("not allowed:", sender, kind)
+            answer = not_allowed_reply(sender)
+            if answer:
+                await send_text(sender, answer)
+            return
+        ok, answer = use_daily_limit(sender)                       # numbers with a daily limit
+        if not ok:
+            print("daily limit reached:", sender)
+            if answer:
+                await send_text(sender, answer)
+            return
         if kind == "text":
             message, source = msg["text"]["body"], "whatsapp_text"
             print("text from", sender, ":", message)

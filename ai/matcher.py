@@ -29,6 +29,8 @@ _UNIFY = [
     (r"\b(\d+)\s*(meter|metre|mtr|m)\b", r"\1m"),
     (r"\b(\d+)\s*(mah)\b", r"\1mah"),
     (r"\b(\d+)\s*(inch|inches|in)\b", r"\1 inch"),
+    (r"\b(?:cd|honda)\s*-?\s*70\b", "cd70"),
+    (r"\b(?:cg|honda)\s*-?\s*125\b", "cg125"),
     (r"\bpankha\b", "fan"),
     (r"\badapter\b", "charger"),
 ]

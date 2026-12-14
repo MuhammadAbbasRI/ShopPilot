@@ -191,3 +191,31 @@ def test_demo_message_returns_text_and_a_pdf_link(demo_client):
 def test_demo_page_loads(demo_client):
     r = demo_client.get("/demo")
     assert r.status_code == 200 and "ShopPilot" in r.text
+
+
+# ------------------------------------------------------------------------------------------------
+# Who may use the WhatsApp bot
+# ------------------------------------------------------------------------------------------------
+def test_allowed_numbers_from_the_setting(monkeypatch):
+    from bot.shop_flow import is_allowed
+
+    monkeypatch.setenv("BOT_ALLOWED_NUMBERS", "923001112233, +92 300 4445566")
+    assert is_allowed("923001112233") and is_allowed("923004445566")
+
+
+def test_stranger_gets_one_reply_a_day():
+    from bot.shop_flow import NOT_ALLOWED_REPLY, not_allowed_reply
+
+    assert not_allowed_reply("923009998877") == NOT_ALLOWED_REPLY
+    assert not_allowed_reply("923009998877") is None
+
+
+def test_daily_limit_per_number(monkeypatch):
+    from bot.shop_flow import LIMIT_REPLY, use_daily_limit
+
+    monkeypatch.setenv("BOT_ALLOWED_NUMBERS", "923001112233,923004445566:2")
+    assert use_daily_limit("923001112233") == (True, None)           # no limit
+    assert use_daily_limit("923004445566") == (True, None)
+    assert use_daily_limit("923004445566") == (True, None)
+    assert use_daily_limit("923004445566") == (False, LIMIT_REPLY.format(limit=2))
+    assert use_daily_limit("923004445566") == (False, None)          # told once only

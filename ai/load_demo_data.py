@@ -1,6 +1,7 @@
 """
-ai/load_demo_data.py - load the 200-item electronics catalogue and the 30 test customers into a
-DEMO shop, through the backend's real CSV import (same rules as the dashboard upload).
+ai/load_demo_data.py - load the 200-item electronics catalogue, the 30 motorcycle spare parts and
+the 30 test customers into a DEMO shop, through the backend's real CSV import (same rules as the
+dashboard upload). The bike parts need migration 0004 (the "Motorcycle Part" category).
 
 Run from the repo root, with DATABASE_URL set, after migrations and seed_demo:
     python -m ai.load_demo_data                      (shop "ABC Traders (DEMO)")
@@ -35,19 +36,20 @@ def main(shop_name: str) -> None:
 
         have = {m.lower() for m in conn.execute(text("SELECT model FROM products WHERE shop_id = :s"),
                                                 {"s": shop_id}).scalars()}
-        with open(ROOT / "docs/catalogue/electronics_catalogue.csv", encoding="utf-8", newline="") as f:
-            reader = csv.DictReader(f)
-            rows = [r for r in reader if r["model"].lower() not in have]
-            fields = reader.fieldnames
-        if rows:
+        for name in ("electronics_catalogue.csv", "bike_parts_catalogue.csv"):
+            with open(ROOT / "docs/catalogue" / name, encoding="utf-8", newline="") as f:
+                reader = csv.DictReader(f)
+                rows = [r for r in reader if r["model"].lower() not in have]
+                fields = reader.fieldnames
+            if not rows:
+                print(f"{name}: all already loaded")
+                continue
             out = io.StringIO()
             w = csv.DictWriter(out, fieldnames=fields)
             w.writeheader()
             w.writerows(rows)
             res = import_products(conn, shop_id, user_id, out.getvalue().encode("utf-8"), dry_run=False)
-            print("Products:", {k: v for k, v in res.items() if k != "errors"}, "errors:", res.get("errors", [])[:5])
-        else:
-            print("Products: all already loaded")
+            print(f"{name}:", {k: v for k, v in res.items() if k != "errors"}, "errors:", res.get("errors", [])[:5])
 
         # Compare without "(DEMO)": the seed's "Sana Iqbal (DEMO)" and the test "Sana Iqbal" are one person.
         names = {n.lower().replace("(demo)", "").strip() for n in conn.execute(

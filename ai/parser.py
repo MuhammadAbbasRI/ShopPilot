@@ -18,8 +18,8 @@ from ai.parser_schema import ParsedMessage
 
 HERE = Path(__file__).resolve().parent
 
-RULES = """You read ONE WhatsApp message sent to a Pakistani electronics shop and write down what it says
-as JSON. The message is in Roman Urdu, Urdu script or English (often mixed). Never invent anything.
+RULES = """You read ONE WhatsApp message sent to a Pakistani electronics or motorcycle spare-parts shop and
+write down what it says as JSON. The message is in Roman Urdu, Urdu script or English (often mixed). Never invent anything.
 
 Answer with ONE JSON object with exactly these keys:
 {"intent": ..., "customer_name": ..., "payment": ..., "items": [...], "note": ...}
@@ -47,6 +47,20 @@ items: for order every item asked for; for stock_query the one item asked about 
   unit: only if said: darjan/درجن -> "dozen", dabba -> "box", jora -> "pair", meter/gaz -> "metre",
     set -> "set". null otherwise.
 note: anything useful left over, short ("kal subah bhej dena"). null if nothing.
+
+Motorcycle spare parts: the part stays whole in item, in lowercase English: "back light complete",
+  "head complete", "chain kit", "clutch plate", "clutch boss", "clutch cable", "brake cable",
+  "brake shoe", "air filter", "kick", "indicator", "head light", "mirror", "horn", "piston kit",
+  "carburetor", "gear lever", "shock". Urdu words become these: بیک لائٹ کمپلیٹ -> back light complete,
+  ہیڈ کمپلیٹ -> head complete, چین کٹ -> chain kit, کلچ پلیٹ -> clutch plate, کلچ کٹورہ -> clutch boss.
+  The bike goes in model, written as CD70 or CG125: "70", "CD 70", "Honda 70" -> "CD70";
+  "125", "CG 125", "Honda 125" -> "CG125". brand is null unless a parts brand is said.
+  Example: "Imran ko 2 back light complete 70 aur ek chain kit CG125" ->
+  {"intent": "order", "customer_name": "Imran", "payment": null, "note": null, "items": [
+   {"text": "2 back light complete 70", "item": "back light complete", "brand": null, "model": "CD70",
+    "details": [], "quantity": 2, "unit": null},
+   {"text": "ek chain kit CG125", "item": "chain kit", "brand": null, "model": "CG125",
+    "details": [], "quantity": 1, "unit": null}]}
 """
 
 

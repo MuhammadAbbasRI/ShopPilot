@@ -8,6 +8,7 @@
 | File | What it is |
 |---|---|
 | `electronics_catalogue.csv` | The 200 products, in the products CSV import columns |
+| `bike_parts_catalogue.csv` | 30 motorcycle spare parts for CD70 and CG125 (back light complete, head complete, chain kit ...). Category `Motorcycle Part` (migration 0004); the bike is the `variant`. Prices are from an earlier billing project's parts price list, used here for the demo only; wholesale is retail minus 10%, stock is 10. |
 | `new_categories.csv` | 10 categories the catalogue needs that the database seed doesn't have yet |
 | `check_catalogue.py` | Checks the CSV against the import rules. Run `py check_catalogue.py` after every edit. |
 
