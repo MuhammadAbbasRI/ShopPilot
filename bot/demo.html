@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShopPilot demo</title>
+<style>
+  :root {
+    --green: #075e54; --green-2: #128c7e; --accent: #25d366;
+    --bg: #efeae2; --me: #d9fdd3; --them: #ffffff; --ink: #111b21; --muted: #667781;
+    --warn: #b25e00; --line: #e9edef;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+         background: #d1d7db; display: flex; justify-content: center; }
+  .app { width: 100%; max-width: 760px; height: 100%; display: flex; flex-direction: column; background: var(--bg);
+         box-shadow: 0 0 24px rgba(0,0,0,.15); }
+  header { background: var(--green); color: #fff; padding: 10px 14px; display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); display: grid; place-items: center;
+            font-weight: 700; color: var(--green); flex: none; }
+  header .who { flex: 1; min-width: 0; }
+  header .name { font-weight: 600; font-size: 16px; }
+  header .sub { font-size: 12.5px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header button { background: transparent; border: 1px solid rgba(255,255,255,.5); color: #fff; border-radius: 16px;
+                  padding: 5px 10px; font-size: 12.5px; cursor: pointer; }
+  .chips { display: flex; gap: 8px; padding: 8px 10px; overflow-x: auto; background: #f7f5f1; border-bottom: 1px solid var(--line); }
+  .chip { flex: none; background: #fff; border: 1px solid #d6dbdf; border-radius: 16px; padding: 6px 11px; font-size: 13px;
+          cursor: pointer; color: var(--green); white-space: nowrap; }
+  .chip:hover { background: #f0faf6; }
+  main { flex: 1; overflow-y: auto; padding: 14px 4% 8px; display: flex; flex-direction: column; gap: 6px; }
+  .day { align-self: center; background: #fff; color: var(--muted); font-size: 12px; padding: 4px 10px; border-radius: 8px;
+         box-shadow: 0 1px .5px rgba(0,0,0,.1); margin-bottom: 6px; text-align: center; max-width: 90%; }
+  .msg { max-width: 82%; padding: 7px 9px 5px; border-radius: 8px; box-shadow: 0 1px .5px rgba(0,0,0,.13);
+         white-space: pre-wrap; word-wrap: break-word; position: relative; }
+  .msg.me { align-self: flex-end; background: var(--me); border-top-right-radius: 2px; }
+  .msg.them { align-self: flex-start; background: var(--them); border-top-left-radius: 2px; }
+  .msg .time { display: block; text-align: right; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .msg.heard { font-style: italic; color: #3b4a54; }
+  .doc { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; background: #f5f6f6;
+         border-radius: 6px; padding: 8px 10px; min-width: 220px; }
+  .doc .icon { width: 34px; height: 40px; background: #e2513d; color: #fff; font-size: 10px; font-weight: 700;
+               display: grid; place-items: center; border-radius: 3px; flex: none; }
+  .doc .fname { font-weight: 600; font-size: 14px; }
+  .doc .meta { font-size: 12px; color: var(--muted); }
+  .typing { align-self: flex-start; background: #fff; border-radius: 8px; padding: 9px 12px; color: var(--muted); font-size: 13px; }
+  footer { display: flex; gap: 8px; align-items: flex-end; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: #f0f2f5; }
+  textarea { flex: 1; resize: none; border: none; border-radius: 22px; padding: 11px 16px; font: inherit; max-height: 120px;
+             outline: none; background: #fff; }
+  .round { width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--green-2); color: #fff; cursor: pointer;
+           display: grid; place-items: center; flex: none; font-size: 20px; }
+  .round:disabled { opacity: .5; cursor: default; }
+  .round.rec { background: #e53935; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(229,57,53,.2); } }
+  .rectime { font-size: 13px; color: #e53935; align-self: center; min-width: 38px; }
+  .gate { position: fixed; inset: 0; background: rgba(11,20,26,.6); display: grid; place-items: center; padding: 16px; }
+  .gate form { background: #fff; border-radius: 12px; padding: 22px; width: 100%; max-width: 360px; display: grid; gap: 12px; }
+  .gate h2 { margin: 0; font-size: 18px; color: var(--green); }
+  .gate p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .gate input { border: 1px solid #ccd3d8; border-radius: 8px; padding: 10px 12px; font: inherit; }
+  .gate button { background: var(--green-2); color: #fff; border: none; border-radius: 8px; padding: 10px; font: inherit;
+                 font-weight: 600; cursor: pointer; }
+  .gate .err { color: #c62828; font-size: 13px; min-height: 1em; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="avatar">SP</div>
+    <div class="who">
+      <div class="name">ShopPilot</div>
+      <div class="sub">ABC Traders (DEMO) &middot; order likhein ya 🎤 voice note bhejein</div>
+    </div>
+    <button id="reset" title="Nayi chat">Nayi chat</button>
+  </header>
+  <div class="chips" id="chips"></div>
+  <main id="chat">
+    <div class="day">Ye demo WhatsApp bot jaisa hi kaam karta hai: AI order parhta hai, product aur customer dhoondta hai,
+      draft bill aur PDF banata hai. Sab data DEMO hai.</div>
+  </main>
+  <footer>
+    <textarea id="input" rows="1" placeholder="Order likhein, jaise: Kamran Raza ke liye 2 Samsung 25W charger"></textarea>
+    <span id="rectime" class="rectime hidden">0:00</span>
+    <button id="mic" class="round" title="Voice note (dabayein, bolein, phir dobara dabayein)">🎤</button>
+    <button id="send" class="round" title="Bhejein">➤</button>
+  </footer>
+</div>
+
+<div class="gate hidden" id="gate">
+  <form id="gateForm">
+    <h2>ShopPilot demo</h2>
+    <p>Access code likhein (team ke paas hai).</p>
+    <input id="code" type="password" autocomplete="current-password" placeholder="Access code" required>
+    <div class="err" id="gateErr"></div>
+    <button type="submit">Shuru karein</button>
+  </form>
+</div>
+
+<script>
+const EXAMPLES = [
+  "Kamran Raza ke liye 2 Samsung 25W charger aur 2 Samsung typc cable, udhaar",
+  "Kamran 1 Logitech wireless mouse",
+  "2 Samsung 25W charger",
+  "Mohsin ke liye 3 Faster 20000 mah power bank",
+  "Kamran Raza ka khata",
+  "Samsung 25W charger ka stock",
+  "help",
+];
+const $ = (id) => document.getElementById(id);
+const chat = $("chat"), input = $("input"), sendBtn = $("send"), micBtn = $("mic");
+let key = localStorage.getItem("sp_demo_key") || "";
+let session = localStorage.getItem("sp_demo_session") || newSession();
+let busy = false;
+
+function newSession() {
+  const s = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join("");
+  localStorage.setItem("sp_demo_session", s);
+  return s;
+}
+function now() { return new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+function scroll() { chat.scrollTop = chat.scrollHeight; }
+
+function bubble(text, who, extra = "") {
+  const div = document.createElement("div");
+  div.className = `msg ${who} ${extra}`.trim();
+  div.textContent = text;
+  const t = document.createElement("span");
+  t.className = "time"; t.textContent = now();
+  div.appendChild(t);
+  chat.appendChild(div); scroll();
+  return div;
+}
+function pdfBubble(r) {
+  const div = document.createElement("div");
+  div.className = "msg them";
+  const a = document.createElement("a");
+  a.className = "doc"; a.href = r.url; a.target = "_blank"; a.rel = "noopener";
+  a.innerHTML = `<div class="icon">PDF</div><div><div class="fname"></div><div class="meta"></div></div>`;
+  a.querySelector(".fname").textContent = r.filename;
+  a.querySelector(".meta").textContent = `${r.size_kb} KB · kholne ke liye dabayein`;
+  div.appendChild(a);
+  const t = document.createElement("span"); t.className = "time"; t.textContent = now(); div.appendChild(t);
+  chat.appendChild(div); scroll();
+}
+function typing(on) {
+  let el = $("typing");
+  if (on && !el) {
+    el = document.createElement("div"); el.id = "typing"; el.className = "typing"; el.textContent = "ShopPilot likh raha hai…";
+    chat.appendChild(el); scroll();
+  } else if (!on && el) el.remove();
+}
+function setBusy(b) { busy = b; sendBtn.disabled = b; micBtn.disabled = b && !recorder; input.disabled = b; typing(b); }
+function show(replies) {
+  for (const r of replies || []) r.type === "pdf" ? pdfBubble(r) : bubble(r.text, "them");
+}
+
+async function call(url, opts) {
+  const res = await fetch(url, { ...opts, headers: { ...(opts.headers || {}), "X-Demo-Key": key } });
+  if (res.status === 401) { localStorage.removeItem("sp_demo_key"); key = ""; openGate("Access code galat hai."); throw new Error("auth"); }
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+
+async function sendText(text) {
+  text = (text || "").trim();
+  if (!text || busy) return;
+  bubble(text, "me"); input.value = ""; autosize();
+  setBusy(true);
+  try {
+    const data = await call("/demo/api/message", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                  body: JSON.stringify({ session, text }) });
+    typing(false); show(data.replies);
+  } catch (e) {
+    typing(false);
+    if (e.message !== "auth") bubble("Server se rabta nahi hua. Thori der baad dobara bhejein. (Pehli dafa server jaagne mein ~50 second lagte hain.)", "them");
+  } finally { setBusy(false); input.focus(); }
+}
+
+// ---- voice notes ----
+let recorder = null, chunks = [], startedAt = 0, timer = null;
+function pickMime() {
+  for (const m of ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"])
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+  return "";
+}
+async function toggleMic() {
+  if (recorder) { recorder.stop(); return; }
+  if (busy) return;
+  if (!navigator.mediaDevices || !window.MediaRecorder) { bubble("Is browser mein voice recording nahi chalti. Chrome try karein.", "them"); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch { bubble("Mic ki ijazat nahi mili. Browser mein mic allow karein.", "them"); return; }
+  const mime = pickMime();
+  recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+  chunks = [];
+  recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  recorder.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop());
+    clearInterval(timer); $("rectime").classList.add("hidden"); micBtn.classList.remove("rec"); micBtn.textContent = "🎤";
+    const secs = Math.round((Date.now() - startedAt) / 1000);
+    const type = (recorder.mimeType || mime || "audio/webm").split(";")[0];
+    recorder = null;
+    if (secs < 1) return;
+    const blob = new Blob(chunks, { type });
+    bubble(`🎤 Voice note (0:${String(secs).padStart(2, "0")})`, "me");
+    setBusy(true);
+    try {
+      const fd = new FormData();
+      fd.append("session", session);
+      fd.append("audio", blob, "voice." + (type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm"));
+      const data = await call("/demo/api/voice", { method: "POST", body: fd });
+      typing(false);
+      if (data.heard) bubble("🎙️ Suna: " + data.heard, "them", "heard");
+      show(data.replies);
+    } catch (e) {
+      typing(false);
+      if (e.message !== "auth") bubble("Voice note server tak nahi pahuncha. Dobara koshish karein.", "them");
+    } finally { setBusy(false); }
+  };
+  recorder.start();
+  startedAt = Date.now();
+  micBtn.classList.add("rec"); micBtn.textContent = "■";
+  $("rectime").classList.remove("hidden"); $("rectime").textContent = "0:00";
+  timer = setInterval(() => {
+    const s = Math.round((Date.now() - startedAt) / 1000);
+    $("rectime").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    if (s >= 120 && recorder) recorder.stop();
+  }, 250);
+}
+
+// ---- access code ----
+function openGate(err = "") { $("gate").classList.remove("hidden"); $("gateErr").textContent = err; $("code").focus(); }
+$("gateForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  key = $("code").value.trim();
+  localStorage.setItem("sp_demo_key", key);
+  $("gate").classList.add("hidden");
+  input.focus();
+});
+
+// ---- wiring ----
+function autosize() { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 120) + "px"; }
+input.addEventListener("input", autosize);
+input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendText(input.value); } });
+sendBtn.addEventListener("click", () => sendText(input.value));
+micBtn.addEventListener("click", toggleMic);
+$("reset").addEventListener("click", () => {
+  session = newSession();
+  chat.querySelectorAll(".msg, .typing").forEach(n => n.remove());
+});
+for (const ex of EXAMPLES) {
+  const c = document.createElement("button");
+  c.className = "chip"; c.type = "button"; c.textContent = ex;
+  c.addEventListener("click", () => sendText(ex));
+  $("chips").appendChild(c);
+}
+if (!key) openGate(); else input.focus();
+</script>
+</body>
+</html>

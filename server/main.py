@@ -56,6 +56,16 @@ else:
     app.mount("/api/v1", create_app(prefix=""))
     parts["backend"] = "on at /api/v1"
 
+    # The /demo chat page: the bot's AI order flow in a browser, for demos without WhatsApp.
+    # It needs the backend (database) and an access code (DEMO_PASSWORD).
+    if os.getenv("DEMO_PASSWORD"):
+        from bot.demo import router as demo_router
+
+        app.include_router(demo_router)
+        parts["demo"] = "on at /demo"
+    else:
+        parts["demo"] = "off, missing DEMO_PASSWORD"
+
 
 @app.get("/")
 def home():

@@ -52,8 +52,8 @@ def chat_json(system: str, user: str) -> dict:
         raise GroqError(f"Groq answer was not JSON: {content[:200]}") from e
 
 
-def transcribe(audio: bytes, filename: str = "voice.ogg") -> str:
-    """Turn a voice note (WhatsApp sends OGG/Opus) into text. Raises GroqError on failure."""
+def transcribe(audio: bytes, filename: str = "voice.ogg", mime: str = "audio/ogg") -> str:
+    """Turn a voice note into text (WhatsApp sends OGG/Opus, browsers WebM). Raises GroqError on failure."""
     prompt = ("Dukaan ka order, Urdu ya Roman Urdu mein: 2 darjan Samsung charger, "
               "ek Type-C cable, pankha, udhaar, Kamran bhai.")
     try:
@@ -61,7 +61,7 @@ def transcribe(audio: bytes, filename: str = "voice.ogg") -> str:
             f"{BASE}/audio/transcriptions",
             headers={"Authorization": f"Bearer {_key()}"},
             data={"model": WHISPER_MODEL, "response_format": "json", "temperature": "0", "prompt": prompt},
-            files={"file": (filename, audio, "audio/ogg")},
+            files={"file": (filename, audio, mime)},
             timeout=TIMEOUT,
         )
     except httpx.HTTPError as e:

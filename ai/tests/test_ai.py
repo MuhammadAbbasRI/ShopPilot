@@ -149,3 +149,45 @@ def test_bill_summary_marks_unknown_items():
          "line_total": 0, "needs_review": True}]}
     text = bill_summary(bill, ParsedMessage(intent="order", payment="credit"))
     assert "Sana Iqbal" in text and "Rs 3,500" in text and "pedestal pankha" in text and "Udhaar" in text
+
+
+# ------------------------------------------------------------------------------------------------
+# /demo page API (shop flow replaced by a fake: no database)
+# ------------------------------------------------------------------------------------------------
+@pytest.fixture
+def demo_client(monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    import bot.shop_flow as flow
+    from bot.demo import router
+
+    monkeypatch.setenv("DEMO_PASSWORD", "code-for-tests")
+    monkeypatch.setattr(flow, "handle", lambda sender, text, source: [
+        flow.Reply(text=f"{sender}:{source}:{text}"), flow.Reply(pdf=b"%PDF-1.7 test", filename="invoice_ref_9.pdf")])
+    app = FastAPI()
+    app.include_router(router)
+    return TestClient(app)
+
+
+def test_demo_needs_the_access_code(demo_client):
+    r = demo_client.post("/demo/api/message", json={"session": "abcd1234", "text": "help"})
+    assert r.status_code == 401
+    r = demo_client.post("/demo/api/message", json={"session": "abcd1234", "text": "help"},
+                         headers={"X-Demo-Key": "wrong"})
+    assert r.status_code == 401
+
+
+def test_demo_message_returns_text_and_a_pdf_link(demo_client):
+    r = demo_client.post("/demo/api/message", json={"session": "ab-cd 1234", "text": "2 charger"},
+                         headers={"X-Demo-Key": "code-for-tests"})
+    assert r.status_code == 200
+    text, pdf = r.json()["replies"]
+    assert text["text"] == "demo-abcd1234:whatsapp_text:2 charger"
+    got = demo_client.get(pdf["url"])
+    assert got.status_code == 200 and got.content.startswith(b"%PDF")
+
+
+def test_demo_page_loads(demo_client):
+    r = demo_client.get("/demo")
+    assert r.status_code == 200 and "ShopPilot" in r.text
